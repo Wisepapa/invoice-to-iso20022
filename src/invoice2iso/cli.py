@@ -33,6 +33,23 @@ def _extract(args: argparse.Namespace) -> int:
     return 0
 
 
+def _record(args: argparse.Namespace) -> int:
+    from invoice2iso.extract import get_backend
+    from invoice2iso.extract.recorded import DEFAULT_MODELS, cost_line, load, record
+    from invoice2iso.generate.corpus import read_labels
+
+    corpus = Path(args.corpus)
+    labels = read_labels(corpus)[: args.limit] if args.limit else read_labels(corpus)
+    options = {"model": args.model or DEFAULT_MODELS[args.backend]}
+    if args.effort:
+        options["effort"] = args.effort
+    backend = get_backend(args.backend, **options)
+    written = record(backend, corpus, labels)
+    print(f"recorded {len(written)} new, {len(labels) - len(written)} already on disk")
+    print(cost_line(load(f"{args.backend}:{backend.model}", corpus)))
+    return 0 if all(rec["ok"] for rec in written) else 1
+
+
 def _eval(args: argparse.Namespace) -> int:
     from invoice2iso.evaluate import run_eval
 
@@ -40,6 +57,7 @@ def _eval(args: argparse.Namespace) -> int:
         corpus=Path(args.corpus),
         backends=args.backends.split(","),
         out_dir=Path(args.out),
+        baseline_path=Path(args.baseline),
         gate=args.gate,
         update_baseline=args.update_baseline,
     )
@@ -64,11 +82,24 @@ def main(argv: list[str] | None = None) -> int:
     x.add_argument("--backend", default="rules")
     x.set_defaults(func=_extract)
 
+    r = sub.add_parser("record", help="run an LLM backend on a corpus and save its outputs for offline eval")
+    r.add_argument("--backend", choices=("claude-cli", "anthropic"), default="claude-cli")
+    r.add_argument("--corpus", default=str(DEV_SET_DIR))
+    r.add_argument("--model", help="model id (default claude-haiku-5-5)")
+    r.add_argument("--effort", choices=("low", "medium", "high"))
+    r.add_argument("--limit", type=int, help="only the first N invoices")
+    r.set_defaults(func=_record)
+
     e = sub.add_parser("eval", help="score backends field by field against the labels")
     e.add_argument("--corpus", default=str(EVAL_SET_DIR))
     e.add_argument("--backends", default="rules,claude-cli")
     e.add_argument("--out", default=str(ROOT / "eval"))
-    e.add_argument("--gate", action="store_true", help="fail if any field scores below eval/baseline.json")
+    e.add_argument(
+        "--baseline",
+        default=str(ROOT / "eval" / "baseline.json"),
+        help="floors per corpus, kept apart from --out so a scratch run still gates",
+    )
+    e.add_argument("--gate", action="store_true", help="fail if any field scores below its corpus baseline")
     e.add_argument("--update-baseline", action="store_true", help="write the new scores as the baseline")
     e.set_defaults(func=_eval)
 

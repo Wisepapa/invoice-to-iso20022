@@ -1,0 +1,27 @@
+{
+ "id": "inv-023",
+ "backend": "claude-cli",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "prompt_version": "v1",
+ "ok": true,
+ "stop_reason": "tool_use",
+ "fields": {
+  "creditor_name": "Ostridge Packaging S.à r.l.",
+  "iban": "LU782021648769411765",
+  "bic": "NPTGLUU4",
+  "amount": "18088.95",
+  "currency": "EUR",
+  "due_date": "2026-01-26",
+  "reference": "RF10427360138808"
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 1371,
+  "cache_read_input_tokens": 1066,
+  "output_tokens": 768,
+  "thinking_tokens": 534
+ },
+ "cost_usd_list_price": 0.00092696,
+ "duration_ms": 4161
+}

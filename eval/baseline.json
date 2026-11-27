@@ -1,11 +1,42 @@
 {
- "rules": {
-  "creditor_name": 53,
-  "iban": 59,
-  "bic": 54,
-  "amount": 44,
-  "currency": 60,
-  "due_date": 44,
-  "reference": 46
+ "eval": {
+  "rules": {
+   "creditor_name": 53,
+   "iban": 59,
+   "bic": 54,
+   "amount": 44,
+   "currency": 60,
+   "due_date": 44,
+   "reference": 46
+  },
+  "claude-cli": {
+   "creditor_name": 60,
+   "iban": 60,
+   "bic": 60,
+   "amount": 60,
+   "currency": 60,
+   "due_date": 60,
+   "reference": 57
+  }
+ },
+ "dev": {
+  "rules": {
+   "creditor_name": 30,
+   "iban": 30,
+   "bic": 30,
+   "amount": 30,
+   "currency": 30,
+   "due_date": 30,
+   "reference": 30
+  },
+  "claude-cli": {
+   "creditor_name": 30,
+   "iban": 30,
+   "bic": 30,
+   "amount": 30,
+   "currency": 30,
+   "due_date": 30,
+   "reference": 30
+  }
  }
 }

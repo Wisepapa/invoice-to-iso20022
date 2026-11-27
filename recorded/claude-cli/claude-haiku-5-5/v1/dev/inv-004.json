@@ -1,0 +1,27 @@
+{
+ "id": "inv-004",
+ "backend": "claude-cli",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "prompt_version": "v1",
+ "ok": true,
+ "stop_reason": "tool_use",
+ "fields": {
+  "creditor_name": "Ardent Electrical AG",
+  "iban": "AT665284555780028492",
+  "bic": null,
+  "amount": "726.85",
+  "currency": "EUR",
+  "due_date": "2026-09-04",
+  "reference": "2026/7750-LB"
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 1340,
+  "cache_read_input_tokens": 1066,
+  "output_tokens": 610,
+  "thinking_tokens": 389
+ },
+ "cost_usd_list_price": 0.0008316600000000001,
+ "duration_ms": 9086
+}

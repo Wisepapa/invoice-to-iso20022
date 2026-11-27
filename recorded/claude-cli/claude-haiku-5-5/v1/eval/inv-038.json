@@ -1,0 +1,27 @@
+{
+ "id": "inv-038",
+ "backend": "claude-cli",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "prompt_version": "v1",
+ "ok": true,
+ "stop_reason": "tool_use",
+ "fields": {
+  "creditor_name": "Ravava Catering GmbH & Co. KG",
+  "iban": "DE04327861194901401544",
+  "bic": "RBRIDEV3B12",
+  "amount": "13592.89",
+  "currency": "EUR",
+  "due_date": "2026-09-04",
+  "reference": "RF813298937425529"
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 1547,
+  "cache_read_input_tokens": 1066,
+  "output_tokens": 569,
+  "thinking_tokens": 331
+ },
+ "cost_usd_list_price": 0.00093496,
+ "duration_ms": 9424
+}

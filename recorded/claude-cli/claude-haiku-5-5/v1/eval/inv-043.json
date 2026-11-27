@@ -1,0 +1,27 @@
+{
+ "id": "inv-043",
+ "backend": "claude-cli",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "prompt_version": "v1",
+ "ok": true,
+ "stop_reason": "tool_use",
+ "fields": {
+  "creditor_name": "Fenmark Catering N.V.",
+  "iban": "NL42VSKL5772435978",
+  "bic": "VSKLNLEWB12",
+  "amount": "25282.65",
+  "currency": "EUR",
+  "due_date": "2026-04-29",
+  "reference": "CUST6824/2026/1785"
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 1435,
+  "cache_read_input_tokens": 1066,
+  "output_tokens": 740,
+  "thinking_tokens": 501
+ },
+ "cost_usd_list_price": 0.0009370600000000001,
+ "duration_ms": 4320
+}

@@ -1,0 +1,27 @@
+{
+ "id": "inv-035",
+ "backend": "claude-cli",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "prompt_version": "v1",
+ "ok": true,
+ "stop_reason": "tool_use",
+ "fields": {
+  "creditor_name": "Tilstad Facility Services GmbH",
+  "iban": "CH2754690374974706135",
+  "bic": "SQFZCHJMB12",
+  "amount": "27142.90",
+  "currency": "CHF",
+  "due_date": "2026-02-22",
+  "reference": "INV-2026-2151-CI"
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 1257,
+  "cache_read_input_tokens": 1066,
+  "output_tokens": 477,
+  "thinking_tokens": 238
+ },
+ "cost_usd_list_price": 0.0008075600000000001,
+ "duration_ms": 7382
+}

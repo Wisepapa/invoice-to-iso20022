@@ -1,0 +1,27 @@
+{
+ "id": "inv-042",
+ "backend": "claude-cli",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "prompt_version": "v1",
+ "ok": true,
+ "stop_reason": "tool_use",
+ "fields": {
+  "creditor_name": "Studio Korava",
+  "iban": "LU887647464640751415",
+  "bic": "QESJLUQ3",
+  "amount": "60594.26",
+  "currency": "EUR",
+  "due_date": "2026-04-06",
+  "reference": "PO-09512"
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 1345,
+  "cache_read_input_tokens": 1066,
+  "output_tokens": 561,
+  "thinking_tokens": 339
+ },
+ "cost_usd_list_price": 0.00078696,
+ "duration_ms": 3666
+}

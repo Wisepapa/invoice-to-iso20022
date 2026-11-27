@@ -1,0 +1,27 @@
+{
+ "id": "inv-003",
+ "backend": "claude-cli",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "prompt_version": "v1",
+ "ok": true,
+ "stop_reason": "tool_use",
+ "fields": {
+  "creditor_name": "Eldava Translations GmbH & Co. KG",
+  "iban": "DE27789012663477641586",
+  "bic": "JGBTDESOXXX",
+  "amount": "10678.58",
+  "currency": "EUR",
+  "due_date": "2026-05-16",
+  "reference": "RF84370523040"
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 1347,
+  "cache_read_input_tokens": 1066,
+  "output_tokens": 697,
+  "thinking_tokens": 460
+ },
+ "cost_usd_list_price": 0.0009498600000000002,
+ "duration_ms": 3955
+}

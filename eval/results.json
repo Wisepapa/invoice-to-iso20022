@@ -1,7 +1,8 @@
 {
  "corpus": "eval",
  "titles": {
-  "rules": "rules"
+  "rules": "rules",
+  "claude-cli": "claude-cli (claude-haiku-5-5)"
  },
  "scores": [
   {
@@ -112,7 +113,7 @@
      "id": "inv-006",
      "field": "iban",
      "expected": "BE40506908746463",
-     "predicted": "XR006034ISSUEDJUN10"
+     "predicted": null
     },
     {
      "id": "inv-006",
@@ -451,6 +452,341 @@
      "predicted": null
     }
    ]
+  },
+  {
+   "backend": "claude-cli",
+   "n": 60,
+   "correct": {
+    "creditor_name": 60,
+    "iban": 60,
+    "bic": 60,
+    "amount": 60,
+    "currency": 60,
+    "due_date": 60,
+    "reference": 57
+   },
+   "all_fields": 57,
+   "decisions": 60,
+   "by_tag": {
+    "accented_name": [
+     6,
+     6
+    ],
+    "balance_due": [
+     4,
+     4
+    ],
+    "decimal_comma": [
+     37,
+     40
+    ],
+    "delivery_date": [
+     6,
+     6
+    ],
+    "greek": [
+     4,
+     5
+    ],
+    "iban_compact": [
+     8,
+     8
+    ],
+    "iban_irregular_spacing": [
+     6,
+     6
+    ],
+    "iban_line_break": [
+     3,
+     4
+    ],
+    "missing_bic": [
+     6,
+     6
+    ],
+    "no_legal_form": [
+     4,
+     4
+    ],
+    "non_eur": [
+     4,
+     4
+    ],
+    "reference_is_invoice_number": [
+     8,
+     8
+    ],
+    "rf_reference": [
+     14,
+     16
+    ],
+    "terms_only": [
+     6,
+     6
+    ],
+    "two_accounts": [
+     4,
+     4
+    ],
+    "two_dates": [
+     14,
+     14
+    ],
+    "unseen_layout": [
+     21,
+     23
+    ]
+   },
+   "missing": [],
+   "misses": [
+    {
+     "id": "inv-005",
+     "field": "reference",
+     "expected": "RF3871294485",
+     "predicted": "RF384471294485"
+    },
+    {
+     "id": "inv-030",
+     "field": "reference",
+     "expected": "RF86940620910",
+     "predicted": "RF869406209110"
+    },
+    {
+     "id": "inv-045",
+     "field": "reference",
+     "expected": "CUST 0275 / 2026/1684",
+     "predicted": "2026/1684"
+    }
+   ]
   }
- ]
+ ],
+ "outcomes": {
+  "rules": {
+   "paid_right": [
+    "inv-001",
+    "inv-002",
+    "inv-003",
+    "inv-007",
+    "inv-009",
+    "inv-011",
+    "inv-012",
+    "inv-016",
+    "inv-020",
+    "inv-022",
+    "inv-023",
+    "inv-025",
+    "inv-026",
+    "inv-027",
+    "inv-029",
+    "inv-030",
+    "inv-033",
+    "inv-036",
+    "inv-037",
+    "inv-042",
+    "inv-044",
+    "inv-046",
+    "inv-048",
+    "inv-049",
+    "inv-050",
+    "inv-051",
+    "inv-052",
+    "inv-053",
+    "inv-054",
+    "inv-055",
+    "inv-056",
+    "inv-057",
+    "inv-058"
+   ],
+   "paid_wrong": {
+    "inv-015": [
+     "creditor_name"
+    ],
+    "inv-018": [
+     "creditor_name",
+     "bic"
+    ],
+    "inv-028": [
+     "creditor_name",
+     "bic"
+    ],
+    "inv-031": [
+     "creditor_name",
+     "bic"
+    ],
+    "inv-047": [
+     "creditor_name",
+     "bic"
+    ],
+    "inv-059": [
+     "creditor_name",
+     "bic",
+     "reference"
+    ]
+   },
+   "money_wrong": [],
+   "held": {
+    "inv-005": [
+     "no amount"
+    ],
+    "inv-006": [
+     "no IBAN"
+    ],
+    "inv-008": [
+     "no amount"
+    ],
+    "inv-010": [
+     "no amount"
+    ],
+    "inv-013": [
+     "no amount"
+    ],
+    "inv-014": [
+     "no amount"
+    ],
+    "inv-017": [
+     "no amount"
+    ],
+    "inv-019": [
+     "no amount"
+    ],
+    "inv-021": [
+     "no amount"
+    ],
+    "inv-024": [
+     "no amount"
+    ],
+    "inv-032": [
+     "no amount"
+    ],
+    "inv-038": [
+     "no amount"
+    ],
+    "inv-039": [
+     "no amount"
+    ],
+    "inv-040": [
+     "no amount"
+    ],
+    "inv-043": [
+     "no amount"
+    ],
+    "inv-045": [
+     "no amount"
+    ],
+    "inv-060": [
+     "no amount"
+    ]
+   },
+   "held_not_found": [
+    "inv-005",
+    "inv-006",
+    "inv-008",
+    "inv-010",
+    "inv-013",
+    "inv-014",
+    "inv-017",
+    "inv-019",
+    "inv-021",
+    "inv-024",
+    "inv-032",
+    "inv-038",
+    "inv-039",
+    "inv-040",
+    "inv-043",
+    "inv-045",
+    "inv-060"
+   ],
+   "held_check_failed": [],
+   "refused_right": [
+    "inv-004",
+    "inv-034",
+    "inv-035",
+    "inv-041"
+   ],
+   "paid_not_euro": []
+  },
+  "claude-cli": {
+   "paid_right": [
+    "inv-001",
+    "inv-002",
+    "inv-003",
+    "inv-006",
+    "inv-007",
+    "inv-008",
+    "inv-009",
+    "inv-010",
+    "inv-011",
+    "inv-012",
+    "inv-013",
+    "inv-014",
+    "inv-015",
+    "inv-016",
+    "inv-017",
+    "inv-018",
+    "inv-019",
+    "inv-020",
+    "inv-021",
+    "inv-022",
+    "inv-023",
+    "inv-024",
+    "inv-025",
+    "inv-026",
+    "inv-027",
+    "inv-028",
+    "inv-029",
+    "inv-031",
+    "inv-032",
+    "inv-033",
+    "inv-036",
+    "inv-037",
+    "inv-038",
+    "inv-039",
+    "inv-040",
+    "inv-042",
+    "inv-043",
+    "inv-044",
+    "inv-046",
+    "inv-047",
+    "inv-048",
+    "inv-049",
+    "inv-050",
+    "inv-051",
+    "inv-052",
+    "inv-053",
+    "inv-054",
+    "inv-055",
+    "inv-056",
+    "inv-057",
+    "inv-058",
+    "inv-059",
+    "inv-060"
+   ],
+   "paid_wrong": {
+    "inv-045": [
+     "reference"
+    ]
+   },
+   "money_wrong": [],
+   "held": {
+    "inv-005": [
+     "reference RF384471294485 fails the ISO 11649 check"
+    ],
+    "inv-030": [
+     "reference RF869406209110 fails the ISO 11649 check"
+    ]
+   },
+   "held_not_found": [],
+   "held_check_failed": [
+    "inv-005",
+    "inv-030"
+   ],
+   "refused_right": [
+    "inv-004",
+    "inv-034",
+    "inv-035",
+    "inv-041"
+   ],
+   "paid_not_euro": []
+  }
+ }
 }

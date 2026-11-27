@@ -1,0 +1,27 @@
+{
+ "id": "inv-010",
+ "backend": "claude-cli",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "prompt_version": "v1",
+ "ok": true,
+ "stop_reason": "tool_use",
+ "fields": {
+  "creditor_name": "Brückora Engineering AG",
+  "iban": "AT930808179013070250",
+  "bic": "UFTKATGOB12",
+  "amount": "42802.70",
+  "currency": "EUR",
+  "due_date": "2026-08-23",
+  "reference": "PO-76172"
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 1607,
+  "cache_read_input_tokens": 1066,
+  "output_tokens": 517,
+  "thinking_tokens": 290
+ },
+ "cost_usd_list_price": 0.0008934600000000001,
+ "duration_ms": 5972
+}

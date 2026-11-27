@@ -44,3 +44,59 @@ date, reference) break as soon as the labels change language.
 - The prompt is written and tuned on the dev set only. The eval set is run once per prompt version,
   and every run's raw outputs are committed under `recorded/`.
 - The gate (`eval/baseline.json`) fails any change that lowers any field's score for any backend.
+
+## claude-cli result (Haiku 5.5, prompt v1, eval set, one run)
+
+`claude -p` with `claude-haiku-5-5`, the same prompt as on dev (30/30 there, so dev gave no signal to tune on).
+60 invoices, 2,451 input + 627 output tokens per invoice, $0.052 at list price for the run, 5.0 s per invoice.
+Outputs in `recorded/claude-cli/claude-haiku-5-5/v1/eval/`.
+
+| | rules | Haiku 5.5 |
+|---|---|---|
+| All 7 fields right, all 60 | 37 | 57 |
+| All 7 fields right, 23 unseen layouts | 0 | 21 |
+
+The three misses are all the remittance reference:
+
+| Invoice | Label | Haiku | What happens to it |
+|---|---|---|---|
+| inv-005 (unseen layout) | RF3871294485 | RF384471294485 | held: fails the ISO 11649 check |
+| inv-030 (Greek, IBAN on two lines) | RF86940620910 | RF869406209110 | held: fails the ISO 11649 check |
+| inv-045 (unseen layout) | CUST 0275 / 2026/1684 | 2026/1684 | paid, with a shortened free-text reference |
+
+Haiku added digits inside both RF references. The prompt was not changed for them: a change tuned on the eval set
+would make the eval set a dev set. The RF check digits catch exactly this, so `transfer_from` now holds a reference
+that has the RF shape but fails its check, instead of paying it.
+
+## What would reach the bank
+
+Field scores do not say what a wrong field costs. The eval now runs every extraction through the payment checks
+(`sepa/pain001.transfer_from`: euro only, IBAN, BIC shape, RF check digits, amount range) and counts the outcome:
+
+| 60 invoices | rules | Haiku 5.5 |
+|---|---|---|
+| Paid, all 7 fields right | 33 | 53 |
+| Paid with a wrong field | 6 | 1 |
+| ... of which a wrong amount or IBAN | 0 | 0 |
+| Held: a field not found | 17 | 0 |
+| Held: a value failed a check | 0 | 2 |
+| Not euro: refused | 4 | 4 |
+| Not euro: paid anyway | 0 | 0 |
+
+The rules backend fails by not finding the amount (16 invoices) or the IBAN (1). Haiku fails by finding a wrong value,
+and on these 60 invoices the check digits stopped both cases where that value was in a check-digit field.
+The rules' six wrong payments are wrong creditor names and BICs on unseen layouts: the money goes to the right
+account, under the wrong name.
+
+## Two holes this table found
+
+1. **The IBAN check passed junk.** On inv-006 the rules read `XR006034ISSUEDJUN10` as an IBAN and the payment check
+   accepted it: for a country code it did not know, `iban.is_valid` ran MOD 97-10 alone, which about one random
+   string in 97 passes. The check now accepts only the 42 IBAN countries in the SEPA schemes' scope, each at its
+   registry length and BBAN format (sources: `docs/2026-11-27-standards-sources.md`, section 6). `rules.py` was not
+   edited and is byte-identical to the freeze at `1021a5e`; it calls the shared check, so inv-006 now gives no IBAN
+   and is held. No field score changed.
+2. **The gate could pass with nothing to compare.** It read `baseline.json` from the `--out` folder, so a run with a
+   scratch `--out` found no baseline and printed `GATE PASS`. The baseline now has its own path (`--baseline`,
+   default `eval/baseline.json`) and is kept per corpus. A gate run on a corpus with no baseline fails. Checked by hand:
+   a copy of the baseline with Haiku's reference floor raised from 57 to 58 makes the gate exit 1.

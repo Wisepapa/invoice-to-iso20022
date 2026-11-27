@@ -147,6 +147,12 @@ unstructured addresses stay supported after the 30 Sep 2026 update.
   question mark U+037E, and all combining marks U+0300-U+036F. The only one-to-many entries are Θ, Χ, Ψ and their lower
   case. Because Η maps to I, Β to V and Ω to O, the mapping is not reversible.
 
+- **The code against the table.** `src/invoice2iso/sepa/charset.py` writes the conversion as rules, and
+  `scripts/check_epc217.py` compares it with every row of the downloaded spreadsheet. Result on 27 Nov 2026: 982 rows
+  agree, 101 are wider on purpose (the table gives a full stop for letters with a macron, caron, horn and similar; the code
+  keeps the base letter, which is valid Latin and keeps a name readable), 4 have no conversion in the table, 2 follow the
+  s.6.2 sender rule (`@` -> `(at)`, `&` -> `+`) where column D differs, and **0 differ**.
+
 ## 4. R-transactions: reason codes, code sets, time limits
 
 The rulebook lists reasons in words (AT-R004, AT-R051, AT-R071, RB PDF p. 64-67, s.4.6.1) and says the document
@@ -226,8 +232,34 @@ message to be used (RB PDF p. 31).
   XSD headers. Verdict for committing EPC XSDs to a public non-commercial learning repo with source acknowledgement:
   **allowed on the face of this sentence**; the "non-commercial" condition would bind anyone reusing the repo commercially.
 
+## 6. IBAN countries and formats in the SEPA scope
+
+**Which countries.** EPC409-09, "EPC list of countries/territories included in the SEPA Payment Schemes' geographical
+scope", Version 8.0, "Date issued: 24 December 2025", 7 pages, from
+https://www.europeanpaymentscouncil.eu/sites/default/files/kb/file/2025-12/EPC409-09%20EPC%20List%20of%20SEPA%20Scheme%20Countries%20v8.0.pdf
+(HTTP 200, 376,370 bytes). Section 5 (PDF p. 3-7) lists 57 countries and territories with their BIC country code, IBAN
+country code and currency. They use **42 IBAN country codes**: AD AL AT BE BG CH CY CZ DE DK EE ES FI FR GB GI GR HR HU IE
+IS IT LI LT LU LV MC MD ME MK MT NL NO PL PT RO RS SE SI SK SM VA. The French overseas regions and collectivities (GF, GP,
+MQ, YT, RE, BL, MF, PM) have their own BIC code but use FR in IBANs; Guernsey, Jersey and the Isle of Man use GB.
+Section 3 (PDF p. 3): Montenegro and Albania joined with an earliest operational date of 5 October 2025, North Macedonia
+and Moldova on the same date, Serbia from May 2026.
+
+**Lengths and BBAN formats.** The SWIFT IBAN Registry is the source. swift.com returned HTTP 403 (a 5.3 KB HTML page,
+the same as iso20022.org in section 5) for both https://www.swift.com/standards/data-standards/iban and the registry
+PDF link https://www.swift.com/dsp/resources/documents/iban_registry.pdf, so it was not opened. I did not try other
+routes. The values in `src/invoice2iso/iban.py` were read from python-stdnum 2.2 (PyPI wheel
+`python_stdnum-2.2-py3-none-any.whl`, file `stdnum/iban.dat`). That file is a parsed copy of the registry: its header
+says "generated from iban-registry-v101.txt", "downloaded from https://www.swift.com/node/11971". It holds 89
+countries; the code keeps the 42 above. The library is not a dependency; only the formats were copied, as data.
+Cross-check: the lengths of the 9 countries the generator uses (AT 20, BE 16, CH 21, DE 22, GB 22, GR 27, IE 22,
+LU 20, NL 18) agree with each registry example IBAN in `tests/test_iban.py`.
+
+**What the check does now** (`iban.problem`), in order: IBAN shape; country in the 42; length for that country; BBAN
+format (`n` digits, `a` capital letters, `c` either); MOD 97-10 (ISO 13616). The first failure is the reason given.
+
 ## Open items
 1. iso20022.org: terms of use, XSD catalogue URLs, External Code Sets (release URL, formats, redistribution) not read.
+1b. SWIFT IBAN Registry not opened (403): compare the 42 BBAN formats in `iban.py` with the registry PDF in a browser.
 2. EPC135-18 (reason code guidance) not opened; the IG tables above are the mapping source used.
 3. The IGs' cover abstracts say rulebook "Version 1.1" while the EPC pages say 1.2; no IG text change was found beyond the address note.
 4. The IG gives no IBAN check-digit rule and no execution-date window rule; rulebook s.4.2 (time cycle) was not read in full.

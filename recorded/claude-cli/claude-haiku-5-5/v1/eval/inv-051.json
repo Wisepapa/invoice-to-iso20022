@@ -1,0 +1,27 @@
+{
+ "id": "inv-051",
+ "backend": "claude-cli",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "prompt_version": "v1",
+ "ok": true,
+ "stop_reason": "tool_use",
+ "fields": {
+  "creditor_name": "Studio Ostholt",
+  "iban": "NL92LMQN3470563053",
+  "bic": "LMQNNLJGXXX",
+  "amount": "11197.29",
+  "currency": "EUR",
+  "due_date": "2027-01-06",
+  "reference": "PO-31830"
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 1421,
+  "cache_read_input_tokens": 1066,
+  "output_tokens": 713,
+  "thinking_tokens": 483
+ },
+ "cost_usd_list_price": 0.00092636,
+ "duration_ms": 10876
+}

@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from invoice2iso.evaluate import gate_failures, render_split, same, score
+from invoice2iso.evaluate import gate_check, gate_failures, outcomes, render_split, same, score
 from invoice2iso.fields import Extraction
 
 
@@ -110,3 +110,58 @@ def test_split_table_scores_seen_and_unseen_layouts_apart():
 
 def test_no_split_table_without_unseen_layouts():
     assert render_split({"rules": {}}, LABELS, {"rules": "rules"}) is None
+
+
+def _label(id_, pay=True, **fields):
+    base = {**LABELS[0]["fields"], **fields}
+    return {"id": id_, "tags": [], "pay": pay, "fields": base}
+
+
+def test_outcomes_count_what_would_reach_the_bank():
+    labels = [
+        _label("right"),
+        _label("wrong-date"),
+        _label("wrong-amount"),
+        _label("held-rf", reference="RF18539007547034"),
+        _label("refused", pay=False, currency="USD"),
+        _label("paid-usd", pay=False, currency="USD"),
+    ]
+    predictions = {
+        "right": Extraction.from_dict(labels[0]["fields"]),
+        "wrong-date": Extraction.from_dict({**labels[1]["fields"], "due_date": "2026-01-02"}),
+        "wrong-amount": Extraction.from_dict({**labels[2]["fields"], "amount": "100.00"}),
+        "held-rf": Extraction.from_dict({**labels[3]["fields"], "reference": "RF185390075470344"}),
+        "refused": Extraction.from_dict(labels[4]["fields"]),
+        "paid-usd": Extraction.from_dict({**labels[5]["fields"], "currency": "EUR"}),
+    }
+    result = outcomes(labels, predictions)
+    assert result.paid_right == ["right"]
+    assert result.paid_wrong == {"wrong-date": ["due_date"], "wrong-amount": ["amount"]}
+    assert result.money_wrong == ["wrong-amount"]
+    assert list(result.held) == ["held-rf"]
+    assert result.refused_right == ["refused"]
+    assert result.paid_not_euro == ["paid-usd"]
+
+
+def test_held_splits_a_field_not_found_from_a_check_that_failed():
+    labels = [_label("no-amount"), _label("bad-rf")]
+    predictions = {
+        "no-amount": Extraction(**{**LABELS[0]["fields"], "amount": None}),
+        "bad-rf": Extraction(**{**LABELS[0]["fields"], "reference": "RF185390075470344"}),
+    }
+    result = outcomes(labels, predictions)
+    assert result.held_not_found == ["no-amount"]
+    assert result.held_check_failed == ["bad-rf"]
+
+
+def test_gate_reads_the_floor_of_its_own_corpus():
+    doc = {"eval": {"rules": {"iban": 59}}, "dev": {"rules": {"iban": 30}}}
+    assert gate_check(doc, "dev", {"rules": {"iban": 30}}) == []
+    assert gate_check(doc, "eval", {"rules": {"iban": 58}}) == ["rules iban: 58 < baseline 59"]
+
+
+def test_a_gate_with_nothing_to_compare_fails():
+    # A gate that passes because it found no baseline is the bug it exists to catch.
+    assert gate_check({"dev": {"rules": {"iban": 30}}}, "eval", {"rules": {"iban": 60}}) == [
+        "no baseline for the eval set: run with --update-baseline first"
+    ]

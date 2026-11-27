@@ -1,0 +1,27 @@
+{
+ "id": "inv-030",
+ "backend": "claude-cli",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "prompt_version": "v1",
+ "ok": true,
+ "stop_reason": "tool_use",
+ "fields": {
+  "creditor_name": "Πληροφορική Αιγαίου Α.Ε.",
+  "iban": "GR7523082231297118691987870",
+  "bic": "NAEQGRGPXXX",
+  "amount": "582.68",
+  "currency": "EUR",
+  "due_date": "2026-10-17",
+  "reference": "RF869406209110"
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 1546,
+  "cache_read_input_tokens": 1066,
+  "output_tokens": 586,
+  "thinking_tokens": 343
+ },
+ "cost_usd_list_price": 0.0010464600000000001,
+ "duration_ms": 7233
+}

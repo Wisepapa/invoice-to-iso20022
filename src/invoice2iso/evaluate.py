@@ -122,6 +122,13 @@ def gate_failures(baseline: dict, current: dict) -> list[str]:
     return failures
 
 
+def gate_check(baseline: dict, corpus: str, current: dict) -> list[str]:
+    """The gate on one corpus: no field may score below that corpus's baseline, and a baseline must exist."""
+    if corpus not in baseline:
+        return [f"no baseline for the {corpus} set: run with --update-baseline first"]
+    return gate_failures(baseline[corpus], current)
+
+
 def _cell(ok: int, n: int) -> str:
     return f"{ok}/{n} ({100 * ok / n:.0f}%)" if n else "-"
 
@@ -167,6 +174,91 @@ def render_split(
     return "\n".join(lines)
 
 
+MONEY_FIELDS = ("amount", "iban")  # a wrong value here sends the wrong money, or to the wrong account
+
+
+@dataclass
+class Outcomes:
+    """What each invoice would become if its extraction went straight into the payment file."""
+
+    paid_right: list[str] = field(default_factory=list)
+    paid_wrong: dict[str, list[str]] = field(default_factory=dict)
+    held: dict[str, list[str]] = field(default_factory=dict)
+    refused_right: list[str] = field(default_factory=list)
+    paid_not_euro: list[str] = field(default_factory=list)
+
+    @property
+    def money_wrong(self) -> list[str]:
+        return [doc for doc, wrong in self.paid_wrong.items() if set(wrong) & set(MONEY_FIELDS)]
+
+    @property
+    def held_not_found(self) -> list[str]:
+        """Held only because a field was not extracted at all ("no amount", "no IBAN"...)."""
+        return [doc for doc, reasons in self.held.items() if all(r.startswith("no ") for r in reasons)]
+
+    @property
+    def held_check_failed(self) -> list[str]:
+        """Held because a value was found but failed a check: a check digit, the SEPA scope, a format."""
+        return [doc for doc in self.held if doc not in self.held_not_found]
+
+    def as_dict(self) -> dict:
+        return {
+            "paid_right": self.paid_right,
+            "paid_wrong": self.paid_wrong,
+            "money_wrong": self.money_wrong,
+            "held": self.held,
+            "held_not_found": self.held_not_found,
+            "held_check_failed": self.held_check_failed,
+            "refused_right": self.refused_right,
+            "paid_not_euro": self.paid_not_euro,
+        }
+
+
+def outcomes(labels: list[dict], predictions: dict[str, Extraction]) -> Outcomes:
+    """Run each extraction through the payment checks (pain001.transfer_from), then compare with the label."""
+    from invoice2iso.sepa.pain001 import NotPayable, transfer_from
+
+    result = Outcomes()
+    for label in labels:
+        predicted = predictions.get(label["id"], Extraction())
+        try:
+            transfer_from(predicted, label["id"])
+        except NotPayable as refused:
+            if label["pay"]:
+                result.held[label["id"]] = refused.reasons
+            else:
+                result.refused_right.append(label["id"])
+            continue
+        if not label["pay"]:
+            result.paid_not_euro.append(label["id"])
+            continue
+        values = predicted.as_dict()
+        wrong = [name for name in FIELDS if not same(name, label["fields"][name], values[name])]
+        if wrong:
+            result.paid_wrong[label["id"]] = wrong
+        else:
+            result.paid_right.append(label["id"])
+    return result
+
+
+def render_outcomes(results: dict[str, Outcomes], titles: dict[str, str], n: int) -> str:
+    heads = [titles.get(name, name) for name in results]
+    rows = [
+        ("Paid, all 7 fields right", lambda o: len(o.paid_right)),
+        ("Paid with a wrong field", lambda o: len(o.paid_wrong)),
+        ("... of which a wrong amount or IBAN", lambda o: len(o.money_wrong)),
+        ("Held for review: a field not found", lambda o: len(o.held_not_found)),
+        ("Held for review: a value failed a check", lambda o: len(o.held_check_failed)),
+        ("Not euro: refused", lambda o: len(o.refused_right)),
+        ("Not euro: paid anyway", lambda o: len(o.paid_not_euro)),
+    ]
+    lines = [f"| If every extraction went to the bank ({n} invoices) | " + " | ".join(heads) + " |"]
+    lines.append("|---|" + "---|" * len(results))
+    for title, count in rows:
+        lines.append(f"| {title} | " + " | ".join(str(count(o)) for o in results.values()) + " |")
+    return "\n".join(lines)
+
+
 def render_tags(scores: list[Score], titles: dict[str, str]) -> str:
     heads = [titles.get(s.backend, s.backend) for s in scores]
     lines = ["| Hard case (invoices) | " + " | ".join(heads) + " |", "|---|" + "---|" * len(scores)]
@@ -193,7 +285,16 @@ def predictions_for(backend_name: str, corpus: Path, labels: list[dict]) -> tupl
     return replay(backend_name, corpus, labels)
 
 
-def run_eval(corpus: Path, backends: list[str], out_dir: Path, gate: bool, update_baseline: bool) -> int:
+def _cost_lines(backends: list[str], corpus: Path) -> str:
+    from invoice2iso.extract.recorded import cost_line, load
+
+    lines = [cost_line(load(name, corpus)) for name in backends]
+    return "\n".join(f"- {line}" for line in lines if line)
+
+
+def run_eval(
+    corpus: Path, backends: list[str], out_dir: Path, baseline_path: Path, gate: bool, update_baseline: bool
+) -> int:
     from invoice2iso.generate.corpus import read_labels
 
     labels = read_labels(corpus)
@@ -208,9 +309,16 @@ def run_eval(corpus: Path, backends: list[str], out_dir: Path, gate: bool, updat
     if not scores:
         return 1
     split = render_split(all_predictions, labels, titles)
-    body = "\n\n".join(
-        part for part in (render_table(scores, titles), split, render_tags(scores, titles)) if part
+    paid = {name: outcomes(labels, predicted) for name, predicted in all_predictions.items()}
+    costs = _cost_lines([name for name in all_predictions if name != "rules"], corpus)
+    parts = (
+        render_table(scores, titles),
+        render_outcomes(paid, titles, len(labels)),
+        split,
+        render_tags(scores, titles),
+        costs,
     )
+    body = "\n\n".join(part for part in parts if part)
     print(body)
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "results.md").write_text(
@@ -219,21 +327,29 @@ def run_eval(corpus: Path, backends: list[str], out_dir: Path, gate: bool, updat
     )
     (out_dir / "results.json").write_text(
         json.dumps(
-            {"corpus": corpus.name, "titles": titles, "scores": [s.as_dict() for s in scores]},
+            {
+                "corpus": corpus.name,
+                "titles": titles,
+                "scores": [s.as_dict() for s in scores],
+                "outcomes": {name: o.as_dict() for name, o in paid.items()},
+            },
             ensure_ascii=False,
             indent=1,
         ),
         encoding="utf-8",
     )
     current = {s.backend: s.correct for s in scores}
-    baseline_path = out_dir / "baseline.json"
     baseline = json.loads(baseline_path.read_text(encoding="utf-8")) if baseline_path.exists() else {}
-    failures = gate_failures(baseline, current)
+    if update_baseline:
+        failures = gate_failures(baseline.get(corpus.name, {}), current)
+        if not failures:
+            baseline[corpus.name] = {**baseline.get(corpus.name, {}), **current}
+            baseline_path.write_text(json.dumps(baseline, indent=1) + "\n", encoding="utf-8")
+            print(f"baseline written: {baseline_path} ({corpus.name} set)")
+    else:
+        failures = gate_check(baseline, corpus.name, current)
     for failure in failures:
         print(f"GATE FAIL {failure}")
-    if update_baseline and not failures:
-        baseline_path.write_text(json.dumps({**baseline, **current}, indent=1) + "\n", encoding="utf-8")
-        print(f"baseline written: {baseline_path}")
     if gate:
         print("GATE PASS" if not failures else "GATE FAIL")
     return 1 if (gate and failures) else 0
