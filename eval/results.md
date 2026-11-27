@@ -53,4 +53,4 @@
 | `two_dates` (14) | 14/14 | 14/14 |
 | `unseen_layout` (23) | 0/23 | 21/23 |
 
-- claude-haiku-5-5: 60 invoices, 2,451 input + 627 output tokens per invoice, $0.052 at list price in all, 5.0 s per invoice
+- claude-haiku-5-5: 60 invoices, 2,451 input + 627 output tokens per invoice, $0.030 at list price in all, 5.0 s per invoice

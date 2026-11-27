@@ -48,7 +48,9 @@ date, reference) break as soon as the labels change language.
 ## claude-cli result (Haiku 5.5, prompt v1, eval set, one run)
 
 `claude -p` with `claude-haiku-5-5`, the same prompt as on dev (30/30 there, so dev gave no signal to tune on).
-60 invoices, 2,451 input + 627 output tokens per invoice, $0.052 at list price for the run, 5.0 s per invoice.
+60 invoices, 2,451 input + 627 output tokens per invoice (393 of them thinking), 5.0 s per invoice. At the
+published Haiku 5.5 prices (`src/invoice2iso/extract/prices.py`) the run costs $0.030; the CLI's own figure,
+kept in each recording as `cost_usd_list_price`, says $0.052. The eval prices every backend from the one table.
 Outputs in `recorded/claude-cli/claude-haiku-5-5/v1/eval/`.
 
 | | rules | Haiku 5.5 |
@@ -100,3 +102,17 @@ account, under the wrong name.
    scratch `--out` found no baseline and printed `GATE PASS`. The baseline now has its own path (`--baseline`,
    default `eval/baseline.json`) and is kept per corpus. A gate run on a corpus with no baseline fails. Checked by hand:
    a copy of the baseline with Haiku's reference floor raised from 57 to 58 makes the gate exit 1.
+
+## anthropic backend (Messages API): built, tested, not run
+
+`src/invoice2iso/extract/anthropic_api.py` sends the same system prompt, schema, model (`claude-haiku-5-5`) and effort
+(`medium`) as the claude-cli backend, with the schema as a structured output (`output_config.format`). It reads
+`ANTHROPIC_API_KEY` from the environment or from a git-ignored `.env`. A `stop_reason` other than `end_turn`
+(a refusal, a cut at `max_tokens`) is recorded as no extraction.
+
+- Tested against a fake client, and against the real SDK (anthropic 2.14.0, the version on PyPI on 27 Nov 2026)
+  through a mock HTTP transport: the test reads the request body the SDK sends and parses a reply into the
+  record. That test runs only when the SDK is installed. The 2.x SDK runs on `httpx2`, not `httpx`.
+- **Not run against the API**: there is no API key on this machine. No eval column comes from it.
+- Price of a full eval run, before running it: about $0.03 (60 invoices at the claude-cli run's token counts and
+  the published Haiku 5.5 prices), if the API counts the same tokens as the CLI did.

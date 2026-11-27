@@ -9,6 +9,7 @@ import json
 from collections.abc import Callable
 from pathlib import Path
 
+from invoice2iso.extract.prices import record_price
 from invoice2iso.extract.prompt import PROMPT_VERSION, parse_fields
 from invoice2iso.fields import Extraction
 
@@ -99,9 +100,10 @@ def cost_line(records: list[dict]) -> str:
         for r in records
     )
     tokens_out = sum(r["usage"]["output_tokens"] for r in records)
-    dollars = sum(r.get("cost_usd_list_price") or 0 for r in records)
+    prices = [record_price(r) for r in records]
+    dollars = "no list price for this model" if None in prices else f"${sum(prices):.3f} at list price in all"
     seconds = sum(r.get("duration_ms") or 0 for r in records) / 1000
     return (
         f"{records[0]['model']}: {n} invoices, {tokens_in / n:,.0f} input + {tokens_out / n:,.0f} "
-        f"output tokens per invoice, ${dollars:.3f} at list price in all, {seconds / n:.1f} s per invoice"
+        f"output tokens per invoice, {dollars}, {seconds / n:.1f} s per invoice"
     )
