@@ -22,6 +22,7 @@ NS = "urn:iso:std:iso:20022:tech:xsd:pain.001.001.09"
 BIC_SHAPE = r"[A-Z0-9]{4}[A-Z]{2}[A-Z0-9]{2}([A-Z0-9]{3})?"  # BICFIDec2014Identifier, IG 2.55
 RF_SHAPE = r"RF[0-9]{2}[A-Z0-9]+"
 MIN_AMOUNT, MAX_AMOUNT = Decimal("0.01"), Decimal("999999999.99")  # IG 2.95, AT-T002
+NOT_EURO = "currency"  # how the one final refusal reason starts
 
 
 @dataclass(frozen=True)
@@ -55,6 +56,11 @@ class NotPayable(ValueError):
         super().__init__(f"{invoice_id}: " + "; ".join(reasons))
         self.invoice_id, self.reasons = invoice_id, reasons
 
+    @property
+    def not_euro(self) -> bool:
+        """Refused for good: SEPA moves euro only. Any other reason is a hold for a person to look at."""
+        return any(r.startswith(NOT_EURO) for r in self.reasons)
+
 
 def _amount(value: str | None, reasons: list[str]) -> Decimal | None:
     if value is None:
@@ -82,7 +88,7 @@ def transfer_from(fields: Extraction, invoice_id: str) -> Transfer:
     if fields.currency is None:
         reasons.append("no currency")
     elif fields.currency.upper() != "EUR":
-        reasons.append(f"currency {fields.currency}: SEPA credit transfers are in euro only (IG 2.95)")
+        reasons.append(f"{NOT_EURO} {fields.currency}: SEPA credit transfers are in euro only (IG 2.95)")
     account = iban.compact(fields.iban) if fields.iban else None
     if account is None:
         reasons.append("no IBAN")

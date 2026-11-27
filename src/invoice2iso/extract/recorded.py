@@ -74,6 +74,19 @@ def replay(
     return predictions, f"{backend} ({model})"
 
 
+class NotRecorded(LookupError):
+    pass
+
+
+def lookup(backend_name: str, pdf: Path, base: Path = RECORDED) -> Extraction:
+    """The recorded output for one invoice: its folder name is the corpus, its file stem the invoice id."""
+    path = folder(*split_name(backend_name), Path(pdf).parent, base) / f"{Path(pdf).stem}.json"
+    if not path.exists():
+        raise NotRecorded(f"no recorded {backend_name} output for {Path(pdf).stem} (looked in {path.parent})")
+    rec = json.loads(path.read_text(encoding="utf-8"))
+    return parse_fields(rec["fields"]) if rec["ok"] else Extraction()
+
+
 def cost_line(records: list[dict]) -> str:
     """One line for the results: tokens and list-price dollars per invoice."""
     if not records:

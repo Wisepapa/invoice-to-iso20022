@@ -1,4 +1,4 @@
-"""Command line: generate, extract, record, eval."""
+"""Command line: generate, extract, record, eval, pay, validate."""
 
 from __future__ import annotations
 
@@ -63,6 +63,83 @@ def _eval(args: argparse.Namespace) -> int:
     )
 
 
+PAIN001 = "pain.001.001.09"
+OTHER_SOURCES = {"xsd": "EPC132-08 XSD", "xml": "XML"}
+
+
+def _plural(n: int, word: str) -> str:
+    return f"{n} {word}" + ("" if n == 1 else "s")
+
+
+def _report(findings: list) -> int:
+    """Print every finding with its rule, place and source. Returns the exit code."""
+    from invoice2iso.sepa import rules, schema
+
+    checks = "the EPC XSD and" if schema.available(PAIN001) else "(XSD not fetched: python scripts/setup.py)"
+    print(f"Validator: {checks} {len(rules.RULES)} SEPA rules, {_plural(len(findings), 'finding')}")
+    for f in findings:
+        source = rules.RULES[f.rule].source if f.rule in rules.RULES else OTHER_SOURCES[f.rule]
+        print(f"  {f.rule:<15} {f.where}\n  {'':<15} {f.message} ({source})")
+    return 1 if findings else 0
+
+
+def _validate_bytes(xml: bytes) -> list:
+    from invoice2iso.sepa import rules, schema
+
+    return rules.validate(xml, schema_check=schema.available(PAIN001))
+
+
+def _pay(args: argparse.Namespace) -> int:
+    from datetime import date, datetime
+
+    from invoice2iso.extract import get_backend
+    from invoice2iso.extract.recorded import NotRecorded, lookup
+    from invoice2iso.pay import invoices, pay
+    from invoice2iso.pdftext import read_pdf
+    from invoice2iso.sepa.pain001 import DEMO_DEBTOR
+
+    if args.recorded:
+
+        def extract(pdf: Path):
+            return lookup(args.backend, pdf)
+    else:
+        backend = get_backend(args.backend)
+
+        def extract(pdf: Path):
+            return backend.extract(read_pdf(pdf), doc_id=pdf.stem)
+
+    created = datetime.now().replace(microsecond=0)
+    msg_id = args.msg_id or f"INV2ISO-{created:%Y%m%d-%H%M%S}"
+    try:
+        run = pay(invoices(args.invoices), extract, DEMO_DEBTOR, msg_id, created, date.today())
+    except NotRecorded as missing:
+        print(f"{missing}: run invoice2iso record first, or leave out --recorded")
+        return 2
+
+    for title, items in (("Refused, not euro", run.refused), ("Held for review", run.held)):
+        print(f"{title} ({len(items)}):" if items else f"{title}: none")
+        for invoice_id, reasons in items.items():
+            print(f"  {invoice_id}: {'; '.join(reasons)}")
+    if run.xml is None:
+        print("Nothing to pay: no file written")
+        return 1
+
+    out = Path(args.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_bytes(run.xml)
+    total = sum(t.amount for t in run.transfers)
+    blocks = run.xml.count(b"<PmtInf>")
+    print(
+        f"Paid: {_plural(len(run.transfers), 'transfer')}, EUR {total:,.2f}, "
+        f"in {_plural(blocks, 'payment block')} -> {out}"
+    )
+    return _report(_validate_bytes(run.xml))
+
+
+def _validate(args: argparse.Namespace) -> int:
+    return _report(_validate_bytes(Path(args.xml).read_bytes()))
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="invoice2iso", description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -102,6 +179,22 @@ def main(argv: list[str] | None = None) -> int:
     e.add_argument("--gate", action="store_true", help="fail if any field scores below its corpus baseline")
     e.add_argument("--update-baseline", action="store_true", help="write the new scores as the baseline")
     e.set_defaults(func=_eval)
+
+    p = sub.add_parser("pay", help="extract invoices, check them and write one validated pain.001")
+    p.add_argument("invoices", nargs="+", help="PDF files or folders of them")
+    p.add_argument("--backend", default="rules", help="rules, claude-cli or anthropic")
+    p.add_argument(
+        "--recorded",
+        action="store_true",
+        help="use the committed outputs in recorded/ instead of calling the model",
+    )
+    p.add_argument("--out", default="out/pain.001.xml")
+    p.add_argument("--msg-id", help="message id (default INV2ISO-<date>-<time>)")
+    p.set_defaults(func=_pay)
+
+    v = sub.add_parser("validate", help="check a pain.001.001.09 file against the EPC XSD and the SEPA rules")
+    v.add_argument("xml")
+    v.set_defaults(func=_validate)
 
     args = parser.parse_args(argv)
     return args.func(args)
