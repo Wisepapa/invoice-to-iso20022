@@ -203,6 +203,12 @@ _GR_ITEMS = (
     "Ώρες συμβούλου",
 )
 _LAYOUTS = ("classic", "modern", "letter", "compact")
+# Written after the rules baseline was frozen; used only in the eval set (see render_unseen.py).
+UNSEEN_LAYOUTS = ("german", "dutch", "saas")
+_UNSEEN_COUNTRIES = {"german": ("DE", "AT"), "dutch": ("NL", "BE")}
+_UNSEEN_DATES = {"german": "dmy_dot", "dutch": "dmy_dash", "saas": "mon_d_y"}
+DEV_SET = {"n": 30, "seed": 7}
+EVAL_SET = {"n": 60, "seed": 2026, "unseen": True}
 
 
 @dataclass(frozen=True)
@@ -405,7 +411,7 @@ def _reference(rng: random.Random, style: str, invoice_no: str, greek: bool) -> 
     )
 
 
-def _plan(n: int, rng: random.Random) -> tuple[dict[int, str], dict[int, set[str]]]:
+def _plan(n: int, rng: random.Random, unseen: bool = False) -> tuple[dict[int, str], dict[int, set[str]]]:
     """Choose which invoice carries which hard case, with fixed counts per tag."""
 
     def scaled(count: int) -> int:
@@ -417,14 +423,23 @@ def _plan(n: int, rng: random.Random) -> tuple[dict[int, str], dict[int, set[str
     non_eur = order[scaled(5) : scaled(5) + scaled(4)]
     layouts = {i: "greek" for i in greek}
     others = [i for i in order if i not in layouts]
+    cycle = _LAYOUTS + UNSEEN_LAYOUTS if unseen else _LAYOUTS
     for pos, i in enumerate(others):
-        layout = _LAYOUTS[pos % len(_LAYOUTS)]
-        layouts[i] = "classic" if (layout == "letter" and i in non_eur) else layout
+        layout = cycle[pos % len(cycle)]
+        if i in non_eur:  # CH for even i, GB for odd i (make_specs); no Dutch or German pound invoice
+            if layout == "letter":
+                layout = "classic"
+            elif layout == "dutch" or (layout == "german" and i % 2):
+                layout = "saas"
+        layouts[i] = layout
     tags: dict[int, set[str]] = {i: set() for i in range(n)}
     for i in greek:
         tags[i].add("greek")
     for i in non_eur:
         tags[i].add("non_eur")
+    for i in order:
+        if layouts[i] in UNSEEN_LAYOUTS:
+            tags[i].add("unseen_layout")
 
     def assign(tag: str, count: int, pool: list[int]) -> None:
         free = [
@@ -438,8 +453,9 @@ def _plan(n: int, rng: random.Random) -> tuple[dict[int, str], dict[int, set[str
 
     everyone = list(range(n))
     latin_eur = [i for i in everyone if i not in greek and i not in non_eur]
-    tabular = [i for i in everyone if layouts[i] in ("classic", "modern", "compact")]
-    assign("iban_line_break", 4, [i for i in everyone if layouts[i] in ("classic", "modern", "greek")])
+    tabular = [i for i in everyone if layouts[i] in ("classic", "modern", "compact", *UNSEEN_LAYOUTS)]
+    breaks = ("classic", "modern", "greek", "saas")
+    assign("iban_line_break", 4, [i for i in everyone if layouts[i] in breaks])
     assign("iban_irregular_spacing", 6, everyone)
     assign("iban_compact", 8, everyone)
     assign("missing_bic", 6, everyone)
@@ -457,8 +473,9 @@ def _plan(n: int, rng: random.Random) -> tuple[dict[int, str], dict[int, set[str
     return layouts, tags
 
 
-def make_specs(n: int = 60, seed: int = 2026) -> list[InvoiceSpec]:
-    layouts, plan = _plan(n, random.Random(seed))
+def make_specs(n: int = 60, seed: int = 2026, unseen: bool = False) -> list[InvoiceSpec]:
+    """The invoices for one corpus. unseen=False draws exactly what it drew before the unseen layouts."""
+    layouts, plan = _plan(n, random.Random(seed), unseen)
     specs = []
     for i in range(n):
         rng = random.Random(f"{seed}-{i}")
@@ -469,7 +486,7 @@ def make_specs(n: int = 60, seed: int = 2026) -> list[InvoiceSpec]:
         elif "non_eur" in tags:
             code = ("CH", "GB")[i % 2]
         else:
-            code = rng.choice(EUR_COUNTRIES)
+            code = rng.choice(_UNSEEN_COUNTRIES.get(layouts[i], EUR_COUNTRIES))
         country = COUNTRIES[code]
         seller, sector = _seller(rng, country, greek, "no_legal_form" in tags)
         number = rng.randint(17, 9_999)
@@ -536,7 +553,7 @@ def make_specs(n: int = 60, seed: int = 2026) -> list[InvoiceSpec]:
             reference_style=style,
             amount_style=amount_style,
             currency_display=display,
-            date_format=rng.choice(country.date_formats),
+            date_format=_UNSEEN_DATES.get(layouts[i], rng.choice(country.date_formats)),
             tags=(),
         )
         if "balance_due" in tags:

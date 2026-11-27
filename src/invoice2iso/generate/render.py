@@ -100,6 +100,8 @@ def fmt_date(value: date, style: str) -> str:
         "d_month_y": f"{value.day} {_MONTHS[value.month - 1]} {value.year}",
         "d_mon_y": f"{value.day:02d}-{_MONTHS[value.month - 1][:3]}-{value.year}",
         "month_d_y": f"{_MONTHS[value.month - 1]} {value.day}, {value.year}",
+        "dmy_dash": f"{value.day:02d}-{value.month:02d}-{value.year}",
+        "mon_d_y": f"{_MONTHS[value.month - 1][:3]} {value.day}, {value.year}",
     }[style]
 
 
@@ -395,7 +397,12 @@ def render(spec: InvoiceSpec) -> bytes:
         }
     )
     page = Page(doc)
-    LAYOUTS[spec.layout](page, Invoice(spec))
+    if spec.layout in LAYOUTS:
+        LAYOUTS[spec.layout](page, Invoice(spec))
+    else:
+        from invoice2iso.generate.render_unseen import RENDERERS
+
+        RENDERERS[spec.layout](page, Invoice(spec))
     page.page.insert_text(
         (LEFT, 832),
         f"Synthetic test invoice {spec.id}, generated data. Not a real document.",

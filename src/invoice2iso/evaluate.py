@@ -142,6 +142,31 @@ def render_table(scores: list[Score], titles: dict[str, str]) -> str:
     return "\n".join(lines)
 
 
+UNSEEN = "unseen_layout"
+
+
+def render_split(
+    predictions: dict[str, dict[str, Extraction]], labels: list[dict], titles: dict[str, str]
+) -> str | None:
+    """Field scores on the layouts the rules and the prompt were written on v layouts written later."""
+    unseen = [label for label in labels if UNSEEN in label["tags"]]
+    seen = [label for label in labels if UNSEEN not in label["tags"]]
+    if not unseen:
+        return None
+    columns = []
+    for backend, predicted in predictions.items():
+        title = titles.get(backend, backend)
+        columns.append((f"{title}: seen layouts ({len(seen)})", score(backend, seen, predicted)))
+        columns.append((f"{title}: unseen layouts ({len(unseen)})", score(backend, unseen, predicted)))
+    lines = ["| Field | " + " | ".join(head for head, _ in columns) + " |", "|---|" + "---|" * len(columns)]
+    for name in FIELDS:
+        cells = " | ".join(_cell(part.correct[name], part.n) for _, part in columns)
+        lines.append(f"| {FIELD_NAMES[name]} | {cells} |")
+    cells = " | ".join(f"**{_cell(part.all_fields, part.n)}**" for _, part in columns)
+    lines.append(f"| **All 7 fields right** | {cells} |")
+    return "\n".join(lines)
+
+
 def render_tags(scores: list[Score], titles: dict[str, str]) -> str:
     heads = [titles.get(s.backend, s.backend) for s in scores]
     lines = ["| Hard case (invoices) | " + " | ".join(heads) + " |", "|---|" + "---|" * len(scores)]
@@ -172,21 +197,24 @@ def run_eval(corpus: Path, backends: list[str], out_dir: Path, gate: bool, updat
     from invoice2iso.generate.corpus import read_labels
 
     labels = read_labels(corpus)
-    scores, titles = [], {}
+    scores, titles, all_predictions = [], {}, {}
     for name in backends:
         predictions, title = predictions_for(name, corpus, labels)
         if not predictions:
             print(f"{name}: no recorded outputs for this corpus, skipped")
             continue
         scores.append(score(name, labels, predictions))
-        titles[name] = title
+        titles[name], all_predictions[name] = title, predictions
     if not scores:
         return 1
-    table, tags = render_table(scores, titles), render_tags(scores, titles)
-    print(table + "\n\n" + tags)
+    split = render_split(all_predictions, labels, titles)
+    body = "\n\n".join(
+        part for part in (render_table(scores, titles), split, render_tags(scores, titles)) if part
+    )
+    print(body)
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "results.md").write_text(
-        f"# Extraction eval: {len(labels)} synthetic invoices ({corpus.name} set)\n\n{table}\n\n{tags}\n",
+        f"# Extraction eval: {len(labels)} synthetic invoices ({corpus.name} set)\n\n{body}\n",
         encoding="utf-8",
     )
     (out_dir / "results.json").write_text(

@@ -2,6 +2,7 @@ import json
 import re
 from collections import Counter
 from decimal import Decimal
+from pathlib import Path
 
 import pytest
 
@@ -10,8 +11,9 @@ from invoice2iso.generate import synth
 from invoice2iso.generate.corpus import write_corpus
 from invoice2iso.pdftext import read_pdf
 
-SPECS = synth.make_specs(n=60, seed=2026)
+SPECS = synth.make_specs(**synth.EVAL_SET)
 LABELS = [s.label() for s in SPECS]
+DEV_LABELS = Path(__file__).resolve().parents[1] / "data" / "dev" / "labels.jsonl"
 
 # Each hard case the brief names, with the least number of invoices that carry it.
 MINIMUM_PER_TAG = {
@@ -30,6 +32,7 @@ MINIMUM_PER_TAG = {
     "rf_reference": 8,
     "reference_is_invoice_number": 5,
     "no_legal_form": 3,
+    "unseen_layout": 18,
 }
 
 
@@ -39,7 +42,7 @@ def test_sixty_invoices_with_unique_ids():
 
 
 def test_same_seed_same_labels():
-    again = [s.label() for s in synth.make_specs(n=60, seed=2026)]
+    again = [s.label() for s in synth.make_specs(**synth.EVAL_SET)]
     assert again == LABELS
 
 
@@ -119,7 +122,45 @@ def test_printed_pdf_holds_the_ground_truth(tmp_path, tag):
     text = read_pdf(tmp_path / spec.label()["file"]).text
     fields = spec.label()["fields"]
     assert fields["creditor_name"] in text
-    assert fields["iban"] in iban.compact(text)
+    assert all(line in text for line in spec.iban_lines)
+    assert iban.compact("".join(spec.iban_lines)) == fields["iban"]
     if fields["bic"]:
         assert fields["bic"] in text
     assert spec.invoice_no in text
+
+
+def test_dev_set_is_unchanged_by_the_unseen_layouts():
+    committed = [json.loads(line) for line in DEV_LABELS.read_text(encoding="utf-8").splitlines()]
+    assert [s.label() for s in synth.make_specs(**synth.DEV_SET)] == committed
+
+
+def test_unseen_layouts_appear_only_in_the_eval_set():
+    dev = synth.make_specs(**synth.DEV_SET)
+    assert not {s.layout for s in dev} & set(synth.UNSEEN_LAYOUTS)
+    counts = Counter(s.layout for s in SPECS)
+    for layout in synth.UNSEEN_LAYOUTS:
+        assert counts[layout] >= 6, f"{layout}: {counts[layout]}"
+    for spec in SPECS:
+        assert ("unseen_layout" in spec.tags) is (spec.layout in synth.UNSEEN_LAYOUTS)
+
+
+def test_unseen_layouts_match_their_country():
+    for spec in SPECS:
+        if spec.layout == "german":
+            assert spec.country in ("DE", "AT", "CH"), spec.id
+        if spec.layout == "dutch":
+            assert spec.country in ("NL", "BE"), spec.id
+
+
+@pytest.mark.parametrize("layout", synth.UNSEEN_LAYOUTS)
+def test_unseen_layout_pdf_holds_the_ground_truth(tmp_path, layout):
+    for spec in [s for s in SPECS if s.layout == layout]:
+        write_corpus([spec], tmp_path)
+        text = read_pdf(tmp_path / spec.label()["file"]).text
+        fields = spec.label()["fields"]
+        assert fields["creditor_name"] in text, spec.id
+        assert all(line in text for line in spec.iban_lines), spec.id
+        assert iban.compact("".join(spec.iban_lines)) == fields["iban"], spec.id
+        if fields["bic"]:
+            assert fields["bic"] in text, spec.id
+        assert spec.invoice_no in text, spec.id

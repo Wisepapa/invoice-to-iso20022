@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from invoice2iso.evaluate import gate_failures, same, score
+from invoice2iso.evaluate import gate_failures, render_split, same, score
 from invoice2iso.fields import Extraction
 
 
@@ -94,3 +94,19 @@ def test_gate_ignores_backends_without_a_baseline():
 def test_results_are_json_serialisable():
     result = score("rules", LABELS, {"a": Extraction.from_dict(LABELS[0]["fields"])})
     json.dumps(result.as_dict())
+
+
+def test_split_table_scores_seen_and_unseen_layouts_apart():
+    labels = [LABELS[0], {**LABELS[1], "tags": ["non_eur", "unseen_layout"]}]
+    predictions = {
+        "a": Extraction.from_dict(LABELS[0]["fields"]),
+        "b": Extraction.from_dict({**LABELS[1]["fields"], "amount": "6.00"}),
+    }
+    table = render_split({"rules": predictions}, labels, {"rules": "rules"})
+    assert "| Field | rules: seen layouts (1) | rules: unseen layouts (1) |" in table
+    assert "| Amount | 1/1 (100%) | 0/1 (0%) |" in table
+    assert "| IBAN | 1/1 (100%) | 1/1 (100%) |" in table
+
+
+def test_no_split_table_without_unseen_layouts():
+    assert render_split({"rules": {}}, LABELS, {"rules": "rules"}) is None

@@ -8,16 +8,18 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-EVAL_SET = ROOT / "data" / "eval"
-DEV_SET = ROOT / "data" / "dev"
+EVAL_SET_DIR = ROOT / "data" / "eval"
+DEV_SET_DIR = ROOT / "data" / "dev"
 
 
 def _generate(args: argparse.Namespace) -> int:
     from invoice2iso.generate.corpus import write_corpus
-    from invoice2iso.generate.synth import make_specs
+    from invoice2iso.generate.synth import DEV_SET, EVAL_SET, make_specs
 
-    path = write_corpus(make_specs(n=args.n, seed=args.seed), Path(args.out))
-    print(f"wrote {args.n} invoices and {path}")
+    params = {"eval": EVAL_SET, "dev": DEV_SET}[args.set]
+    out = Path(args.out) if args.out else {"eval": EVAL_SET_DIR, "dev": DEV_SET_DIR}[args.set]
+    path = write_corpus(make_specs(**params), out)
+    print(f"wrote {params['n']} invoices and {path}")
     return 0
 
 
@@ -48,9 +50,13 @@ def main(argv: list[str] | None = None) -> int:
     sub = parser.add_subparsers(dest="command", required=True)
 
     g = sub.add_parser("generate", help="write synthetic invoice PDFs and their labels")
-    g.add_argument("--n", type=int, default=60)
-    g.add_argument("--seed", type=int, default=2026)
-    g.add_argument("--out", default=str(EVAL_SET))
+    g.add_argument(
+        "--set",
+        choices=("eval", "dev"),
+        default="eval",
+        help="eval: 60 invoices, 3 layouts no extractor saw; dev: 30 to write rules and prompts on",
+    )
+    g.add_argument("--out", help="folder (default data/<set>)")
     g.set_defaults(func=_generate)
 
     x = sub.add_parser("extract", help="extract payment fields from one PDF")
@@ -59,7 +65,7 @@ def main(argv: list[str] | None = None) -> int:
     x.set_defaults(func=_extract)
 
     e = sub.add_parser("eval", help="score backends field by field against the labels")
-    e.add_argument("--corpus", default=str(EVAL_SET))
+    e.add_argument("--corpus", default=str(EVAL_SET_DIR))
     e.add_argument("--backends", default="rules,claude-cli")
     e.add_argument("--out", default=str(ROOT / "eval"))
     e.add_argument("--gate", action="store_true", help="fail if any field scores below eval/baseline.json")

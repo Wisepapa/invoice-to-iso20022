@@ -1,0 +1,456 @@
+{
+ "corpus": "eval",
+ "titles": {
+  "rules": "rules"
+ },
+ "scores": [
+  {
+   "backend": "rules",
+   "n": 60,
+   "correct": {
+    "creditor_name": 53,
+    "iban": 59,
+    "bic": 54,
+    "amount": 44,
+    "currency": 60,
+    "due_date": 44,
+    "reference": 46
+   },
+   "all_fields": 37,
+   "decisions": 60,
+   "by_tag": {
+    "accented_name": [
+     3,
+     6
+    ],
+    "balance_due": [
+     1,
+     4
+    ],
+    "decimal_comma": [
+     23,
+     40
+    ],
+    "delivery_date": [
+     4,
+     6
+    ],
+    "greek": [
+     5,
+     5
+    ],
+    "iban_compact": [
+     5,
+     8
+    ],
+    "iban_irregular_spacing": [
+     6,
+     6
+    ],
+    "iban_line_break": [
+     3,
+     4
+    ],
+    "missing_bic": [
+     5,
+     6
+    ],
+    "no_legal_form": [
+     4,
+     4
+    ],
+    "non_eur": [
+     4,
+     4
+    ],
+    "reference_is_invoice_number": [
+     5,
+     8
+    ],
+    "rf_reference": [
+     10,
+     16
+    ],
+    "terms_only": [
+     4,
+     6
+    ],
+    "two_accounts": [
+     4,
+     4
+    ],
+    "two_dates": [
+     14,
+     14
+    ],
+    "unseen_layout": [
+     0,
+     23
+    ]
+   },
+   "missing": [],
+   "misses": [
+    {
+     "id": "inv-005",
+     "field": "amount",
+     "expected": "278.21",
+     "predicted": null
+    },
+    {
+     "id": "inv-005",
+     "field": "due_date",
+     "expected": "2026-08-03",
+     "predicted": null
+    },
+    {
+     "id": "inv-006",
+     "field": "creditor_name",
+     "expected": "Sorex Engineering SRL",
+     "predicted": "IBAN"
+    },
+    {
+     "id": "inv-006",
+     "field": "iban",
+     "expected": "BE40506908746463",
+     "predicted": "XR006034ISSUEDJUN10"
+    },
+    {
+     "id": "inv-006",
+     "field": "bic",
+     "expected": "LDJRBERCB12",
+     "predicted": null
+    },
+    {
+     "id": "inv-008",
+     "field": "amount",
+     "expected": "25465.83",
+     "predicted": null
+    },
+    {
+     "id": "inv-008",
+     "field": "due_date",
+     "expected": "2026-02-16",
+     "predicted": null
+    },
+    {
+     "id": "inv-008",
+     "field": "reference",
+     "expected": "INV-2026-8857-BH",
+     "predicted": null
+    },
+    {
+     "id": "inv-010",
+     "field": "amount",
+     "expected": "42802.70",
+     "predicted": null
+    },
+    {
+     "id": "inv-010",
+     "field": "due_date",
+     "expected": "2026-08-23",
+     "predicted": null
+    },
+    {
+     "id": "inv-010",
+     "field": "reference",
+     "expected": "PO-76172",
+     "predicted": null
+    },
+    {
+     "id": "inv-013",
+     "field": "amount",
+     "expected": "43953.31",
+     "predicted": null
+    },
+    {
+     "id": "inv-013",
+     "field": "due_date",
+     "expected": "2026-11-04",
+     "predicted": null
+    },
+    {
+     "id": "inv-013",
+     "field": "reference",
+     "expected": "PO-28824",
+     "predicted": null
+    },
+    {
+     "id": "inv-014",
+     "field": "amount",
+     "expected": "331.27",
+     "predicted": null
+    },
+    {
+     "id": "inv-014",
+     "field": "due_date",
+     "expected": "2027-01-01",
+     "predicted": null
+    },
+    {
+     "id": "inv-014",
+     "field": "reference",
+     "expected": "R004879-YB",
+     "predicted": null
+    },
+    {
+     "id": "inv-015",
+     "field": "creditor_name",
+     "expected": "Ardstad Office Supplies GmbH",
+     "predicted": "IBAN"
+    },
+    {
+     "id": "inv-017",
+     "field": "amount",
+     "expected": "70727.39",
+     "predicted": null
+    },
+    {
+     "id": "inv-017",
+     "field": "due_date",
+     "expected": "2026-06-19",
+     "predicted": null
+    },
+    {
+     "id": "inv-017",
+     "field": "reference",
+     "expected": "CUST 5421 / INV-2026-7489",
+     "predicted": null
+    },
+    {
+     "id": "inv-018",
+     "field": "creditor_name",
+     "expected": "Fenstad Electrical B.V.",
+     "predicted": "IBAN"
+    },
+    {
+     "id": "inv-018",
+     "field": "bic",
+     "expected": "WILPNLK3XXX",
+     "predicted": null
+    },
+    {
+     "id": "inv-019",
+     "field": "amount",
+     "expected": "1345.64",
+     "predicted": null
+    },
+    {
+     "id": "inv-019",
+     "field": "due_date",
+     "expected": "2026-10-20",
+     "predicted": null
+    },
+    {
+     "id": "inv-019",
+     "field": "reference",
+     "expected": "INV-2026-8155",
+     "predicted": null
+    },
+    {
+     "id": "inv-021",
+     "field": "amount",
+     "expected": "500.56",
+     "predicted": null
+    },
+    {
+     "id": "inv-021",
+     "field": "due_date",
+     "expected": "2026-08-18",
+     "predicted": null
+    },
+    {
+     "id": "inv-024",
+     "field": "amount",
+     "expected": "5077.64",
+     "predicted": null
+    },
+    {
+     "id": "inv-024",
+     "field": "due_date",
+     "expected": "2026-09-09",
+     "predicted": null
+    },
+    {
+     "id": "inv-024",
+     "field": "reference",
+     "expected": "CUST 7407 / R007274",
+     "predicted": null
+    },
+    {
+     "id": "inv-028",
+     "field": "creditor_name",
+     "expected": "Quenwick Logistics Ltd",
+     "predicted": "IBAN"
+    },
+    {
+     "id": "inv-028",
+     "field": "bic",
+     "expected": "FWVJIEKRB12",
+     "predicted": null
+    },
+    {
+     "id": "inv-031",
+     "field": "creditor_name",
+     "expected": "Fenmark Software S.à r.l.",
+     "predicted": "IBAN"
+    },
+    {
+     "id": "inv-031",
+     "field": "bic",
+     "expected": "SPDBLUKPXXX",
+     "predicted": null
+    },
+    {
+     "id": "inv-032",
+     "field": "amount",
+     "expected": "4619.04",
+     "predicted": null
+    },
+    {
+     "id": "inv-032",
+     "field": "due_date",
+     "expected": "2026-03-30",
+     "predicted": null
+    },
+    {
+     "id": "inv-032",
+     "field": "reference",
+     "expected": "R009900-OF",
+     "predicted": null
+    },
+    {
+     "id": "inv-038",
+     "field": "amount",
+     "expected": "13592.89",
+     "predicted": null
+    },
+    {
+     "id": "inv-038",
+     "field": "due_date",
+     "expected": "2026-09-04",
+     "predicted": null
+    },
+    {
+     "id": "inv-039",
+     "field": "amount",
+     "expected": "655.77",
+     "predicted": null
+    },
+    {
+     "id": "inv-039",
+     "field": "due_date",
+     "expected": "2026-12-24",
+     "predicted": null
+    },
+    {
+     "id": "inv-039",
+     "field": "reference",
+     "expected": "INV-2026-9779",
+     "predicted": null
+    },
+    {
+     "id": "inv-040",
+     "field": "amount",
+     "expected": "82235.20",
+     "predicted": null
+    },
+    {
+     "id": "inv-040",
+     "field": "due_date",
+     "expected": "2026-10-23",
+     "predicted": null
+    },
+    {
+     "id": "inv-040",
+     "field": "reference",
+     "expected": "CUST 9393 / R002627",
+     "predicted": null
+    },
+    {
+     "id": "inv-043",
+     "field": "amount",
+     "expected": "25282.65",
+     "predicted": null
+    },
+    {
+     "id": "inv-043",
+     "field": "due_date",
+     "expected": "2026-04-29",
+     "predicted": null
+    },
+    {
+     "id": "inv-043",
+     "field": "reference",
+     "expected": "CUST 6824 / 2026/1785",
+     "predicted": null
+    },
+    {
+     "id": "inv-045",
+     "field": "amount",
+     "expected": "42330.64",
+     "predicted": null
+    },
+    {
+     "id": "inv-045",
+     "field": "due_date",
+     "expected": "2026-08-08",
+     "predicted": null
+    },
+    {
+     "id": "inv-045",
+     "field": "reference",
+     "expected": "CUST 0275 / 2026/1684",
+     "predicted": null
+    },
+    {
+     "id": "inv-047",
+     "field": "creditor_name",
+     "expected": "Belholt Translations S.à r.l.",
+     "predicted": "IBAN"
+    },
+    {
+     "id": "inv-047",
+     "field": "bic",
+     "expected": "VOOZLUEB",
+     "predicted": null
+    },
+    {
+     "id": "inv-059",
+     "field": "creditor_name",
+     "expected": "Tamwick Facility Services Single Member P.C.",
+     "predicted": "IBAN"
+    },
+    {
+     "id": "inv-059",
+     "field": "bic",
+     "expected": "CSTAGRJDXXX",
+     "predicted": null
+    },
+    {
+     "id": "inv-059",
+     "field": "reference",
+     "expected": "R002396",
+     "predicted": ""
+    },
+    {
+     "id": "inv-060",
+     "field": "amount",
+     "expected": "32.04",
+     "predicted": null
+    },
+    {
+     "id": "inv-060",
+     "field": "due_date",
+     "expected": "2026-04-27",
+     "predicted": null
+    },
+    {
+     "id": "inv-060",
+     "field": "reference",
+     "expected": "2026/4596-SK",
+     "predicted": null
+    }
+   ]
+  }
+ ]
+}

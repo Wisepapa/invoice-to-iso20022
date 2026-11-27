@@ -1,0 +1,11 @@
+{
+ "rules": {
+  "creditor_name": 53,
+  "iban": 59,
+  "bic": 54,
+  "amount": 44,
+  "currency": 60,
+  "due_date": 44,
+  "reference": 46
+ }
+}
