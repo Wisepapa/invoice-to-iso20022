@@ -189,9 +189,9 @@ def build(transfers: list[Transfer], debtor: Debtor, msg_id: str, created: datet
         _path(block, "ReqdExctnDt/Dt", when.isoformat())  # IG 2.17, AT-T013
         party = _el(block, "Dbtr")
         _el(party, "Nm", to_latin(debtor.name)[:70])  # IG 2.22, AT-P001
-        address = _el(
-            party, "PstlAdr"
-        )  # IG 2.23: structured, town and country; unstructured ends 22 Nov 2026
+        # IG 2.23: a structured address, town and country. (Unstructured is still allowed: the rulebook
+        # v1.2 of 30 Sep 2026 delayed its 22 Nov 2026 end date.)
+        address = _el(party, "PstlAdr")
         _el(address, "TwnNm", to_latin(debtor.town)[:35])
         _el(address, "Ctry", debtor.country)
         _path(block, "DbtrAcct/Id/IBAN", iban.compact(debtor.iban))

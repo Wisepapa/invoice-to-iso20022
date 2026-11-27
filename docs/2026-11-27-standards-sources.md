@@ -257,6 +257,42 @@ LU 20, NL 18) agree with each registry example IBAN in `tests/test_iban.py`.
 **What the check does now** (`iban.problem`), in order: IBAN shape; country in the 42; length for that country; BBAN
 format (`n` digits, `a` capital letters, `c` either); MOD 97-10 (ISO 13616). The first failure is the reason given.
 
+## 7. What the validator checks (`sepa/rules.py`)
+
+`rules.validate(xml)` runs the EPC XSD first (`EPC132-08_2025_V1.0_pain.001.001.09.xsd`, fetched by `scripts/setup.py`),
+then 12 rules the XSD does not carry. The XSD already holds the lengths (Max35Text, Max70Text, Max140Text), the code
+`TRF`, and the amount range: its EPC amount type has `minInclusive 0.01`, `maxInclusive 999999999.99` and
+`fractionDigits 2` (XSD lines 65-71). Its currency is only `[A-Z]{3}`, and `AdrLine` may repeat twice, so EUR and the
+address rules are ours.
+
+| Rule id | Source | Checks |
+|---|---|---|
+| charset | IG s.1.4 | every text and attribute value uses only the Latin set |
+| identifier | IG s.1.4 | MsgId, PmtInfId, InstrId and EndToEndId neither start nor end with `/` and hold no `//` |
+| empty | IG s.1.3 | no empty element |
+| euro | IG 2.95 | `InstdAmt/@Ccy` is EUR |
+| count | IG 1.4, 2.4 | NbOfTxs matches the transactions in the message and in each PmtInf |
+| sum | IG 1.5, 2.5 | CtrlSum, when present, matches the amounts in the message and in each PmtInf |
+| iban | ISO 13616; EPC409-09 v8.0 | section 6: SEPA country, length, BBAN format, MOD 97-10 |
+| debtor-agent | IG 2.54, 2.61 | `DbtrAgt` has a BICFI or `Othr/Id` = NOTPROVIDED |
+| remittance | IG 2.164 | Ustrd or Strd, not both |
+| structured-140 | IG 2.166 | the tags and data inside `Strd` come to 140 characters or fewer |
+| rf | IG 2.174, 2.175; ISO 11649 | Issuer `ISO` if and only if the reference is an RF with valid check digits |
+| address | IG 2.23, 2.118 | a structured or hybrid address of the debtor or creditor has TwnNm and Ctry |
+
+Each rule has a test that breaks a valid file so that this rule fires and no other (`tests/test_sepa_rules.py`).
+
+**Interpretations.**
+- count and sum: the IG leaves the check to "pre-agreed conditions" (1.4, 1.5). The validator does what a debtor
+  PSP would most often do: the declared number and total must match the file.
+- structured-140: counted as the XML would be written with no indentation: tags, attributes and trimmed data. The
+  IG does not say how whitespace between tags counts.
+- rf: the IG says a receiving PSP "is not required to validate" the check digit (2.175). The validator checks it
+  anyway, because at this point the file comes from an extractor, not a person.
+- address: an unstructured address (only `AdrLine` and `Ctry`) is accepted. Its end date of 22 Nov 2026 was delayed by
+  rulebook v1.2 (30 Sep 2026). **Not implemented:** `Ctry` is mandatory in an unstructured address when an agent is in
+  a non-EEA SEPA country (2.23, PDF p. 18).
+
 ## Open items
 1. iso20022.org: terms of use, XSD catalogue URLs, External Code Sets (release URL, formats, redistribution) not read.
 1b. SWIFT IBAN Registry not opened (403): compare the 42 BBAN formats in `iban.py` with the registry PDF in a browser.
