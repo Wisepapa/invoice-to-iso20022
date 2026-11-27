@@ -1,0 +1,21 @@
+# secrets: never committed
+.env
+.env.*
+!.env.example
+*.key
+*secret*
+credentials*.json
+
+# fetched by scripts/setup until the ISO 20022 download terms allow committing them
+vendor/
+
+# local output
+out/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+.pytest_cache/
+.ruff_cache/
