@@ -38,6 +38,8 @@ class Debtor:
 
 # Invented, like every company in this project; the IBAN has a valid checksum and an unused bank code.
 DEMO_DEBTOR = Debtor("Halcyon Instruments B.V.", "NL54HALC0417202611", None, "Utrecht", "NL")
+# The demo debtor's PSP in the interbank messages: an invented BIC (bank code HALC in its IBAN is unused).
+DEMO_DEBTOR_PSP_BIC = "HALCNL2U"
 
 
 @dataclass(frozen=True)

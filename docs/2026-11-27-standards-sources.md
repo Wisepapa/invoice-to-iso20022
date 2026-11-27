@@ -293,6 +293,33 @@ Each rule has a test that breaks a valid file so that this rule fires and no oth
   rulebook v1.2 (30 Sep 2026). **Not implemented:** `Ctry` is mandatory in an unstructured address when an agent is in
   a non-EEA SEPA country (2.23, PDF p. 18).
 
+## 8. The interbank lifecycle (`lifecycle.py`, `sepa/pacs008.py`, `sepa/rtx.py`)
+
+Built 27 Nov 2026 to the Inter-PSP IG (EPC115-06 2025 V1.0). Each message is checked against its EPC XSD from
+`vendor/epc/interpsp`. The reason codes are those of section 4 (`sepa/reasons.py`), whose meanings were compared with the
+IG tables on PDF p. 57, 69, 75, 85 and 101. They are the IG's words, except RR01-RR03, where the IG gives only "Regulatory Reason".
+
+Interpretations:
+- **One payment block.** A pacs.008 has one interbank settlement date (IG 2.1 #1.7), while a pain.001 can carry several
+  execution dates. So the pacs.008 is built from one block, the first (earliest date).
+- **No BIC, no pacs.008.** `CdtrAgt` is 1..1 in the pacs.008 (IG 2.1 #2.87), and pain.001 lets it be absent (C2PSP IG
+  2.114). Without a BIC directory those transactions are left out and reported, not routed.
+- **Settlement method CLRG** (IG 2.1 #1.9 allows CLRG, INGA, INDA): the camt.056 XSD does not allow INDA, and CLRG is
+  the method every R-message allows.
+- **Reject originator.** The CSM is identified by name, which IG 2.3 #3.9 allows for a CSM with no BIC. The name is invented.
+- **Group status** (IG 2.3 #2.6, "RJCT" or "PART"): PART when one transaction of several is rejected, RJCT when the
+  original had one.
+- **Recall answers.** The first additional-information line is "ATR053/" and the recall's CxlId (IG 2.5 #4.20, 2.6 #3.35).
+  A DUPL or TECH recall carries no additional information (IG 2.4 #4.23, AT-R052).
+- **Deadlines.** The reject counts from the pacs.008's creation date; the return and the recall count from the
+  settlement date; the answer counts from the recall's date (RB s.4.3.2.1-4.3.2.3, section 4 above).
+- **Banking Business Days** are TARGET (T2) open days. The ECB's T2 page
+  (https://www.ecb.europa.eu/paym/target/t2/html/index.en.html, read 27 Nov 2026) names the closing days besides
+  weekends: 1 January, Good Friday, Easter Monday, 1 May, 25 and 26 December. It gives no years, so `sepa/target.py`
+  computes Easter.
+- **The story is scripted.** The demo plays every bank: which transaction is rejected, returned or recalled, and with
+  which code, is fixed in `lifecycle.py` to show each message once.
+
 ## Open items
 1. iso20022.org: terms of use, XSD catalogue URLs, External Code Sets (release URL, formats, redistribution) not read.
 1b. SWIFT IBAN Registry not opened (403): compare the 42 BBAN formats in `iban.py` with the registry PDF in a browser.

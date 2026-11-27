@@ -1,4 +1,4 @@
-"""Command line: generate, extract, record, eval, pay, validate."""
+"""Command line: generate, extract, record, eval, pay, validate, lifecycle."""
 
 from __future__ import annotations
 
@@ -131,13 +131,34 @@ def _pay(args: argparse.Namespace) -> int:
     blocks = run.xml.count(b"<PmtInf>")
     print(
         f"Paid: {_plural(len(run.transfers), 'transfer')}, EUR {total:,.2f}, "
-        f"in {_plural(blocks, 'payment block')} -> {out}"
+        f"in {_plural(blocks, 'payment block')} -> {out.as_posix()}"
     )
     return _report(_validate_bytes(run.xml))
 
 
 def _validate(args: argparse.Namespace) -> int:
     return _report(_validate_bytes(Path(args.xml).read_bytes()))
+
+
+def _lifecycle(args: argparse.Namespace) -> int:
+    from datetime import datetime
+
+    from invoice2iso import lifecycle
+
+    created = datetime.now().replace(microsecond=0)
+    try:
+        steps = lifecycle.run(Path(args.pain001).read_bytes(), created)
+    except ValueError as problem:
+        print(f"No lifecycle to run: {problem}")
+        return 1
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    for step in steps:
+        (out / step.file).write_bytes(step.xml)
+    print(lifecycle.timeline(steps))
+    print()
+    print(f"Wrote {_plural(len(steps), 'file')} to {out.as_posix()}")
+    return 1 if any(step.errors for step in steps) else 0
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -195,6 +216,11 @@ def main(argv: list[str] | None = None) -> int:
     v = sub.add_parser("validate", help="check a pain.001.001.09 file against the EPC XSD and the SEPA rules")
     v.add_argument("xml")
     v.set_defaults(func=_validate)
+
+    c = sub.add_parser("lifecycle", help="walk a pain.001 through the interbank messages and R-transactions")
+    c.add_argument("pain001")
+    c.add_argument("--out", default="out/lifecycle", help="folder for the numbered message files")
+    c.set_defaults(func=_lifecycle)
 
     args = parser.parse_args(argv)
     return args.func(args)
