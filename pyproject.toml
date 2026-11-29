@@ -16,7 +16,8 @@ dependencies = [
 
 [project.optional-dependencies]
 anthropic = ["anthropic>=2.14"]  # 2.14.0 is the version tested
-dev = ["pytest>=8", "ruff>=0.6"]
+images = ["pillow>=10", "numpy>=1.26"]  # the degraded scan and photo tracks
+dev = ["pytest>=8", "ruff>=0.6", "pillow>=10", "numpy>=1.26"]
 
 [project.scripts]
 invoice2iso = "invoice2iso.cli:main"

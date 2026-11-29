@@ -11,6 +11,9 @@ vendor/
 
 # local output
 out/
+# degraded images from `invoice2iso degrade`: generated, not committed
+data/eval-scan/
+data/eval-photo/
 __pycache__/
 *.py[cod]
 *.egg-info/
