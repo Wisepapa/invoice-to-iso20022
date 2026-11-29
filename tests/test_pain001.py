@@ -60,6 +60,11 @@ def test_a_good_extraction_becomes_a_transfer():
         ({"bic": "ZYXWGR"}, "not a BIC"),
         # an RF reference with a digit added or lost fails its ISO 11649 check: hold it, never pay it
         ({"reference": "RF18 5390 0754 70344"}, "fails the ISO 11649 check"),
+        # a model can write an invisible format character (here U+200B, a zero-width space) inside a value.
+        # It slips past the RF shape test and would go out as free text, so it is held, never stripped.
+        ({"reference": "RF18 5390 0754 70​34"}, "invisible character"),
+        ({"creditor_name": "Τεχνική﻿ Ιονίου Α.Ε."}, "invisible character"),
+        ({"bic": "NDEA​FIHH"}, "invisible character"),
     ],
 )
 def test_unpayable_extractions_are_refused_with_the_reason(change, reason):

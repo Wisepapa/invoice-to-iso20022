@@ -7,6 +7,7 @@ The version and every usage rule come from the EPC's SCT Customer-to-PSP Impleme
 from __future__ import annotations
 
 import re
+import unicodedata
 from collections import defaultdict
 from dataclasses import dataclass
 from datetime import date, datetime
@@ -87,6 +88,11 @@ def transfer_from(fields: Extraction, invoice_id: str) -> Transfer:
     the bank: the account and the reference carry their own check digits.
     """
     reasons: list[str] = []
+    for name, value in fields.as_dict().items():
+        # A zero-width space or similar (Unicode category Cf) is invisible on screen and in the XML. In a
+        # reference it slips past the RF shape test and would go out as free text, so hold the invoice.
+        if isinstance(value, str) and any(unicodedata.category(c) == "Cf" for c in value):
+            reasons.append(f"invisible character in {name}")
     if fields.disagreed:
         reasons.append("the two reads disagree on " + ", ".join(fields.disagreed))
     if fields.currency is None:

@@ -206,6 +206,10 @@ def _lifecycle(args: argparse.Namespace) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
+    # Results hold Greek names; a Windows console's cp1252 cannot encode them and would end the run.
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(errors="replace")
     parser = argparse.ArgumentParser(prog="invoice2iso", description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
 

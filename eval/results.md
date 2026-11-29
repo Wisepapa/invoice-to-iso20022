@@ -110,7 +110,7 @@ Every miss on the image tracks:
 |---|---|---|---|---|---|---|---|---|
 | Haiku, one read | 55/60 (82-96%) | 51 | 4 | 0 | 1 | 4 | $0.045 | 4.3 |
 | Haiku, two reads | 53/60 (78-94%) | 49 | 0 | 0 | 7 | 4 | $0.115 | 9.2 |
-| Sonnet, one read | 50/60 (72-91%) | 46 | 4 | 0 | 6 | 4 | $0.635 | 2.6 |
+| Sonnet, one read | 50/60 (72-91%) | 46 | 1 | 0 | 9 | 4 | $0.635 | 2.6 |
 
 Every miss, by configuration:
 
