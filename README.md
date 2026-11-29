@@ -2,13 +2,20 @@
 
 Supplier invoices in, SEPA payment files out, and an eval that counts what would reach the bank.
 
-A learning project, not production banking software. Every invoice, company and account in it is invented.
+A learning project, not production banking software. I set the brief and the gates; Claude Code wrote the code
+([how](#how-it-was-built)). Every invoice, company and account in it is invented. What the eval found:
+
+- On three layouts nothing was tuned on, a hand-written parser got 0 of 23 invoices fully right; Claude Haiku got 21.
+- Field accuracy hides the error that matters: on a phone photo Haiku read EUR 20,716.63 as 20,715.63, and it passed
+  every payment check.
+- Reading each photo twice held all 4 wrong payments on 60 new photos (two of them by luck) and sent 6 more invoices
+  to a person. Whether that pays is a business choice, and the tables put a number on it.
 
 ## What it does, and why
 
 Accounts-payable teams still copy payment details from invoice PDFs into their bank. A language model can read an
-invoice, but a payment needs more than a good reading: one wrong digit in an IBAN or an amount sends money to the
-wrong place. So this project scores the extraction field by field, puts every result through the checks a payment
+invoice, but a payment needs more than a good reading: a wrong digit in an amount is paid as written, and an IBAN
+misread so that it still passes its check digits sends the money to a stranger. So this project scores the extraction field by field, puts every result through the checks a payment
 needs, and writes ISO 20022 messages that pass the European Payments Council's own schemas.
 
 ```mermaid
@@ -27,10 +34,10 @@ flowchart LR
 60 synthetic invoices, 23 of them on three layouts no extractor was written or tuned on. *Rules* is a hand-written
 parser. *Haiku* is Claude Haiku 5.5 through `claude -p`: one prompt, one run, outputs committed under `recorded/`.
 
-| All 7 payment fields right | Rules | Haiku |
+| All 7 payment fields right (95% range) | Rules | Haiku |
 |---|---|---|
-| 60 invoices | 37 | 57 |
-| 23 unseen layouts | 0 | 21 |
+| 60 invoices | 37 (49-73%) | 57 (86-98%) |
+| 23 on unseen layouts | 0 (0-14%) | 21 (73-98%) |
 
 Field accuracy does not say what a mistake costs. So the eval also sends every extraction through the payment checks
 and counts where each invoice would end up:
@@ -46,9 +53,10 @@ and counts where each invoice would end up:
 | Not in euro: paid anyway | 0 | 0 |
 
 The two backends fail differently. The rules miss what they cannot find, so their invoices wait for a person. Haiku
-finds everything and is sometimes wrong: twice it added a digit inside an RF creditor reference. The ISO 11649 check
+finds everything and is sometimes wrong: twice it added digits inside an RF creditor reference. The ISO 11649 check
 digits caught both and held them. The third miss went out with a shortened free-text reference. The rules' six
-wrong payments carry a wrong creditor name or BIC from the unseen layouts: the right account under the wrong name.
+wrong payments all come from one unseen layout and carry a wrong creditor name (five also a wrong BIC): the right
+account under the wrong name.
 
 Haiku used 2,451 input and 627 output tokens per invoice: $0.030 for all 60 at list price, 5.0 seconds an invoice.
 Per-field, per-layout and per-hard-case tables: [eval/results.md](eval/results.md).
@@ -75,7 +83,7 @@ per invoice, so they are not in the repo.
 | Held for review | 2 | 1 | 3 |
 | Not in euro: refused | 4 | 4 | 4 |
 
-- **The scan cost nothing.** 59 against 57 is inside the ranges: reading the image did as well as reading the text.
+- **The scan lost nothing.** 59 against 57 is inside the ranges: reading the image did as well as reading the text.
 - **The photo got 7 of 60 wrong.** Three BICs were misread in small footer print (Q read as G, B12 as 812), two
   references were shortened or re-punctuated, one IBAN was not found and one lost a digit. The checks held both IBANs
   and one BIC that came out 9 characters long. The other two BICs went out wrong: a BIC has no check digit, so a
@@ -90,12 +98,13 @@ per invoice, so they are not in the repo.
 ## A second read of the photo
 
 Two ideas came from the photo misses above: read each photo twice, or use a bigger model. Because they came from
-those misses, those 60 photos can't judge them. So both were tuned on the 30 development photos, every setting was
-frozen in a commit, and 60 new invoices (a new seed) were made as photos and read once by each setup.
+those misses, those 60 photos can't judge them. So the second read's settings were tuned on the 30 development
+photos (Sonnet ran on the same prompt, untuned), every setting was frozen in a commit, and only then did each setup
+read 60 new invoices (a new seed, made earlier and left unread), once, as photos.
 
 The second read cuts the photo into 4 overlapping strips, each enlarged 1.5 times. Where the two reads agree, the
-value is taken. Where they differ, the one that passes its check digits wins (IBAN, RF reference); otherwise the
-invoice is held for a person.
+value is taken. Where they differ, the one that passes its checks wins (IBAN and RF check digits, BIC format);
+otherwise the invoice is held for a person.
 
 | 60 new photos | Haiku, one read | Haiku, two reads | Sonnet 5.5, one read |
 |---|---|---|---|
@@ -108,22 +117,27 @@ invoice is held for a person.
 | Cost for 60 at list price | $0.045 | $0.115 | $0.635 |
 | Seconds per invoice | 4.3 | 9.2 | 2.6 |
 
-- **Two reads didn't read better. They made the mistakes visible.** All four wrong payments became holds: a Greek
-  name read with Latin letters, two references and a BIC. One IBAN that the first read got wrong, the second got
-  right, and its checksum picked it. The cost: three invoices the first read had right were held too, because the
-  second read differed. So 7 of 60 go to a person instead of 1, at 2.5 times the model cost and twice the time.
-- **Which to run is a business choice, and the table puts a number on it.** One read pays 4 invoices in 60 with a
-  wrong name, reference or BIC. Two reads send 6 more to a person instead. Two reads are worth it when correcting a
-  payment costs more than checking six invoices by hand. 4 against 0 in 60 is a small count: it shows the method
-  works, not how often it will.
-- **On the first 60 photos, two reads also held inv-056**, the wrong amount: the strips read 20,716.63. Those misses
-  were seen first, so this is a good sign, not a score.
-- **The bigger model was no better.** Sonnet 5.5 got 50 of 60 against Haiku's 55, at 14 times the price. Each of its
-  wrong IBAN digits was held by the checksum. It also put an invisible zero-width space inside 5 values, which showed
-  a hole in the checks (see "The tables found three bugs" below).
-- The development photos already read 29 of 30, so tuning could only show which strip setting did least harm.
-  Larger enlargements held more: [eval/dev-tuning.md](eval/dev-tuning.md). Every miss and every merge decision is
-  in [eval/results.md](eval/results.md).
+- **Two reads didn't read better; they held more.** All four wrong payments became holds, but only two because the
+  reads disagreed on the wrong value (a reference and a BIC). On the other two, both reads made the same mistake (a
+  Greek name in Latin letters, a shortened reference). They were held only because the second read wrote the Greek
+  legal form (Α.Ε., Ι.Κ.Ε.) in Latin look-alike letters. One IBAN that the first read got wrong, the second got right,
+  and its checksum picked it. Three invoices the first read had right were held too. So 7 of 60 go to a person
+  instead of 1, at 2.6 times the model cost and twice the time.
+- **Which to run is a business choice, and the table puts a number on it.** Two reads cost 6 more hand checks to
+  avoid 4 wrong payments (a name, two references and a BIC; no amount or IBAN). That pays when correcting one wrong
+  payment costs more than checking one and a half invoices by hand. 4 against 0 in 60 is a small count, and two of
+  the four were caught by look-alike letters, not by the error itself: it shows how the method catches errors, not
+  how often it will.
+- **On the first 60 photos, two reads also held inv-056**, the wrong amount: the strips read 20,716.63, so the reads
+  disagreed on the amount itself. Those misses were seen first, so this is a good sign, not a score.
+- **The bigger model was no better**, on the same prompt at the same medium effort. Sonnet 5.5 got 50 of 60 against
+  Haiku's 55, at 14 times the price. 4 of its 10 misses were right values with an invisible zero-width space inside;
+  without them it would have 54. The checks held every wrong IBAN. The spaces showed a hole in the checks, fixed after
+  this run (see "The tables found three bugs" below). The table includes the fix: before it, 4 of its invoices would
+  have been paid with a wrong field, not 1.
+- The development photos already read 29 of 30, so tuning could only show which strip setting did least harm. On one
+  run each, larger enlargements held one or two more: [eval/dev-tuning.md](eval/dev-tuning.md). Every miss and every
+  merge decision is in [eval/results.md](eval/results.md).
 
 ## Run it
 
@@ -180,14 +194,15 @@ More:
    lowers a field.
 4. **pain.001.001.09 builder** (`sepa/pain001.py`), to the EPC's SCT Customer-to-PSP Implementation Guidelines
    (EPC132-08, 2025). One payment block per execution date. Greek names are converted to the Latin character set
-   every bank must accept (EPC217-08).
+   every bank must accept (EPC132-08 section 1.4), using the EPC's conversion table (EPC217-08, a best-practice paper).
 5. **Validator** (`sepa/rules.py`). The EPC XSD first, then 12 rules the XSD does not carry, each citing its
    section of the guidelines: character set, identifiers, empty elements, euro only, transaction count and control
-   sum, IBAN country and format (EPC409-09), debtor agent, structured or unstructured remittance, the 140-character
+   sum, IBAN country (EPC409-09) and format (the SWIFT IBAN Registry, as copied by python-stdnum 2.2), debtor agent, structured or unstructured remittance, the 140-character
    limit, RF issuer, addresses. Each rule has a test that breaks a valid file so that this rule fires, and no other.
 6. **Interbank lifecycle** (`lifecycle.py`, `sepa/pacs008.py`, `sepa/rtx.py`), to the EPC's SCT Inter-PSP
    Implementation Guidelines (EPC115-06, 2025). The debtor's bank turns the first payment block into a pacs.008, and
-   five of its transactions then take the five paths a SEPA credit transfer can take. Every message passes its EPC
+   five of its transactions then take five of the paths a SEPA credit transfer can take (the originator's request
+   for recall is not built). Every message passes its EPC
    XSD. Every reason code is checked against the guidelines' table for that message before any XML is written.
    Every deadline is counted in TARGET business days from the SCT Rulebook's time limits. From the run above:
 
@@ -207,28 +222,31 @@ More:
 
 ## How it was built
 
-I wrote a one-page brief: what to build, which sources to trust, and the gates. Claude Code built it test-first,
-milestone by milestone. The brief's rules, and what they caught:
+I set a one-page brief: what to build, which sources to trust, and the gates. Claude Code built it milestone by
+milestone, each with its tests. The rules it worked to, from the brief or added on the way, and what they caught:
 
 - **Standards from the documents, never from memory.** Every SEPA rule cites the EPC document and section it comes
   from. [docs/2026-11-27-standards-sources.md](docs/2026-11-27-standards-sources.md) records what was read, where,
-  and how each open point was interpreted. Where a source could not be reached (iso20022.org and swift.com return
-  403 here), it says so and names what was used instead.
+  and how each open point was interpreted. Where a source refused automated requests (iso20022.org, swift.com), it
+  says so and names what was used instead. The notes in docs/ are Claude Code's working notes, kept as written.
 - **An eval set no one tuned on.** The rules scored 30 of 30 on the development set, which showed only that a
   parser can read the templates it was written against. So the rules were frozen in a commit, and only then were
   three new layouts written for the eval set: German and Dutch labels, an IBAN inside a sentence, bank details in
   a footer. The rules got 0 of those 23 invoices fully right.
-- **No tuning on the eval set.** Haiku's two RF misses were not fixed in the prompt; that would turn the eval set
-  into a development set. The check digits are the fix, and they hold for any extractor.
+- **The prompt was never tuned on the eval set.** Haiku's two RF misses were not fixed in the prompt; that would
+  turn the eval set into a development set. The RF check that holds them was added after they were seen: it changes
+  where they end up, not any accuracy figure, and holds for any extractor.
 - **A fresh set for ideas that came from the misses.** The second read was designed after the photo misses had been
-  seen. So its settings were frozen in a commit before 60 new invoices were made, and each setup read them once.
+  seen. The 60 new invoices were committed unread (0cc5729), the settings frozen (3ddbeae), and only then did each
+  setup read them, once (dc5e93f).
 - **The tables found three bugs.** The IBAN check accepted `XR006034ISSUEDJUN10`, because MOD 97 alone passes about
   one random string in 97; it now knows the 42 SEPA IBAN countries and their formats. The gate printed PASS when its
   baseline file was missing; it now fails. And Sonnet wrote a zero-width space inside RF references. Python's `\s`
   doesn't match it, so the reference failed the RF shape test, skipped the check-digit test and would have gone out
   as free text. Any invisible character now holds the invoice. It is never stripped, so no accuracy figure moved;
   3 Sonnet invoices went from paid to held.
-- **Numbers from real runs.** Every result in this README comes from a run whose outputs are in this repo. The
+- **Numbers from real runs.** Every result in this README comes from a run whose outputs are in this repo, except
+  the strip-tuning runs in eval/dev-tuning.md, which were scratch runs on the 30 development photos. The
   CLI's own cost figure ($0.052) disagreed with the published price table ($0.030): the table is used, and both
   are recorded in [docs/2026-11-27-eval-design.md](docs/2026-11-27-eval-design.md).
 
@@ -237,9 +255,12 @@ milestone by milestone. The brief's rules, and what they caught:
 - The invoices come from this project's own templates, the unseen layouts included. The scans and photos are
   made from them by code: one page, mild to moderate damage. Real invoices run to several pages, and real
   photos have folds, shadows and handwriting. Expect them to score lower.
-- 60 invoices a set and one run per setup. 57 against 37 is clear; a difference of one or two invoices is not, which
-  is why every headline count carries its 95% range. Haiku's 55 against Sonnet's 50 on the new photos is inside
-  the ranges too.
+- 60 invoices a set and one run per setup. The 95% ranges cover which invoices were drawn, not run-to-run
+  variation, which was not measured. 57 against 37 is clear; a difference of one or two invoices is not. Haiku's 55
+  against Sonnet's 50 on the new photos is inside the ranges too.
+- The execution date is the due date as printed (today, if it has passed), weekends included: the guidelines set
+  no business-day rule for it, so the validator has none. The pacs.008 takes its settlement date from that unchanged.
+  Business days count only the lifecycle's deadlines.
 - The anthropic backend is tested against the real SDK through a mocked transport, but has not been run against the
   API.
 - The validator covers the rules listed, not the whole guidelines. Where they leave a check to "pre-agreed
@@ -258,7 +279,11 @@ European Payments Council, all opened on 27 November 2026:
 - [List of SEPA scheme countries](https://www.europeanpaymentscouncil.eu/sites/default/files/kb/file/2025-12/EPC409-09%20EPC%20List%20of%20SEPA%20Scheme%20Countries%20v8.0.pdf), EPC409-09, version 8.0
 - [SEPA requirements for an extended character set](https://www.europeanpaymentscouncil.eu/sites/default/files/KB/files/EPC217-08%20Draft%20Best%20Practices%20SEPA%20Requirements%20for%20Character%20Set%20v1.1.pdf), EPC217-08, version 1.1
 
-Banking business days follow the [TARGET (T2) closing days](https://www.ecb.europa.eu/paym/target/t2/html/index.en.html)
+IBAN formats come from the [SWIFT IBAN Registry](https://www.swift.com/standards/data-standards/iban),
+release 101, read from python-stdnum 2.2's parsed copy (data only, not a dependency; swift.com refused automated
+requests, so the registry itself was not opened).
+
+The lifecycle's Banking Business Days follow the [TARGET (T2) closing days](https://www.ecb.europa.eu/paym/target/t2/html/index.en.html)
 published by the European Central Bank, opened on the same day.
 
 The EPC documents are linked, not copied. Their XSDs are downloaded by `scripts/setup.py` and are not in the repo.

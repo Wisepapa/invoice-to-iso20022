@@ -2,8 +2,9 @@
 
 ## The problem
 
-I wrote both the invoice templates and the rules extractor. On the 30 dev invoices the rules
-scored 30/30 on every field, which measures only that I can read my own templates.
+The invoice templates and the rules extractor were written together, against the same 30 dev
+invoices. The rules scored 30/30 on every field there, which measures only that a parser can read
+the templates it was written against.
 
 ## The split
 

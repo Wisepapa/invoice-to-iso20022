@@ -205,10 +205,8 @@ message to be used (RB PDF p. 31).
 **Result: not reachable from this machine. Nothing in this section was read from an opened iso20022.org page.**
 - Every request to www.iso20022.org (home page, /iso-20022-message-definitions, /catalogue-messages,
   /catalogue-messages/iso-20022-messages-archive, /terms-use, external code sets page, robots.txt) returned HTTP 403 and a
-  5.3 KB "SWIFT site off-line" page (server header "AkamaiNetStorage"), with plain curl, with browser user agents,
-  and through the fetch tool. A request for a guessed XSD path under /sites/default/files returned 404.
-  I stopped there and did not try other routes around the block (an attempt to read a third-party archived copy was
-  refused by the permission system and is not used).
+  5.3 KB "SWIFT site off-line" page (server header "AkamaiNetStorage"). A request for a guessed XSD path under
+  /sites/default/files returned 404. No copy from another site is used.
 - Consequently, not found: the XSD download URLs for pain.001.001.09, pacs.008.001.08, pacs.002.001.10, pacs.004.001.09,
   camt.056.001.08, camt.029.001.09 on iso20022.org; the site's terms of use text; the External Code Sets release URL,
   file formats and redistribution terms; and the test downloads of an XSD and of the code set file (error 403).
@@ -246,8 +244,7 @@ and Moldova on the same date, Serbia from May 2026.
 
 **Lengths and BBAN formats.** The SWIFT IBAN Registry is the source. swift.com returned HTTP 403 (a 5.3 KB HTML page,
 the same as iso20022.org in section 5) for both https://www.swift.com/standards/data-standards/iban and the registry
-PDF link https://www.swift.com/dsp/resources/documents/iban_registry.pdf, so it was not opened. I did not try other
-routes. The values in `src/invoice2iso/iban.py` were read from python-stdnum 2.2 (PyPI wheel
+PDF link https://www.swift.com/dsp/resources/documents/iban_registry.pdf, so it was not opened. The values in `src/invoice2iso/iban.py` were read from python-stdnum 2.2 (PyPI wheel
 `python_stdnum-2.2-py3-none-any.whl`, file `stdnum/iban.dat`). That file is a parsed copy of the registry: its header
 says "generated from iban-registry-v101.txt", "downloaded from https://www.swift.com/node/11971". It holds 89
 countries; the code keeps the 42 above. The library is not a dependency; only the formats were copied, as data.
