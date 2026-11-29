@@ -1,0 +1,30 @@
+{
+ "id": "inv-002",
+ "backend": "claude-cli",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "prompt_version": "v1",
+ "ok": true,
+ "stop_reason": "tool_use",
+ "fields": {
+  "creditor_name": "Corava Software S.à r.l.",
+  "iban": "LU163896866090212585",
+  "bic": "GZXNLUHAXXX",
+  "amount": "700.88",
+  "currency": "EUR",
+  "due_date": "2026-12-02",
+  "reference": "RF07820380508886"
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 2824,
+  "cache_read_input_tokens": 1066,
+  "output_tokens": 927,
+  "thinking_tokens": 695
+ },
+ "cost_usd_list_price": 0.0011678600000000002,
+ "duration_ms": 6205,
+ "track": "photo",
+ "input": "image",
+ "input_sha256": "b330f97c52322732ce134f3187bd0c13a73c02613258a7e1ecf07c56a2856b89"
+}

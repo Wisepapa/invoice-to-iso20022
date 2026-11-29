@@ -1,0 +1,30 @@
+{
+ "id": "inv-011",
+ "backend": "claude-cli",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "prompt_version": "v1",
+ "ok": true,
+ "stop_reason": "tool_use",
+ "fields": {
+  "creditor_name": "Mirberg Translations B.V.",
+  "iban": "NL85VWDK4783556572",
+  "bic": "VWDKNLFEB12",
+  "amount": "31048.49",
+  "currency": "EUR",
+  "due_date": "2026-11-09",
+  "reference": "PO-29535"
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 2962,
+  "cache_read_input_tokens": 1066,
+  "output_tokens": 529,
+  "thinking_tokens": 296
+ },
+ "cost_usd_list_price": 0.00099646,
+ "duration_ms": 4103,
+ "track": "photo",
+ "input": "image",
+ "input_sha256": "8f036ae72da5b66ff0c18c92938b1d273b5b1d9f04098eb6cd43e8e5d7c7c3a2"
+}

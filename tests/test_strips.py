@@ -43,6 +43,6 @@ def test_make_strips_enlarges_each_strip_and_keeps_page_order():
     assert all(Image.open(io.BytesIO(s)).format == "JPEG" for s in strips)
 
 
-def test_default_config_is_four_strips_with_15_percent_overlap_at_2x():
-    assert StripConfig().as_dict() == {"count": 4, "overlap": 0.15, "scale": 2.0}
+def test_default_config_is_four_strips_with_15_percent_overlap_at_1_5x():
+    assert StripConfig().as_dict() == {"count": 4, "overlap": 0.15, "scale": 1.5}
     assert len(make_strips(jpeg())) == 4

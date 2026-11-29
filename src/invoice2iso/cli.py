@@ -251,7 +251,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     r.add_argument("--strips", type=int, default=4, help="with --reads 2: strips per page")
     r.add_argument("--overlap", type=float, default=0.15, help="with --reads 2: share of a strip it repeats")
-    r.add_argument("--scale", type=float, default=2.0, help="with --reads 2: enlargement of each strip")
+    r.add_argument("--scale", type=float, default=1.5, help="with --reads 2: enlargement of each strip")
     r.add_argument("--base", help="record into this folder instead of recorded/ (scratch tuning runs)")
     r.set_defaults(func=_record)
 

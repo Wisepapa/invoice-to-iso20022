@@ -1,0 +1,30 @@
+{
+ "id": "inv-014",
+ "backend": "claude-cli",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "prompt_version": "v1",
+ "ok": true,
+ "stop_reason": "tool_use",
+ "fields": {
+  "creditor_name": "Veleno Catering S.A.",
+  "iban": "LU964166790281700151",
+  "bic": "DOYDLUKA",
+  "amount": "6004.35",
+  "currency": "EUR",
+  "due_date": "2026-08-09",
+  "reference": "PO-30516"
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 2963,
+  "cache_read_input_tokens": 1066,
+  "output_tokens": 596,
+  "thinking_tokens": 369
+ },
+ "cost_usd_list_price": 0.00103016,
+ "duration_ms": 3256,
+ "track": "photo",
+ "input": "image",
+ "input_sha256": "90194456cc84c9268d3b5e4772ab5d6deca72c9afbb0310f4dd1ffaeea2180ed"
+}

@@ -16,7 +16,7 @@ from PIL import Image
 class StripConfig:
     count: int = 4
     overlap: float = 0.15  # each strip repeats this share of its own height from the strip above
-    scale: float = 2.0
+    scale: float = 1.5
     quality: int = 92  # the strips are re-encoded; keep the loss well below the photo's own
 
     def as_dict(self) -> dict:

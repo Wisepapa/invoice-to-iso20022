@@ -1,0 +1,30 @@
+{
+ "id": "inv-013",
+ "backend": "claude-cli",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "prompt_version": "v1",
+ "ok": true,
+ "stop_reason": "tool_use",
+ "fields": {
+  "creditor_name": "Dralstad Catering GmbH",
+  "iban": "AT257817597631350211",
+  "bic": "OLUGATWWXXX",
+  "amount": "700.26",
+  "currency": "EUR",
+  "due_date": "2026-03-19",
+  "reference": "PO-45625"
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 3054,
+  "cache_read_input_tokens": 1066,
+  "output_tokens": 514,
+  "thinking_tokens": 285
+ },
+ "cost_usd_list_price": 0.0010073600000000001,
+ "duration_ms": 3074,
+ "track": "photo",
+ "input": "image",
+ "input_sha256": "62499d5e844db50853fcf83db0a5ca09d8664eb2ec66389e9f8a19e22c39ef50"
+}

@@ -1,0 +1,30 @@
+{
+ "id": "inv-006",
+ "backend": "claude-cli",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "prompt_version": "v1",
+ "ok": true,
+ "stop_reason": "tool_use",
+ "fields": {
+  "creditor_name": "Τεχνική Νότου Α.Ε.",
+  "iban": "GR7371012830580186210115612",
+  "bic": "LFZMGRW5B12",
+  "amount": "771.98",
+  "currency": "EUR",
+  "due_date": "2026-02-04",
+  "reference": "RF907077917538"
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 2906,
+  "cache_read_input_tokens": 1066,
+  "output_tokens": 1368,
+  "thinking_tokens": 1130
+ },
+ "cost_usd_list_price": 0.0014047600000000001,
+ "duration_ms": 6399,
+ "track": "photo",
+ "input": "image",
+ "input_sha256": "31e76c7ea094bcc05ece85593bee72335b3f051f2883d7707145c90392cb4c1a"
+}
