@@ -53,6 +53,40 @@ wrong payments carry a wrong creditor name or BIC from the unseen layouts: the r
 Haiku used 2,451 input and 627 output tokens per invoice: $0.030 for all 60 at list price, 5.0 seconds an invoice.
 Per-field, per-layout and per-hard-case tables: [eval/results.md](eval/results.md).
 
+## From clean text to scans and photos
+
+Clean PDFs with a text layer are the easy case. So the same 60 invoices, with the same labels and the same prompt,
+were also turned into a 150 dpi grey scan and a 120 dpi colour phone photo (tilted, warped, unevenly lit, blurred).
+Haiku read the image itself: no text layer, no OCR. Every image was checked to stay readable by a person, because
+an invoice a clerk couldn't read would be an unfair test. The images are made by `invoice2iso degrade`, from a seed
+per invoice, so they are not in the repo.
+
+| All 7 payment fields right (95% range) | Rules | Haiku |
+|---|---|---|
+| Text PDF | 37/60 (49-73%) | 57/60 (86-98%) |
+| Scan | n/a | 59/60 (91-100%) |
+| Phone photo | n/a | 53/60 (78-94%) |
+
+| If every extraction went to the bank | Text | Scan | Photo |
+|---|---|---|---|
+| Paid, all 7 fields right | 53 | 55 | 49 |
+| Paid with a wrong field | 1 | 0 | 4 |
+| ... of which a wrong amount or IBAN | 0 | 0 | **1** |
+| Held for review | 2 | 1 | 3 |
+| Not in euro: refused | 4 | 4 | 4 |
+
+- **The scan cost nothing.** 59 against 57 is inside the ranges: reading the image did as well as reading the text.
+- **The photo got 7 of 60 wrong.** Three BICs were misread in small footer print (Q read as G, B12 as 812), two
+  references were shortened or re-punctuated, one IBAN was not found and one lost a digit. The checks held both IBANs
+  and one BIC that came out 9 characters long. The other two BICs went out wrong: a BIC has no check digit, so a
+  misread letter that keeps the format passes.
+- **One photo miss is the dangerous kind.** On inv-056 Haiku read EUR 20,716.63 as EUR 20,715.63. That passes every
+  check and would be paid wrong. Field accuracy alone would have hidden that this is the error that matters.
+  The next guard is to read the amount in two places (the total line, and the sentence asking for payment) and hold
+  the invoice when they disagree. It isn't built yet.
+- Images cost more than text but are still cheap: about 4,000-5,000 input and ~700 output tokens an invoice, $0.042 for
+  the 60 scans and $0.045 for the 60 photos at list price, 4.2-4.4 seconds each.
+
 ## Run it
 
 Python 3.11 or later.
@@ -85,7 +119,9 @@ passed. A later run puts more transfers in the first block.
 
 More:
 
-- `invoice2iso eval --gate` rescores both backends and fails if any field falls below its baseline.
+- `invoice2iso eval --gate` rescores both backends on the text, scan and photo tracks, and fails if any field
+  falls below its baseline.
+- `invoice2iso degrade --track both` remakes the scan and photo images (`pip install -e ".[images]"`).
 - `invoice2iso lifecycle out/pain.001.xml --out out/lifecycle` runs the interbank story below.
 - `invoice2iso validate <file>` checks any pain.001.001.09 file.
 - `--backend rules` needs nothing. Without `--recorded`, `claude-cli` calls Haiku through Claude Code, and
@@ -153,9 +189,11 @@ milestone by milestone. The brief's rules, and what they caught:
 
 ## Limits
 
-- The invoices are synthetic text PDFs from this project's own templates, the unseen layouts included. Real
-  invoices are scans, run to several pages, and are messier. There is no OCR.
-- 60 invoices and one run per backend: 57 against 37 is clear; a difference of one or two invoices is not.
+- The invoices come from this project's own templates, the unseen layouts included. The scans and photos are
+  made from them by code: one page, mild to moderate damage. Real invoices run to several pages, and real
+  photos have folds, shadows and handwriting. Expect them to score lower.
+- 60 invoices and one run per backend. 57 against 37 is clear; a difference of one or two invoices is not, which
+  is why every headline count carries its 95% range.
 - The anthropic backend is tested against the real SDK through a mocked transport, but has not been run against the
   API.
 - The validator covers the rules listed, not the whole guidelines. Where they leave a check to "pre-agreed
