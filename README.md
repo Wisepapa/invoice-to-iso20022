@@ -82,10 +82,48 @@ per invoice, so they are not in the repo.
   misread letter that keeps the format passes.
 - **One photo miss is the dangerous kind.** On inv-056 Haiku read EUR 20,716.63 as EUR 20,715.63. That passes every
   check and would be paid wrong. Field accuracy alone would have hidden that this is the error that matters.
-  The next guard is to read the amount in two places (the total line, and the sentence asking for payment) and hold
-  the invoice when they disagree. It isn't built yet.
+  The second read below held it. Reading the amount in two places on the page (the total line, and the sentence
+  asking for payment) would be a further guard. It isn't built yet.
 - Images cost more than text but are still cheap: about 4,000-5,000 input and ~700 output tokens an invoice, $0.042 for
   the 60 scans and $0.045 for the 60 photos at list price, 4.2-4.4 seconds each.
+
+## A second read of the photo
+
+Two ideas came from the photo misses above: read each photo twice, or use a bigger model. Because they came from
+those misses, those 60 photos can't judge them. So both were tuned on the 30 development photos, every setting was
+frozen in a commit, and 60 new invoices (a new seed) were made as photos and read once by each setup.
+
+The second read cuts the photo into 4 overlapping strips, each enlarged 1.5 times. Where the two reads agree, the
+value is taken. Where they differ, the one that passes its check digits wins (IBAN, RF reference); otherwise the
+invoice is held for a person.
+
+| 60 new photos | Haiku, one read | Haiku, two reads | Sonnet 5.5, one read |
+|---|---|---|---|
+| All 7 fields right (95% range) | 55/60 (82-96%) | 53/60 (78-94%) | 50/60 (72-91%) |
+| Paid, all 7 right | 51 | 49 | 46 |
+| Paid with a wrong field | 4 | **0** | 1 |
+| ... of which a wrong amount or IBAN | 0 | 0 | 0 |
+| Held for review | 1 | 7 | 9 |
+| Not in euro: refused | 4 | 4 | 4 |
+| Cost for 60 at list price | $0.045 | $0.115 | $0.635 |
+| Seconds per invoice | 4.3 | 9.2 | 2.6 |
+
+- **Two reads didn't read better. They made the mistakes visible.** All four wrong payments became holds: a Greek
+  name read with Latin letters, two references and a BIC. One IBAN that the first read got wrong, the second got
+  right, and its checksum picked it. The cost: three invoices the first read had right were held too, because the
+  second read differed. So 7 of 60 go to a person instead of 1, at 2.5 times the model cost and twice the time.
+- **Which to run is a business choice, and the table puts a number on it.** One read pays 4 invoices in 60 with a
+  wrong name, reference or BIC. Two reads send 6 more to a person instead. Two reads are worth it when correcting a
+  payment costs more than checking six invoices by hand. 4 against 0 in 60 is a small count: it shows the method
+  works, not how often it will.
+- **On the first 60 photos, two reads also held inv-056**, the wrong amount: the strips read 20,716.63. Those misses
+  were seen first, so this is a good sign, not a score.
+- **The bigger model was no better.** Sonnet 5.5 got 50 of 60 against Haiku's 55, at 14 times the price. Each of its
+  wrong IBAN digits was held by the checksum. It also put an invisible zero-width space inside 5 values, which showed
+  a hole in the checks (see "The tables found three bugs" below).
+- The development photos already read 29 of 30, so tuning could only show which strip setting did least harm.
+  Larger enlargements held more: [eval/dev-tuning.md](eval/dev-tuning.md). Every miss and every merge decision is
+  in [eval/results.md](eval/results.md).
 
 ## Run it
 
@@ -122,6 +160,8 @@ More:
 - `invoice2iso eval --gate` rescores both backends on the text, scan and photo tracks, and fails if any field
   falls below its baseline.
 - `invoice2iso degrade --track both` remakes the scan and photo images (`pip install -e ".[images]"`).
+- `invoice2iso generate --set holdout` remakes the 60 new invoices, and `invoice2iso record --track photo --reads 2`
+  adds the strips read (`--strips`, `--overlap`, `--scale`).
 - `invoice2iso lifecycle out/pain.001.xml --out out/lifecycle` runs the interbank story below.
 - `invoice2iso validate <file>` checks any pain.001.001.09 file.
 - `--backend rules` needs nothing. Without `--recorded`, `claude-cli` calls Haiku through Claude Code, and
@@ -180,9 +220,14 @@ milestone by milestone. The brief's rules, and what they caught:
   a footer. The rules got 0 of those 23 invoices fully right.
 - **No tuning on the eval set.** Haiku's two RF misses were not fixed in the prompt; that would turn the eval set
   into a development set. The check digits are the fix, and they hold for any extractor.
-- **The tables found two bugs.** The IBAN check accepted `XR006034ISSUEDJUN10`, because MOD 97 alone passes about
+- **A fresh set for ideas that came from the misses.** The second read was designed after the photo misses had been
+  seen. So its settings were frozen in a commit before 60 new invoices were made, and each setup read them once.
+- **The tables found three bugs.** The IBAN check accepted `XR006034ISSUEDJUN10`, because MOD 97 alone passes about
   one random string in 97; it now knows the 42 SEPA IBAN countries and their formats. The gate printed PASS when its
-  baseline file was missing; it now fails.
+  baseline file was missing; it now fails. And Sonnet wrote a zero-width space inside RF references. Python's `\s`
+  doesn't match it, so the reference failed the RF shape test, skipped the check-digit test and would have gone out
+  as free text. Any invisible character now holds the invoice. It is never stripped, so no accuracy figure moved;
+  3 Sonnet invoices went from paid to held.
 - **Numbers from real runs.** Every result in this README comes from a run whose outputs are in this repo. The
   CLI's own cost figure ($0.052) disagreed with the published price table ($0.030): the table is used, and both
   are recorded in [docs/2026-11-27-eval-design.md](docs/2026-11-27-eval-design.md).
@@ -192,8 +237,9 @@ milestone by milestone. The brief's rules, and what they caught:
 - The invoices come from this project's own templates, the unseen layouts included. The scans and photos are
   made from them by code: one page, mild to moderate damage. Real invoices run to several pages, and real
   photos have folds, shadows and handwriting. Expect them to score lower.
-- 60 invoices and one run per backend. 57 against 37 is clear; a difference of one or two invoices is not, which
-  is why every headline count carries its 95% range.
+- 60 invoices a set and one run per setup. 57 against 37 is clear; a difference of one or two invoices is not, which
+  is why every headline count carries its 95% range. Haiku's 55 against Sonnet's 50 on the new photos is inside
+  the ranges too.
 - The anthropic backend is tested against the real SDK through a mocked transport, but has not been run against the
   API.
 - The validator covers the rules listed, not the whole guidelines. Where they leave a check to "pre-agreed
