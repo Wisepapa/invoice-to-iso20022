@@ -1,3 +1,5 @@
+import base64
+import hashlib
 import json
 import subprocess
 from pathlib import Path
@@ -128,6 +130,9 @@ ALLOWED_KEYS = {
     "usage",
     "cost_usd_list_price",
     "duration_ms",
+    "track",
+    "input",
+    "input_sha256",
 }
 
 
@@ -136,3 +141,117 @@ def test_committed_recordings_hold_no_account_or_machine_data():
         text = path.read_text(encoding="utf-8")
         assert set(json.loads(text)) <= ALLOWED_KEYS, path
         assert ":\\\\" not in text and "/Users/" not in text and "/home/" not in text, path
+
+
+# --- image input -----------------------------------------------------------------------------
+
+STREAM = (
+    json.dumps({"type": "system", "subtype": "init", "session_id": "should-not-be-kept"})
+    + "\n"
+    + json.dumps({"type": "assistant", "message": {"content": []}})
+    + "\n"
+    + json.dumps({**ENVELOPE, "type": "result"})
+    + "\n"
+)
+
+
+class FakeStreamRunner:
+    def __init__(self, stdout=STREAM, returncode=0):
+        self.stdout, self.returncode, self.calls = stdout, returncode, []
+
+    def __call__(self, cmd, stdin, cwd):
+        system_file = Path(cmd[cmd.index("--system-prompt-file") + 1])
+        self.calls.append({"cmd": cmd, "stdin": stdin, "cwd": cwd, "system": system_file.read_text("utf-8")})
+        return subprocess.CompletedProcess(cmd, self.returncode, self.stdout, "boom")
+
+
+def test_image_command_keeps_every_isolation_flag_and_adds_only_stream_input():
+    text = command("claude", "claude-haiku-5-5", "medium", Path("system.txt"))
+    image = command("claude", "claude-haiku-5-5", "medium", Path("system.txt"), image=True)
+    assert cmd_flag(image, "--tools") == "" and cmd_flag(image, "--setting-sources") == ""
+    for flag in ("--strict-mcp-config", "--no-session-persistence", "--disable-slash-commands"):
+        assert flag in image
+    assert cmd_flag(image, "--input-format") == "stream-json"
+    assert cmd_flag(image, "--output-format") == "stream-json" and "--verbose" in image
+    assert "--allowedTools" not in image and "--add-dir" not in image  # no file access for the model
+    assert [a for a in image if a not in text] == [
+        "stream-json",
+        "--input-format",
+        "stream-json",
+        "--verbose",
+    ]
+
+
+def cmd_flag(cmd, flag):
+    return cmd[cmd.index(flag) + 1]
+
+
+def test_image_message_is_one_json_line_with_a_base64_image_block(tmp_path):
+    from invoice2iso.extract.claude_cli import image_message
+
+    jpg = tmp_path / "x.jpg"
+    jpg.write_bytes(b"\xff\xd8\xff\xe0fake")
+    line = image_message(jpg)
+    assert "\n" not in line.strip()
+    message = json.loads(line)["message"]
+    block, text = message["content"]
+    assert block["type"] == "image" and block["source"]["media_type"] == "image/jpeg"
+    assert base64.b64decode(block["source"]["data"]) == jpg.read_bytes()
+    assert "image" in text["text"] and "Invoice text" not in text["text"]
+
+
+def test_extract_image_records_track_input_hash_and_usage(tmp_path):
+    jpg = tmp_path / "inv-x.jpg"
+    jpg.write_bytes(b"\xff\xd8\xff\xe0fake")
+    runner = FakeStreamRunner()
+    backend = ClaudeCliBackend(exe="claude", runner=runner)
+    result = backend.extract_image(jpg, "inv-x", "scan")
+    assert result.as_dict() == FIELDS_OUT
+    rec = backend.last_record
+    assert (rec["track"], rec["input"], rec["model"]) == ("scan", "image", "claude-haiku-5-5")
+    assert rec["input_sha256"] == hashlib.sha256(jpg.read_bytes()).hexdigest()
+    assert rec["usage"]["output_tokens"] == 700 and rec["duration_ms"] == 4000
+    assert not {"session_id", "uuid", "credential_expires_at"} & set(rec)
+    call = runner.calls[0]
+    assert call["system"] == SYSTEM  # the same system prompt as the text track
+    assert (
+        not call["cwd"].exists() and call["cwd"] != jpg.parent
+    )  # empty temp folder, image not copied into it
+
+
+def test_extract_image_with_an_error_result_scores_empty(tmp_path):
+    jpg = tmp_path / "inv-x.jpg"
+    jpg.write_bytes(b"x")
+    stream = json.dumps({**ENVELOPE, "type": "result", "is_error": True}) + "\n"
+    backend = ClaudeCliBackend(exe="claude", runner=FakeStreamRunner(stream))
+    assert backend.extract_image(jpg, "inv-x", "photo").as_dict() == dict.fromkeys(FIELDS)
+    assert backend.last_record["ok"] is False
+
+
+def test_extract_image_without_a_result_line_raises(tmp_path):
+    jpg = tmp_path / "inv-x.jpg"
+    jpg.write_bytes(b"x")
+    backend = ClaudeCliBackend(exe="claude", runner=FakeStreamRunner("", returncode=1))
+    with pytest.raises(RuntimeError, match="boom"):
+        backend.extract_image(jpg, "inv-x", "scan")
+
+
+def test_record_images_writes_once_and_replays_from_the_track_folder(tmp_path):
+    specs = synth.make_specs(n=2, seed=11)
+    labels = [s.label() for s in specs]
+    images = tmp_path / "eval-scan"
+    images.mkdir()
+    for label in labels:
+        (images / f"{label['id']}.jpg").write_bytes(b"jpg " + label["id"].encode())
+    runner = FakeStreamRunner()
+    backend = ClaudeCliBackend(exe="claude", runner=runner)
+    base = tmp_path / "rec"
+    written = recorded.record_images(backend, images, labels, "scan", base=base, progress=lambda _: None)
+    assert len(written) == 2
+    assert recorded.record_images(backend, images, labels, "scan", base=base, progress=lambda _: None) == []
+    assert len(runner.calls) == 2
+    assert (
+        base / "claude-cli" / "claude-haiku-5-5" / "v1" / "eval-scan" / f"{labels[0]['id']}.json"
+    ).exists()
+    predictions, _ = recorded.replay("claude-cli", images, labels, base=base)
+    assert predictions[labels[0]["id"]].as_dict() == FIELDS_OUT

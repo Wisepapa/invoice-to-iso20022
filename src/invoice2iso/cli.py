@@ -23,6 +23,16 @@ def _generate(args: argparse.Namespace) -> int:
     return 0
 
 
+def _degrade(args: argparse.Namespace) -> int:
+    from invoice2iso.generate import degrade
+
+    corpus = Path(args.corpus)
+    for track in ("scan", "photo") if args.track == "both" else (args.track,):
+        hashes = degrade.write_track(corpus, track)
+        print(f"wrote {len(hashes)} {track} images to {degrade.image_dir(corpus, track)}")
+    return 0
+
+
 def _extract(args: argparse.Namespace) -> int:
     from invoice2iso.extract import get_backend
     from invoice2iso.pdftext import read_pdf
@@ -39,11 +49,21 @@ def _record(args: argparse.Namespace) -> int:
     from invoice2iso.generate.corpus import read_labels
 
     corpus = Path(args.corpus)
-    labels = read_labels(corpus)[: args.limit] if args.limit else read_labels(corpus)
+    labels = read_labels(corpus)
     options = {"model": args.model or DEFAULT_MODELS[args.backend]}
     if args.effort:
         options["effort"] = args.effort
     backend = get_backend(args.backend, **options)
+    if args.track:
+        from invoice2iso.extract.recorded import record_images
+        from invoice2iso.generate.degrade import image_dir
+
+        images = image_dir(corpus, args.track)
+        written = record_images(backend, images, labels, args.track, limit=args.limit)
+        print(f"recorded {len(written)} new")
+        print(cost_line(load(f"{args.backend}:{backend.model}", images)))
+        return 0 if all(rec["ok"] for rec in written) else 1
+    labels = labels[: args.limit] if args.limit else labels
     written = record(backend, corpus, labels)
     print(f"recorded {len(written)} new, {len(labels) - len(written)} already on disk")
     print(cost_line(load(f"{args.backend}:{backend.model}", corpus)))
@@ -175,6 +195,11 @@ def main(argv: list[str] | None = None) -> int:
     g.add_argument("--out", help="folder (default data/<set>)")
     g.set_defaults(func=_generate)
 
+    d = sub.add_parser("degrade", help="render a corpus as degraded images (needs the `images` extra)")
+    d.add_argument("--corpus", default=str(EVAL_SET_DIR))
+    d.add_argument("--track", choices=("scan", "photo", "both"), default="both")
+    d.set_defaults(func=_degrade)
+
     x = sub.add_parser("extract", help="extract payment fields from one PDF")
     x.add_argument("pdf")
     x.add_argument("--backend", default="rules")
@@ -185,7 +210,12 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--corpus", default=str(DEV_SET_DIR))
     r.add_argument("--model", help="model id (default claude-haiku-5-5)")
     r.add_argument("--effort", choices=("low", "medium", "high"))
-    r.add_argument("--limit", type=int, help="only the first N invoices")
+    r.add_argument("--limit", type=int, help="only the first N invoices (with --track: N new calls)")
+    r.add_argument(
+        "--track",
+        choices=("scan", "photo"),
+        help="read the degraded images of the corpus (claude-cli only; run `degrade` first)",
+    )
     r.set_defaults(func=_record)
 
     e = sub.add_parser("eval", help="score backends field by field against the labels")

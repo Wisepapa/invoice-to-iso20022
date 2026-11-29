@@ -54,6 +54,33 @@ def record(
     return written
 
 
+def record_images(
+    backend_obj,
+    images: Path,
+    labels: list[dict],
+    track: str,
+    base: Path = RECORDED,
+    progress: Callable[[str], None] = print,
+    limit: int | None = None,
+) -> list[dict]:
+    """Like record(), for a folder of <id>.jpg images. Resumable: an id already on disk is skipped."""
+    out = folder(backend_obj.name, backend_obj.model, images, base)
+    out.mkdir(parents=True, exist_ok=True)
+    written = []
+    for label in labels:
+        target = out / f"{label['id']}.json"
+        if target.exists():
+            continue
+        if limit is not None and len(written) >= limit:
+            break
+        backend_obj.extract_image(images / f"{label['id']}.jpg", label["id"], track)
+        rec = backend_obj.last_record
+        target.write_text(json.dumps(rec, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        written.append(rec)
+        progress(f"{label['id']}: {'ok' if rec['ok'] else 'FAILED'} {rec['usage']['output_tokens']} out")
+    return written
+
+
 def load(backend_name: str, corpus: Path, base: Path = RECORDED) -> list[dict]:
     backend, model = split_name(backend_name)
     path = folder(backend, model, corpus, base)

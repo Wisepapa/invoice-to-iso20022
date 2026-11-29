@@ -47,6 +47,11 @@ def user_message(invoice_text: str) -> str:
     return f"Invoice text, row by row as laid out on the page:\n\n{invoice_text}"
 
 
+def image_user_message() -> str:
+    """The only thing that differs for an image: the invoice is attached, not pasted. SYSTEM is unchanged."""
+    return "The invoice is the attached image. Read it and return the seven payment fields."
+
+
 def parse_fields(payload: dict | str) -> Extraction:
     """Turn the model's JSON object into an Extraction; unknown keys are ignored."""
     data = json.loads(payload) if isinstance(payload, str) else payload
