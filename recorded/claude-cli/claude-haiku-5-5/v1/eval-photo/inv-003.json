@@ -1,0 +1,30 @@
+{
+ "id": "inv-003",
+ "backend": "claude-cli",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "prompt_version": "v1",
+ "ok": true,
+ "stop_reason": "tool_use",
+ "fields": {
+  "creditor_name": "Tilika Print Single Member P.C.",
+  "iban": "GR2632277188856016631719733",
+  "bic": "SFIAGRLEB12",
+  "amount": "738.06",
+  "currency": "EUR",
+  "due_date": "2026-05-23",
+  "reference": "CUST3588/INV-2026-8695"
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 3056,
+  "cache_read_input_tokens": 1066,
+  "output_tokens": 971,
+  "thinking_tokens": 728
+ },
+ "cost_usd_list_price": 0.00123626,
+ "duration_ms": 7105,
+ "track": "photo",
+ "input": "image",
+ "input_sha256": "c009ca51bdd727055f2f4f471b6839d35c782c31f936bf8766a44dd0c0feb795"
+}

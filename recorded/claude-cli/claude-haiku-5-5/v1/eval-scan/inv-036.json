@@ -1,0 +1,30 @@
+{
+ "id": "inv-036",
+ "backend": "claude-cli",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "prompt_version": "v1",
+ "ok": true,
+ "stop_reason": "tool_use",
+ "fields": {
+  "creditor_name": "Eldridge Facility Services S.à r.l.",
+  "iban": "LU881573334704844989",
+  "bic": "EFEELUZ2XXX",
+  "amount": "948.12",
+  "currency": "EUR",
+  "due_date": "2026-11-26",
+  "reference": "RF1874864833"
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 4039,
+  "cache_read_input_tokens": 1066,
+  "output_tokens": 2129,
+  "thinking_tokens": 1891
+ },
+ "cost_usd_list_price": 0.00201186,
+ "duration_ms": 11249,
+ "track": "scan",
+ "input": "image",
+ "input_sha256": "2793e7b44c4703dc0c08460a3eb7ac79ca139732f85c006ed45591c258c95a0b"
+}

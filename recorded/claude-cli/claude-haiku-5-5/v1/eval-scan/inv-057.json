@@ -1,0 +1,30 @@
+{
+ "id": "inv-057",
+ "backend": "claude-cli",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "prompt_version": "v1",
+ "ok": true,
+ "stop_reason": "tool_use",
+ "fields": {
+  "creditor_name": "Fenion Software N.V.",
+  "iban": "NL87EPCX7155107270",
+  "bic": "EPCXNLDQ",
+  "amount": "45410.43",
+  "currency": "EUR",
+  "due_date": "2026-07-07",
+  "reference": "PO-96480"
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 3927,
+  "cache_read_input_tokens": 1066,
+  "output_tokens": 535,
+  "thinking_tokens": 305
+ },
+ "cost_usd_list_price": 0.00119246,
+ "duration_ms": 3432,
+ "track": "scan",
+ "input": "image",
+ "input_sha256": "31053e8e0cee73e0ec671c968984de1588246f4b5e24f29beb2ea5156f337211"
+}

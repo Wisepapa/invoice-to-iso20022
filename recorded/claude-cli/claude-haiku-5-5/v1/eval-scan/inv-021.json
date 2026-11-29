@@ -1,0 +1,30 @@
+{
+ "id": "inv-021",
+ "backend": "claude-cli",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "prompt_version": "v1",
+ "ok": true,
+ "stop_reason": "tool_use",
+ "fields": {
+  "creditor_name": "Lunveld Packaging AG",
+  "iban": "DE98168257403703489573",
+  "bic": "NDZZDEC4XXX",
+  "amount": "500.56",
+  "currency": "EUR",
+  "due_date": "2026-08-18",
+  "reference": "RF212263702903286"
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 709,
+  "cache_read_input_tokens": 4289,
+  "output_tokens": 635,
+  "thinking_tokens": 402
+ },
+ "cost_usd_list_price": 0.0006310900000000001,
+ "duration_ms": 3981,
+ "track": "scan",
+ "input": "image",
+ "input_sha256": "be79eb4abcdd38d97be996f7f5f80d61cf268ddb23ea28c548efdb9f0502e171"
+}

@@ -38,5 +38,27 @@
    "due_date": 30,
    "reference": 30
   }
+ },
+ "eval-scan": {
+  "claude-cli": {
+   "creditor_name": 60,
+   "iban": 60,
+   "bic": 60,
+   "amount": 60,
+   "currency": 60,
+   "due_date": 60,
+   "reference": 59
+  }
+ },
+ "eval-photo": {
+  "claude-cli": {
+   "creditor_name": 60,
+   "iban": 58,
+   "bic": 57,
+   "amount": 59,
+   "currency": 60,
+   "due_date": 60,
+   "reference": 58
+  }
  }
 }

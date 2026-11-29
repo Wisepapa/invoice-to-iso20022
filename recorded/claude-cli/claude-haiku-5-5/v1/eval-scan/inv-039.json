@@ -1,0 +1,30 @@
+{
+ "id": "inv-039",
+ "backend": "claude-cli",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "prompt_version": "v1",
+ "ok": true,
+ "stop_reason": "tool_use",
+ "fields": {
+  "creditor_name": "Mirex Logistics NV",
+  "iban": "BE24193627009738",
+  "bic": "AKEEBEH3XXX",
+  "amount": "655.77",
+  "currency": "EUR",
+  "due_date": "2026-12-24",
+  "reference": "INV-2026-9779"
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 4041,
+  "cache_read_input_tokens": 1066,
+  "output_tokens": 578,
+  "thinking_tokens": 348
+ },
+ "cost_usd_list_price": 0.0012367600000000002,
+ "duration_ms": 3326,
+ "track": "scan",
+ "input": "image",
+ "input_sha256": "1b765e86ff9433a3e4a34bb0672b55e918e00daaec2b8b9b323e3680a4313b2f"
+}

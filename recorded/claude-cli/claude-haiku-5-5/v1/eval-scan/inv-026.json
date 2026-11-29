@@ -1,0 +1,30 @@
+{
+ "id": "inv-026",
+ "backend": "claude-cli",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "prompt_version": "v1",
+ "ok": true,
+ "stop_reason": "tool_use",
+ "fields": {
+  "creditor_name": "Dralika Engineering DAC",
+  "iban": "IE51AHPG34186372229575",
+  "bic": "AHPGIEDEXXX",
+  "amount": "527.58",
+  "currency": "EUR",
+  "due_date": "2026-11-12",
+  "reference": "PO-51342"
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 703,
+  "cache_read_input_tokens": 4289,
+  "output_tokens": 524,
+  "thinking_tokens": 291
+ },
+ "cost_usd_list_price": 0.00057439,
+ "duration_ms": 3766,
+ "track": "scan",
+ "input": "image",
+ "input_sha256": "00d1d89d45596c939bed2786cef9e42c2da47d000f7fcba471d7ac8015d92653"
+}

@@ -1,0 +1,30 @@
+{
+ "id": "inv-027",
+ "backend": "claude-cli",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "prompt_version": "v1",
+ "ok": true,
+ "stop_reason": "tool_use",
+ "fields": {
+  "creditor_name": "Mirmark Engineering GmbH",
+  "iban": null,
+  "bic": "VSZEATHJ",
+  "amount": "408.24",
+  "currency": "EUR",
+  "due_date": "2026-02-17",
+  "reference": "PO-27289"
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 2907,
+  "cache_read_input_tokens": 1066,
+  "output_tokens": 3902,
+  "thinking_tokens": 3613
+ },
+ "cost_usd_list_price": 0.0026719599999999997,
+ "duration_ms": 18918,
+ "track": "photo",
+ "input": "image",
+ "input_sha256": "f32ff72e1a7a8a5949433ef813fb7d8d2422e0682fc19e96b35caade76c2fa43"
+}

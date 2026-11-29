@@ -1,0 +1,30 @@
+{
+ "id": "inv-002",
+ "backend": "claude-cli",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "prompt_version": "v1",
+ "ok": true,
+ "stop_reason": "tool_use",
+ "fields": {
+  "creditor_name": "Τεχνική Μεσογείου Α.Ε.",
+  "iban": "GR2067066805211246108996523",
+  "bic": "FKWBGRE8XXX",
+  "amount": "43115.69",
+  "currency": "EUR",
+  "due_date": "2026-09-02",
+  "reference": "RF97571014194747"
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 3930,
+  "cache_read_input_tokens": 1066,
+  "output_tokens": 912,
+  "thinking_tokens": 668
+ },
+ "cost_usd_list_price": 0.0013815600000000002,
+ "duration_ms": 5113,
+ "track": "scan",
+ "input": "image",
+ "input_sha256": "fc580d4aee504efb0054bdd50f5e292f5e9afb8d2ce62c4d6b59e4d402097f45"
+}

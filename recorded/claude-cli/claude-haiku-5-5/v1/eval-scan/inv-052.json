@@ -1,0 +1,30 @@
+{
+ "id": "inv-052",
+ "backend": "claude-cli",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "prompt_version": "v1",
+ "ok": true,
+ "stop_reason": "tool_use",
+ "fields": {
+  "creditor_name": "Dralvia Electrical GmbH",
+  "iban": "AT788419719427211198",
+  "bic": "CVWNATKWXXX",
+  "amount": "721.80",
+  "currency": "EUR",
+  "due_date": "2026-12-22",
+  "reference": "INV-2026-9543"
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 3930,
+  "cache_read_input_tokens": 1066,
+  "output_tokens": 604,
+  "thinking_tokens": 371
+ },
+ "cost_usd_list_price": 0.0012275600000000002,
+ "duration_ms": 3499,
+ "track": "scan",
+ "input": "image",
+ "input_sha256": "01f86e593273867be906e0b6920223e275b5459d115d571f611d625752f6895a"
+}

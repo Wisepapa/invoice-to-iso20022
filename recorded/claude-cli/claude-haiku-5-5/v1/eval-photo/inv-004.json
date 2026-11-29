@@ -1,0 +1,30 @@
+{
+ "id": "inv-004",
+ "backend": "claude-cli",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "prompt_version": "v1",
+ "ok": true,
+ "stop_reason": "tool_use",
+ "fields": {
+  "creditor_name": "Belora Packaging Ltd",
+  "iban": "GB59XDDQ73423233765947",
+  "bic": null,
+  "amount": "21979.20",
+  "currency": "GBP",
+  "due_date": "2026-03-24",
+  "reference": "RF7113461857625139"
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 707,
+  "cache_read_input_tokens": 3232,
+  "output_tokens": 550,
+  "thinking_tokens": 322
+ },
+ "cost_usd_list_price": 0.00057762,
+ "duration_ms": 4673,
+ "track": "photo",
+ "input": "image",
+ "input_sha256": "c96b6a2060d2a3a258a6b0c3cb6b958dfc1ed05d3fb5e624a6f4e9595e0b0da7"
+}

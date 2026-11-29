@@ -788,5 +788,241 @@
    ],
    "paid_not_euro": []
   }
- }
+ },
+ "image_tracks": [
+  {
+   "track": "scan",
+   "title": "claude-cli (claude-haiku-5-5)",
+   "backend": "claude-cli",
+   "n": 60,
+   "correct": {
+    "creditor_name": 60,
+    "iban": 60,
+    "bic": 60,
+    "amount": 60,
+    "currency": 60,
+    "due_date": 60,
+    "reference": 59
+   },
+   "all_fields": 59,
+   "decisions": 60,
+   "by_tag": {
+    "accented_name": [
+     6,
+     6
+    ],
+    "balance_due": [
+     3,
+     4
+    ],
+    "decimal_comma": [
+     40,
+     40
+    ],
+    "delivery_date": [
+     6,
+     6
+    ],
+    "greek": [
+     5,
+     5
+    ],
+    "iban_compact": [
+     8,
+     8
+    ],
+    "iban_irregular_spacing": [
+     6,
+     6
+    ],
+    "iban_line_break": [
+     4,
+     4
+    ],
+    "missing_bic": [
+     6,
+     6
+    ],
+    "no_legal_form": [
+     4,
+     4
+    ],
+    "non_eur": [
+     4,
+     4
+    ],
+    "reference_is_invoice_number": [
+     8,
+     8
+    ],
+    "rf_reference": [
+     15,
+     16
+    ],
+    "terms_only": [
+     6,
+     6
+    ],
+    "two_accounts": [
+     4,
+     4
+    ],
+    "two_dates": [
+     14,
+     14
+    ],
+    "unseen_layout": [
+     22,
+     23
+    ]
+   },
+   "missing": [],
+   "misses": [
+    {
+     "id": "inv-028",
+     "field": "reference",
+     "expected": "RF1934018891",
+     "predicted": "RF193401158891"
+    }
+   ]
+  },
+  {
+   "track": "photo",
+   "title": "claude-cli (claude-haiku-5-5)",
+   "backend": "claude-cli",
+   "n": 60,
+   "correct": {
+    "creditor_name": 60,
+    "iban": 58,
+    "bic": 57,
+    "amount": 59,
+    "currency": 60,
+    "due_date": 60,
+    "reference": 58
+   },
+   "all_fields": 53,
+   "decisions": 60,
+   "by_tag": {
+    "accented_name": [
+     4,
+     6
+    ],
+    "balance_due": [
+     4,
+     4
+    ],
+    "decimal_comma": [
+     35,
+     40
+    ],
+    "delivery_date": [
+     4,
+     6
+    ],
+    "greek": [
+     5,
+     5
+    ],
+    "iban_compact": [
+     7,
+     8
+    ],
+    "iban_irregular_spacing": [
+     4,
+     6
+    ],
+    "iban_line_break": [
+     3,
+     4
+    ],
+    "missing_bic": [
+     6,
+     6
+    ],
+    "no_legal_form": [
+     4,
+     4
+    ],
+    "non_eur": [
+     4,
+     4
+    ],
+    "reference_is_invoice_number": [
+     8,
+     8
+    ],
+    "rf_reference": [
+     14,
+     16
+    ],
+    "terms_only": [
+     6,
+     6
+    ],
+    "two_accounts": [
+     3,
+     4
+    ],
+    "two_dates": [
+     11,
+     14
+    ],
+    "unseen_layout": [
+     20,
+     23
+    ]
+   },
+   "missing": [],
+   "misses": [
+    {
+     "id": "inv-017",
+     "field": "bic",
+     "expected": "OQQWATSZB12",
+     "predicted": "OQGWATSZB12"
+    },
+    {
+     "id": "inv-024",
+     "field": "bic",
+     "expected": "KQMCBEL9",
+     "predicted": "KQMCBEBL9"
+    },
+    {
+     "id": "inv-024",
+     "field": "reference",
+     "expected": "CUST 7407 / R007274",
+     "predicted": "R007274"
+    },
+    {
+     "id": "inv-027",
+     "field": "iban",
+     "expected": "AT553024421492106686",
+     "predicted": null
+    },
+    {
+     "id": "inv-029",
+     "field": "reference",
+     "expected": "CUST 6381 / R006137",
+     "predicted": "CUST-6381/R006137"
+    },
+    {
+     "id": "inv-036",
+     "field": "iban",
+     "expected": "LU881573334704844989",
+     "predicted": "LU81573334704844989"
+    },
+    {
+     "id": "inv-038",
+     "field": "bic",
+     "expected": "RBRIDEV3B12",
+     "predicted": "RBRIDEV3812"
+    },
+    {
+     "id": "inv-056",
+     "field": "amount",
+     "expected": "20716.63",
+     "predicted": "20715.63"
+    }
+   ]
+  }
+ ]
 }

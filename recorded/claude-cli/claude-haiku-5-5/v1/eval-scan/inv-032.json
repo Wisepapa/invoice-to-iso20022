@@ -1,0 +1,30 @@
+{
+ "id": "inv-032",
+ "backend": "claude-cli",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "prompt_version": "v1",
+ "ok": true,
+ "stop_reason": "tool_use",
+ "fields": {
+  "creditor_name": "Velberg Logistics SRL",
+  "iban": "BE89548537579085",
+  "bic": "JWGNBESEXXX",
+  "amount": "4619.04",
+  "currency": "EUR",
+  "due_date": "2026-03-30",
+  "reference": "R009900-OF"
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 3867,
+  "cache_read_input_tokens": 1066,
+  "output_tokens": 638,
+  "thinking_tokens": 409
+ },
+ "cost_usd_list_price": 0.00123196,
+ "duration_ms": 3642,
+ "track": "scan",
+ "input": "image",
+ "input_sha256": "92718fabf6d18183b934acf14d0c57a869d9e13336d878cbba2c35268ae85fd5"
+}

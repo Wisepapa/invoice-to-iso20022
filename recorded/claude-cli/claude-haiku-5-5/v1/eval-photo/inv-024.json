@@ -1,0 +1,30 @@
+{
+ "id": "inv-024",
+ "backend": "claude-cli",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "prompt_version": "v1",
+ "ok": true,
+ "stop_reason": "tool_use",
+ "fields": {
+  "creditor_name": "Quenberg Logistics NV",
+  "iban": "BE58681317803579",
+  "bic": "KQMCBEBL9",
+  "amount": "5077.64",
+  "currency": "EUR",
+  "due_date": "2026-09-09",
+  "reference": "R007274"
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 2912,
+  "cache_read_input_tokens": 1066,
+  "output_tokens": 933,
+  "thinking_tokens": 708
+ },
+ "cost_usd_list_price": 0.0011884600000000001,
+ "duration_ms": 5288,
+ "track": "photo",
+ "input": "image",
+ "input_sha256": "e8295fcc2ec445b3fd6f6299c613b1d5266335def8dfdfa0a5eb8d7f48500f5b"
+}

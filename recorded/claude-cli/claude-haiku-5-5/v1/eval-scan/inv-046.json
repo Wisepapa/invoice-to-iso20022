@@ -1,0 +1,30 @@
+{
+ "id": "inv-046",
+ "backend": "claude-cli",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "prompt_version": "v1",
+ "ok": true,
+ "stop_reason": "tool_use",
+ "fields": {
+  "creditor_name": "Ardwick Print Single Member P.C.",
+  "iban": "GR0465216138095039653917223",
+  "bic": null,
+  "amount": "46755.86",
+  "currency": "EUR",
+  "due_date": "2026-04-03",
+  "reference": "INV-2026-2680"
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 3827,
+  "cache_read_input_tokens": 1066,
+  "output_tokens": 609,
+  "thinking_tokens": 379
+ },
+ "cost_usd_list_price": 0.00120946,
+ "duration_ms": 3885,
+ "track": "scan",
+ "input": "image",
+ "input_sha256": "374f01b607cc10dede22975775c58874d8f5a096002ee95a98d50444988d36da"
+}

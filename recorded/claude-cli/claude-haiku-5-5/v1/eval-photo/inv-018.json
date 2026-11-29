@@ -1,0 +1,30 @@
+{
+ "id": "inv-018",
+ "backend": "claude-cli",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "prompt_version": "v1",
+ "ok": true,
+ "stop_reason": "tool_use",
+ "fields": {
+  "creditor_name": "Fenstad Electrical B.V.",
+  "iban": "NL35WILP8917557051",
+  "bic": "WILPNLK3XXX",
+  "amount": "4875.55",
+  "currency": "EUR",
+  "due_date": "2026-10-08",
+  "reference": "R000140-RJ"
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 3054,
+  "cache_read_input_tokens": 1066,
+  "output_tokens": 504,
+  "thinking_tokens": 269
+ },
+ "cost_usd_list_price": 0.00100236,
+ "duration_ms": 3145,
+ "track": "photo",
+ "input": "image",
+ "input_sha256": "7fd3130bc49e64119d6417206031bf14dba1f810a9b9011f1ba5519b1bbc6347"
+}

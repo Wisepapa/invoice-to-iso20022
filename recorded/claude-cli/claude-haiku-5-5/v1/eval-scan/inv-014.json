@@ -1,0 +1,30 @@
+{
+ "id": "inv-014",
+ "backend": "claude-cli",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "prompt_version": "v1",
+ "ok": true,
+ "stop_reason": "tool_use",
+ "fields": {
+  "creditor_name": "Korvia Print SRL",
+  "iban": "BE84346111021559",
+  "bic": "QWTFBEWVB12",
+  "amount": "331.27",
+  "currency": "EUR",
+  "due_date": "2027-01-01",
+  "reference": "R004879-YB"
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 707,
+  "cache_read_input_tokens": 4400,
+  "output_tokens": 762,
+  "thinking_tokens": 536
+ },
+ "cost_usd_list_price": 0.0006953,
+ "duration_ms": 4130,
+ "track": "scan",
+ "input": "image",
+ "input_sha256": "3c0eb179e3f91cee72a8e8a32d07efc95d2bf8d6670e5bccd233610cf19d6be6"
+}

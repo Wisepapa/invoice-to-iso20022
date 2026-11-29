@@ -1,0 +1,30 @@
+{
+ "id": "inv-040",
+ "backend": "claude-cli",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "prompt_version": "v1",
+ "ok": true,
+ "stop_reason": "tool_use",
+ "fields": {
+  "creditor_name": "Velika Packaging GmbH",
+  "iban": "AT361893167717255088",
+  "bic": "OFFYATMVXXX",
+  "amount": "82235.20",
+  "currency": "EUR",
+  "due_date": "2026-10-23",
+  "reference": "CUST9393/R002627"
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 4040,
+  "cache_read_input_tokens": 1066,
+  "output_tokens": 904,
+  "thinking_tokens": 671
+ },
+ "cost_usd_list_price": 0.0013995600000000002,
+ "duration_ms": 5682,
+ "track": "scan",
+ "input": "image",
+ "input_sha256": "645549064d781f73341b08880c6fa50f9272fb2c0660bc31059ac4d248cb2ed0"
+}

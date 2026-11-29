@@ -1,0 +1,30 @@
+{
+ "id": "inv-054",
+ "backend": "claude-cli",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "prompt_version": "v1",
+ "ok": true,
+ "stop_reason": "tool_use",
+ "fields": {
+  "creditor_name": "Συσκευασίες Αιγαίου Ε.Π.Ε.",
+  "iban": "GR3884498417646173185411834",
+  "bic": "FXYOGRR8XXX",
+  "amount": "10345.46",
+  "currency": "EUR",
+  "due_date": "2026-11-24",
+  "reference": "RF532115988113350"
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 3991,
+  "cache_read_input_tokens": 1066,
+  "output_tokens": 648,
+  "thinking_tokens": 398
+ },
+ "cost_usd_list_price": 0.00126176,
+ "duration_ms": 3915,
+ "track": "scan",
+ "input": "image",
+ "input_sha256": "4f8a6bdce5131c315d8cb04b994c52213f62781be7a04ae22f76d1beecafb524"
+}
