@@ -87,6 +87,8 @@ def transfer_from(fields: Extraction, invoice_id: str) -> Transfer:
     the bank: the account and the reference carry their own check digits.
     """
     reasons: list[str] = []
+    if fields.disagreed:
+        reasons.append("the two reads disagree on " + ", ".join(fields.disagreed))
     if fields.currency is None:
         reasons.append("no currency")
     elif fields.currency.upper() != "EUR":

@@ -80,6 +80,9 @@ class Score:
         }
 
 
+DISAGREED = "(reads disagree)"
+
+
 def score(backend: str, labels: list[dict], predictions: dict[str, Extraction]) -> Score:
     correct = dict.fromkeys(FIELDS, 0)
     all_fields = decisions = 0
@@ -93,12 +96,14 @@ def score(backend: str, labels: list[dict], predictions: dict[str, Extraction]) 
         values = predicted.as_dict()
         doc_ok = True
         for name in FIELDS:
-            if same(name, label["fields"][name], values[name]):
+            flagged = name in predicted.disagreed  # two reads disagreed: held for a person, never "right"
+            if not flagged and same(name, label["fields"][name], values[name]):
                 correct[name] += 1
             else:
                 doc_ok = False
                 if label["id"] not in missing:
-                    misses.append((label["id"], name, label["fields"][name], values[name]))
+                    got = DISAGREED if flagged else values[name]
+                    misses.append((label["id"], name, label["fields"][name], got))
         all_fields += doc_ok
         decisions += (
             (values["currency"] or "").upper() == "EUR"
@@ -385,6 +390,100 @@ def render_track_misses(runs: list[TrackRun]) -> str:
     return "\n".join(lines) if len(lines) > 2 else "No misses."
 
 
+PHOTO_CONFIGS = (
+    ("Haiku, one read", "claude-cli"),
+    ("Haiku, two reads", "claude-cli-2reads"),
+    ("Sonnet, one read", "claude-cli:claude-sonnet-5-5"),
+)
+BASE_CONFIG = "claude-cli"
+
+
+def photo_comparison(corpus: Path, labels: list[dict]) -> list[tuple[str, TrackRun]]:
+    """The photo track of one corpus read by each configuration that was recorded."""
+    from invoice2iso.extract.recorded import replay
+
+    found = []
+    for title, name in PHOTO_CONFIGS:
+        predictions, _ = replay(name, image_corpus(corpus, "photo"), labels)
+        if predictions:
+            found.append(
+                (title, TrackRun(name, "photo", title, score(name, labels, predictions), predictions))
+            )
+    return found
+
+
+def render_photo_comparison(corpus: Path, labels: list[dict], rows: list[tuple[str, TrackRun]]) -> str:
+    """One row per configuration: accuracy with its range, where the invoices end up, cost and time."""
+    from invoice2iso.extract.prices import record_price
+    from invoice2iso.extract.recorded import load
+
+    n = len(labels)
+    lines = [
+        "| Photo read by | All 7 right (95% range) | Paid right | Paid with a wrong field "
+        "| ... wrong amount or IBAN | Held for review | Not euro: refused | Cost for 60 at list price "
+        "| Seconds per invoice |",
+        "|---|---|---|---|---|---|---|---|---|",
+    ]
+    for title, run in rows:
+        result = outcomes(labels, run.predictions)
+        records = load(run.backend, image_corpus(corpus, "photo"))
+        prices = [record_price(r) for r in records]
+        cost = "n/a" if not records or None in prices else f"${sum(prices) / len(records) * 60:.3f}"
+        seconds = sum(r.get("duration_ms") or 0 for r in records) / 1000 / max(len(records), 1)
+        lines.append(
+            f"| {title} | {_range_cell(run.score.all_fields, n)} | {len(result.paid_right)} "
+            f"| {len(result.paid_wrong)} | {len(result.money_wrong)} | {len(result.held)} "
+            f"| {len(result.refused_right)} | {cost} | {seconds:.1f} |"
+        )
+    return "\n".join(lines)
+
+
+def render_merge_log(corpus: Path, labels: list[dict]) -> str | None:
+    """Every field on which the two reads differed: both values, what the merge did, and the label."""
+    from invoice2iso.extract.recorded import TWO_READS, load
+
+    records = load(TWO_READS, image_corpus(corpus, "photo"))
+    wanted = {label["id"]: label["fields"] for label in labels}
+    lines = [
+        "| Invoice | Field | Read 1 | Read 2 | Merge | Taken | Wanted |",
+        "|---|---|---|---|---|---|---|",
+    ]
+    for rec in records:
+        for name in FIELDS:
+            decision = (rec.get("merge") or {}).get(name)
+            if decision in (None, "agree"):
+                continue
+            first, second = (read["fields"][name] for read in rec["reads"])
+            taken = DISAGREED if decision == "disagreed" else rec["fields"][name]
+            lines.append(
+                f"| {rec['id']} | {FIELD_NAMES[name]} | `{first}` | `{second}` | {decision} "
+                f"| `{taken}` | `{wanted[rec['id']][name]}` |"
+            )
+    return "\n".join(lines) if len(lines) > 2 else None
+
+
+def comparison_sections(corpus: Path, title: str) -> tuple[str | None, list[tuple[str, TrackRun]]]:
+    """The photo comparison for one corpus, or None when only the baseline configuration was recorded."""
+    from invoice2iso.generate.corpus import read_labels
+
+    if not (corpus / "labels.jsonl").exists():
+        return None, []
+    labels = read_labels(corpus)
+    rows = photo_comparison(corpus, labels)
+    if not any(run.backend != BASE_CONFIG for _, run in rows):
+        return None, rows
+    parts = [
+        f"## Photo comparison: {title}",
+        render_photo_comparison(corpus, labels, rows),
+        "Every miss, by configuration:",
+        render_track_misses([run for _, run in rows]),
+    ]
+    log = render_merge_log(corpus, labels)
+    if log:
+        parts += ["What the merge did where the two reads differed:", log]
+    return "\n\n".join(parts), rows
+
+
 def _cost_lines(backends: list[str], corpus: Path) -> str:
     from invoice2iso.extract.recorded import cost_line, load
 
@@ -452,7 +551,20 @@ def run_eval(
         costs,
         images,
     )
-    body = "\n\n".join(part for part in parts if part)
+    # Photo configurations beyond the baseline, holdout first, then the eval set; each appears once recorded.
+    compare, extra_sets = [], {}
+    for name, title in (
+        ("holdout", "holdout (seed 20261129; first read after every setting was frozen)"),
+        (corpus.name, "eval set (ideas informed by these misses: the misses were seen first)"),
+    ):
+        text, rows = comparison_sections(corpus.parent / name, title)
+        if text:
+            compare.append(text)
+        for _, run in rows:
+            extra_sets.setdefault(f"{name}-photo", {})[run.backend] = run.score.correct
+    for _, run in comparison_sections(corpus.parent / "dev", "dev")[1]:
+        extra_sets.setdefault("dev-photo", {})[run.backend] = run.score.correct
+    body = "\n\n".join(part for part in (*parts, *compare) if part)
     print(body)
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "results.md").write_text(
@@ -479,6 +591,9 @@ def run_eval(
     current_by_set = {corpus.name: {s.backend: s.correct for s in scores}}
     for run in image_track_runs:
         current_by_set.setdefault(image_corpus(corpus, run.track).name, {})[run.backend] = run.score.correct
+    for set_name, current in extra_sets.items():
+        # the default configuration of an image track was gated above; the others add their own floors
+        current_by_set.setdefault(set_name, {}).update(current)
     baseline = json.loads(baseline_path.read_text(encoding="utf-8")) if baseline_path.exists() else {}
     failures = []
     if update_baseline:

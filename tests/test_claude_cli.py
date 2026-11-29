@@ -133,6 +133,10 @@ ALLOWED_KEYS = {
     "track",
     "input",
     "input_sha256",
+    "disagreed",
+    "merge",
+    "reads",
+    "strips",
 }
 
 

@@ -52,6 +52,15 @@ def image_user_message() -> str:
     return "The invoice is the attached image. Read it and return the seven payment fields."
 
 
+def strips_user_message(count: int) -> str:
+    """For the second read: the same page as overlapping, enlarged strips. SYSTEM and SCHEMA are unchanged."""
+    return (
+        f"The invoice is the {count} attached images: horizontal strips of one invoice page, in order from "
+        "top to bottom. Neighbouring strips overlap, so a line at a cut can appear in both. Read them as "
+        "one invoice and return the seven payment fields."
+    )
+
+
 def parse_fields(payload: dict | str) -> Extraction:
     """Turn the model's JSON object into an Extraction; unknown keys are ignored."""
     data = json.loads(payload) if isinstance(payload, str) else payload

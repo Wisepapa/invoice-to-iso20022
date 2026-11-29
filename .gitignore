@@ -14,6 +14,10 @@ out/
 # degraded images from `invoice2iso degrade`: generated, not committed
 data/eval-scan/
 data/eval-photo/
+data/dev-scan/
+data/dev-photo/
+data/holdout-scan/
+data/holdout-photo/
 __pycache__/
 *.py[cod]
 *.egg-info/

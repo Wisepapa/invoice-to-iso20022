@@ -209,6 +209,8 @@ _UNSEEN_COUNTRIES = {"german": ("DE", "AT"), "dutch": ("NL", "BE")}
 _UNSEEN_DATES = {"german": "dmy_dot", "dutch": "dmy_dash", "saas": "mon_d_y"}
 DEV_SET = {"n": 30, "seed": 7}
 EVAL_SET = {"n": 60, "seed": 2026, "unseen": True}
+# The eval recipe with a new seed, written after the eval photo misses were seen: run each setting on it once.
+HOLDOUT_SET = {"n": 60, "seed": 20261129, "unseen": True}
 
 
 @dataclass(frozen=True)

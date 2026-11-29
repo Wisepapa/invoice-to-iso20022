@@ -26,6 +26,7 @@ from invoice2iso.extract.prompt import (
     SYSTEM,
     image_user_message,
     parse_fields,
+    strips_user_message,
     user_message,
 )
 from invoice2iso.fields import Extraction
@@ -88,6 +89,23 @@ def image_message(path: Path) -> str:
         {"type": "image", "source": {"type": "base64", "media_type": media, "data": data}},
         {"type": "text", "text": image_user_message()},
     ]
+    return json.dumps({"type": "user", "message": {"role": "user", "content": content}}) + "\n"
+
+
+def strips_message(strips: list[bytes]) -> str:
+    """One stream-json user message: each strip as a base64 image block, in page order, then one line."""
+    content = [
+        {
+            "type": "image",
+            "source": {
+                "type": "base64",
+                "media_type": "image/jpeg",
+                "data": base64.b64encode(s).decode("ascii"),
+            },
+        }
+        for s in strips
+    ]
+    content.append({"type": "text", "text": strips_user_message(len(strips))})
     return json.dumps({"type": "user", "message": {"role": "user", "content": content}}) + "\n"
 
 
@@ -181,6 +199,30 @@ class ClaudeCliBackend:
             "track": track,
             "input": "image",
             "input_sha256": hashlib.sha256(Path(image).read_bytes()).hexdigest(),
+        }
+        self.last_record = record_from_envelope(envelope, doc_id, self.model, self.effort, extra)
+        fields = self.last_record["fields"]
+        return parse_fields(fields) if self.last_record["ok"] else Extraction()
+
+    def extract_strips(self, image: Path, doc_id: str, track: str, config) -> Extraction:
+        """The second read: the same image cut into enlarged, overlapping strips, sent in one message."""
+        from invoice2iso.generate.strips import make_strips
+
+        data = Path(image).read_bytes()
+        with tempfile.TemporaryDirectory(prefix="invoice2iso-") as folder:
+            work = Path(folder)
+            system_file = work / "system.txt"
+            system_file.write_text(SYSTEM, encoding="utf-8")
+            cmd = command(self.exe or find_cli(), self.model, self.effort, system_file, image=True)
+            done = self.runner(cmd, strips_message(make_strips(data, config)), work)
+        envelope = result_envelope(done.stdout)
+        if envelope is None:
+            raise RuntimeError(f"claude -p failed ({done.returncode}): {done.stderr.strip()[:300]}")
+        extra = {
+            "track": track,
+            "input": "image-strips",
+            "input_sha256": hashlib.sha256(data).hexdigest(),
+            "strips": config.as_dict(),
         }
         self.last_record = record_from_envelope(envelope, doc_id, self.model, self.effort, extra)
         fields = self.last_record["fields"]

@@ -14,10 +14,10 @@ DEV_SET_DIR = ROOT / "data" / "dev"
 
 def _generate(args: argparse.Namespace) -> int:
     from invoice2iso.generate.corpus import write_corpus
-    from invoice2iso.generate.synth import DEV_SET, EVAL_SET, make_specs
+    from invoice2iso.generate.synth import DEV_SET, EVAL_SET, HOLDOUT_SET, make_specs
 
-    params = {"eval": EVAL_SET, "dev": DEV_SET}[args.set]
-    out = Path(args.out) if args.out else {"eval": EVAL_SET_DIR, "dev": DEV_SET_DIR}[args.set]
+    params = {"eval": EVAL_SET, "dev": DEV_SET, "holdout": HOLDOUT_SET}[args.set]
+    out = Path(args.out) if args.out else ROOT / "data" / args.set
     path = write_corpus(make_specs(**params), out)
     print(f"wrote {params['n']} invoices and {path}")
     return 0
@@ -55,13 +55,37 @@ def _record(args: argparse.Namespace) -> int:
         options["effort"] = args.effort
     backend = get_backend(args.backend, **options)
     if args.track:
-        from invoice2iso.extract.recorded import record_images
+        from invoice2iso.extract.recorded import RECORDED, record_images, record_two_reads
+        from invoice2iso.extract.runlock import AlreadyRunning, recording_lock
         from invoice2iso.generate.degrade import image_dir
+        from invoice2iso.generate.strips import StripConfig
 
         images = image_dir(corpus, args.track)
-        written = record_images(backend, images, labels, args.track, limit=args.limit)
+        base = Path(args.base) if args.base else None
+        extra = {"base": base} if base else {}
+        try:
+            with recording_lock():
+                if args.reads == 2:
+                    config = StripConfig(args.strips, args.overlap, args.scale)
+                    written = record_two_reads(
+                        backend,
+                        images,
+                        labels,
+                        args.track,
+                        config,
+                        limit=args.limit,
+                        first_base=RECORDED,
+                        **extra,
+                    )
+                    name = "claude-cli-2reads"
+                else:
+                    written = record_images(backend, images, labels, args.track, limit=args.limit, **extra)
+                    name = args.backend
+        except AlreadyRunning as busy:
+            print(busy)
+            return 3
         print(f"recorded {len(written)} new")
-        print(cost_line(load(f"{args.backend}:{backend.model}", images)))
+        print(cost_line(load(f"{name}:{backend.model}", images, **extra)))
         return 0 if all(rec["ok"] for rec in written) else 1
     labels = labels[: args.limit] if args.limit else labels
     written = record(backend, corpus, labels)
@@ -188,9 +212,10 @@ def main(argv: list[str] | None = None) -> int:
     g = sub.add_parser("generate", help="write synthetic invoice PDFs and their labels")
     g.add_argument(
         "--set",
-        choices=("eval", "dev"),
+        choices=("eval", "dev", "holdout"),
         default="eval",
-        help="eval: 60 invoices, 3 layouts no extractor saw; dev: 30 to write rules and prompts on",
+        help="eval: 60 invoices, 3 layouts no extractor saw; dev: 30 to write rules and prompts on; "
+        "holdout: 60 more, the eval recipe with a new seed, kept unread until the settings are frozen",
     )
     g.add_argument("--out", help="folder (default data/<set>)")
     g.set_defaults(func=_generate)
@@ -216,6 +241,18 @@ def main(argv: list[str] | None = None) -> int:
         choices=("scan", "photo"),
         help="read the degraded images of the corpus (claude-cli only; run `degrade` first)",
     )
+    r.add_argument(
+        "--reads",
+        type=int,
+        choices=(1, 2),
+        default=1,
+        help="with --track: 2 adds a read of the same image as enlarged overlapping strips, "
+        "merged field by field with the whole-page read already recorded (agree, a check decides, or hold)",
+    )
+    r.add_argument("--strips", type=int, default=4, help="with --reads 2: strips per page")
+    r.add_argument("--overlap", type=float, default=0.15, help="with --reads 2: share of a strip it repeats")
+    r.add_argument("--scale", type=float, default=2.0, help="with --reads 2: enlargement of each strip")
+    r.add_argument("--base", help="record into this folder instead of recorded/ (scratch tuning runs)")
     r.set_defaults(func=_record)
 
     e = sub.add_parser("eval", help="score backends field by field against the labels")

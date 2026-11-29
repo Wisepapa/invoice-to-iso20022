@@ -4,7 +4,13 @@ from __future__ import annotations
 
 # Dollars per million tokens (input, output) for a prompt of up to 100K tokens, and above it.
 # From the Claude API models table, read 27 Nov 2026.
-PRICES = {"claude-haiku-5-5": ((0.10, 0.50), (0.50, 2.50))}
+# Sonnet 5.5 from the same table (cached 3 Nov 2026): $2 / $10, cache reads $0.10. No dearer tier is listed
+# for long prompts, and no call here comes near 100K tokens.
+PRICES = {
+    "claude-haiku-5-5": ((0.10, 0.50), (0.50, 2.50)),
+    "claude-sonnet-5-5": ((2.00, 10.00), (2.00, 10.00)),
+}
+CACHE_READ_FACTOR = {"claude-sonnet-5-5": 0.05}  # cache reads as a share of the input price, where not 0.1
 LONG_PROMPT = 100_000
 CACHE_WRITE, CACHE_READ = 1.25, 0.1  # times the input price; the write rate is the 5-minute cache's
 
@@ -22,7 +28,9 @@ def list_price(
         return None
     written, read = cache_creation_input_tokens or 0, cache_read_input_tokens or 0
     per_in, per_out = tiers[input_tokens + written + read > LONG_PROMPT]
-    dollars = (input_tokens + CACHE_WRITE * written + CACHE_READ * read) * per_in + output_tokens * per_out
+    dollars = (
+        input_tokens + CACHE_WRITE * written + CACHE_READ_FACTOR.get(model, CACHE_READ) * read
+    ) * per_in + output_tokens * per_out
     return dollars / 1e6
 
 
