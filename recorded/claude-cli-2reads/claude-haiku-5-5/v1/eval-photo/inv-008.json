@@ -1,0 +1,91 @@
+{
+ "id": "inv-008",
+ "backend": "claude-cli-2reads",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "prompt_version": "v1",
+ "ok": true,
+ "stop_reason": "tool_use",
+ "fields": {
+  "creditor_name": "Ravvia Software B.V.",
+  "iban": "NL78LVBP9074720729",
+  "bic": "LVBPNLSCXXX",
+  "amount": "25465.83",
+  "currency": "EUR",
+  "due_date": "2026-02-16",
+  "reference": "INV-2026-8857-BH"
+ },
+ "disagreed": [],
+ "merge": {
+  "creditor_name": "agree",
+  "iban": "agree",
+  "bic": "agree",
+  "amount": "agree",
+  "currency": "agree",
+  "due_date": "agree",
+  "reference": "agree"
+ },
+ "reads": [
+  {
+   "ok": true,
+   "stop_reason": "tool_use",
+   "fields": {
+    "creditor_name": "Ravvia Software B.V.",
+    "iban": "NL78LVBP9074720729",
+    "bic": "LVBPNLSCXXX",
+    "amount": "25465.83",
+    "currency": "EUR",
+    "due_date": "2026-02-16",
+    "reference": "INV-2026-8857-BH"
+   },
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2963,
+    "cache_read_input_tokens": 1066,
+    "output_tokens": 784,
+    "thinking_tokens": 545
+   },
+   "cost_usd_list_price": 0.0011241600000000001,
+   "duration_ms": 3797
+  },
+  {
+   "ok": true,
+   "stop_reason": "tool_use",
+   "fields": {
+    "creditor_name": "Ravvia Software B.V.",
+    "iban": "NL78LVBP9074720729",
+    "bic": "LVBPNLSCXXX",
+    "amount": "25465.83",
+    "currency": "EUR",
+    "due_date": "2026-02-16",
+    "reference": "INV-2026-8857-BH"
+   },
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 6069,
+    "cache_read_input_tokens": 1066,
+    "output_tokens": 603,
+    "thinking_tokens": 364
+   },
+   "cost_usd_list_price": 0.0017558600000000001,
+   "duration_ms": 3788
+  }
+ ],
+ "strips": {
+  "count": 4,
+  "overlap": 0.15,
+  "scale": 1.5
+ },
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 9032,
+  "cache_read_input_tokens": 2132,
+  "output_tokens": 1387,
+  "thinking_tokens": 909
+ },
+ "cost_usd_list_price": 0.0028800200000000005,
+ "duration_ms": 7585,
+ "track": "photo",
+ "input": "image+strips",
+ "input_sha256": "ed182c13b50c9fa646ae0de17ad8273b69d8cf6277f29cf282a559c7182df72a"
+}

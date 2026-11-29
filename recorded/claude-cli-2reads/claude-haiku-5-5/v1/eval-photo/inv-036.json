@@ -1,0 +1,91 @@
+{
+ "id": "inv-036",
+ "backend": "claude-cli-2reads",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "prompt_version": "v1",
+ "ok": true,
+ "stop_reason": "tool_use",
+ "fields": {
+  "creditor_name": "Eldridge Facility Services S.à r.l.",
+  "iban": "LU881573334704844989",
+  "bic": "EFEELUZ2XXX",
+  "amount": "948.12",
+  "currency": "EUR",
+  "due_date": "2026-11-26",
+  "reference": "RF1874864833"
+ },
+ "disagreed": [],
+ "merge": {
+  "creditor_name": "agree",
+  "iban": "read2",
+  "bic": "agree",
+  "amount": "agree",
+  "currency": "agree",
+  "due_date": "agree",
+  "reference": "agree"
+ },
+ "reads": [
+  {
+   "ok": true,
+   "stop_reason": "tool_use",
+   "fields": {
+    "creditor_name": "Eldridge Facility Services S.à r.l.",
+    "iban": "LU81573334704844989",
+    "bic": "EFEELUZ2XXX",
+    "amount": "948.12",
+    "currency": "EUR",
+    "due_date": "2026-11-26",
+    "reference": "RF1874864833"
+   },
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2959,
+    "cache_read_input_tokens": 1066,
+    "output_tokens": 1720,
+    "thinking_tokens": 1482
+   },
+   "cost_usd_list_price": 0.00159136,
+   "duration_ms": 9090
+  },
+  {
+   "ok": true,
+   "stop_reason": "tool_use",
+   "fields": {
+    "creditor_name": "Eldridge Facility Services S.à r.l.",
+    "iban": "LU881573334704844989",
+    "bic": "EFEELUZ2XXX",
+    "amount": "948.12",
+    "currency": "EUR",
+    "due_date": "2026-11-26",
+    "reference": "RF1874864833"
+   },
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 6066,
+    "cache_read_input_tokens": 1066,
+    "output_tokens": 1005,
+    "thinking_tokens": 768
+   },
+   "cost_usd_list_price": 0.0019907600000000003,
+   "duration_ms": 5897
+  }
+ ],
+ "strips": {
+  "count": 4,
+  "overlap": 0.15,
+  "scale": 1.5
+ },
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 9025,
+  "cache_read_input_tokens": 2132,
+  "output_tokens": 2725,
+  "thinking_tokens": 2250
+ },
+ "cost_usd_list_price": 0.0035821200000000003,
+ "duration_ms": 14987,
+ "track": "photo",
+ "input": "image+strips",
+ "input_sha256": "f62a88fb163508f07d97ed89e38a5e85a671d1b25c773aa43a742be7fd62c170"
+}

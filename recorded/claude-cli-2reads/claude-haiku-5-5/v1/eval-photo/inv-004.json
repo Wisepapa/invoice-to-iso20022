@@ -1,0 +1,91 @@
+{
+ "id": "inv-004",
+ "backend": "claude-cli-2reads",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "prompt_version": "v1",
+ "ok": true,
+ "stop_reason": "tool_use",
+ "fields": {
+  "creditor_name": "Belora Packaging Ltd",
+  "iban": "GB59XDDQ73423233765947",
+  "bic": null,
+  "amount": "21979.20",
+  "currency": "GBP",
+  "due_date": "2026-03-24",
+  "reference": "RF7113461857625139"
+ },
+ "disagreed": [],
+ "merge": {
+  "creditor_name": "agree",
+  "iban": "agree",
+  "bic": "agree",
+  "amount": "agree",
+  "currency": "agree",
+  "due_date": "agree",
+  "reference": "agree"
+ },
+ "reads": [
+  {
+   "ok": true,
+   "stop_reason": "tool_use",
+   "fields": {
+    "creditor_name": "Belora Packaging Ltd",
+    "iban": "GB59XDDQ73423233765947",
+    "bic": null,
+    "amount": "21979.20",
+    "currency": "GBP",
+    "due_date": "2026-03-24",
+    "reference": "RF7113461857625139"
+   },
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 707,
+    "cache_read_input_tokens": 3232,
+    "output_tokens": 550,
+    "thinking_tokens": 322
+   },
+   "cost_usd_list_price": 0.00057762,
+   "duration_ms": 4673
+  },
+  {
+   "ok": true,
+   "stop_reason": "tool_use",
+   "fields": {
+    "creditor_name": "Belora Packaging Ltd",
+    "iban": "GB59XDDQ73423233765947",
+    "bic": null,
+    "amount": "21979.20",
+    "currency": "GBP",
+    "due_date": "2026-03-24",
+    "reference": "RF7113461857625139"
+   },
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 5893,
+    "cache_read_input_tokens": 1066,
+    "output_tokens": 529,
+    "thinking_tokens": 301
+   },
+   "cost_usd_list_price": 0.0015881600000000004,
+   "duration_ms": 5355
+  }
+ ],
+ "strips": {
+  "count": 4,
+  "overlap": 0.15,
+  "scale": 1.5
+ },
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 6600,
+  "cache_read_input_tokens": 4298,
+  "output_tokens": 1079,
+  "thinking_tokens": 623
+ },
+ "cost_usd_list_price": 0.0021657800000000004,
+ "duration_ms": 10028,
+ "track": "photo",
+ "input": "image+strips",
+ "input_sha256": "c96b6a2060d2a3a258a6b0c3cb6b958dfc1ed05d3fb5e624a6f4e9595e0b0da7"
+}

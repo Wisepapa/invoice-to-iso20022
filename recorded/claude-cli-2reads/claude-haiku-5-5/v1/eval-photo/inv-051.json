@@ -1,0 +1,91 @@
+{
+ "id": "inv-051",
+ "backend": "claude-cli-2reads",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "prompt_version": "v1",
+ "ok": true,
+ "stop_reason": "tool_use",
+ "fields": {
+  "creditor_name": "Studio Ostholt",
+  "iban": "NL92LMQN3470563053",
+  "bic": "LMQNNLJGXXX",
+  "amount": "11197.29",
+  "currency": "EUR",
+  "due_date": "2027-01-06",
+  "reference": "PO-31830"
+ },
+ "disagreed": [],
+ "merge": {
+  "creditor_name": "agree",
+  "iban": "agree",
+  "bic": "agree",
+  "amount": "agree",
+  "currency": "agree",
+  "due_date": "agree",
+  "reference": "agree"
+ },
+ "reads": [
+  {
+   "ok": true,
+   "stop_reason": "tool_use",
+   "fields": {
+    "creditor_name": "Studio Ostholt",
+    "iban": "NL92LMQN3470563053",
+    "bic": "LMQNNLJGXXX",
+    "amount": "11197.29",
+    "currency": "EUR",
+    "due_date": "2027-01-06",
+    "reference": "PO-31830"
+   },
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2910,
+    "cache_read_input_tokens": 1066,
+    "output_tokens": 562,
+    "thinking_tokens": 332
+   },
+   "cost_usd_list_price": 0.00100256,
+   "duration_ms": 3852
+  },
+  {
+   "ok": true,
+   "stop_reason": "tool_use",
+   "fields": {
+    "creditor_name": "Studio Ostholt",
+    "iban": "NL92LMQN3470563053",
+    "bic": "LMQNNLJGXXX",
+    "amount": "11197.29",
+    "currency": "EUR",
+    "due_date": "2027-01-06",
+    "reference": "PO-31830"
+   },
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 5979,
+    "cache_read_input_tokens": 1066,
+    "output_tokens": 554,
+    "thinking_tokens": 324
+   },
+   "cost_usd_list_price": 0.00174886,
+   "duration_ms": 3588
+  }
+ ],
+ "strips": {
+  "count": 4,
+  "overlap": 0.15,
+  "scale": 1.5
+ },
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 8889,
+  "cache_read_input_tokens": 2132,
+  "output_tokens": 1116,
+  "thinking_tokens": 656
+ },
+ "cost_usd_list_price": 0.00275142,
+ "duration_ms": 7440,
+ "track": "photo",
+ "input": "image+strips",
+ "input_sha256": "645af51c401c76b7395ae879c2992d8d8c66c19b5083108889bb148d7d6de3a7"
+}

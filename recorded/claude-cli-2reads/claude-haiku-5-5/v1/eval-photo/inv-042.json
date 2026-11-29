@@ -1,0 +1,91 @@
+{
+ "id": "inv-042",
+ "backend": "claude-cli-2reads",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "prompt_version": "v1",
+ "ok": true,
+ "stop_reason": "tool_use",
+ "fields": {
+  "creditor_name": "Studio Korava",
+  "iban": "LU887647464640751415",
+  "bic": "QESJLUQ3",
+  "amount": "60594.26",
+  "currency": "EUR",
+  "due_date": "2026-04-06",
+  "reference": "PO-09512"
+ },
+ "disagreed": [],
+ "merge": {
+  "creditor_name": "agree",
+  "iban": "agree",
+  "bic": "agree",
+  "amount": "agree",
+  "currency": "agree",
+  "due_date": "agree",
+  "reference": "agree"
+ },
+ "reads": [
+  {
+   "ok": true,
+   "stop_reason": "tool_use",
+   "fields": {
+    "creditor_name": "Studio Korava",
+    "iban": "LU887647464640751415",
+    "bic": "QESJLUQ3",
+    "amount": "60594.26",
+    "currency": "EUR",
+    "due_date": "2026-04-06",
+    "reference": "PO-09512"
+   },
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3052,
+    "cache_read_input_tokens": 1066,
+    "output_tokens": 647,
+    "thinking_tokens": 425
+   },
+   "cost_usd_list_price": 0.00107346,
+   "duration_ms": 3452
+  },
+  {
+   "ok": true,
+   "stop_reason": "tool_use",
+   "fields": {
+    "creditor_name": "Studio Korava",
+    "iban": "LU887647464640751415",
+    "bic": "QESJLUQ3",
+    "amount": "60594.26",
+    "currency": "EUR",
+    "due_date": "2026-04-06",
+    "reference": "PO-09512"
+   },
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 6386,
+    "cache_read_input_tokens": 1066,
+    "output_tokens": 682,
+    "thinking_tokens": 460
+   },
+   "cost_usd_list_price": 0.0018427600000000001,
+   "duration_ms": 4451
+  }
+ ],
+ "strips": {
+  "count": 4,
+  "overlap": 0.15,
+  "scale": 1.5
+ },
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 9438,
+  "cache_read_input_tokens": 2132,
+  "output_tokens": 1329,
+  "thinking_tokens": 885
+ },
+ "cost_usd_list_price": 0.00291622,
+ "duration_ms": 7903,
+ "track": "photo",
+ "input": "image+strips",
+ "input_sha256": "e9a249abc72511f314875bf3b70653cce1e3a19da90214e7bc23e01de8f8f263"
+}

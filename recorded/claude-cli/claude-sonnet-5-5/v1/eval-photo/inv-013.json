@@ -1,0 +1,30 @@
+{
+ "id": "inv-013",
+ "backend": "claude-cli",
+ "model": "claude-sonnet-5-5",
+ "effort": "medium",
+ "prompt_version": "v1",
+ "ok": true,
+ "stop_reason": "tool_use",
+ "fields": {
+  "creditor_name": "Mirridge Translations GmbH",
+  "iban": "AT491740384965040753",
+  "bic": "VYJSATYLXXX",
+  "amount": "43953.31",
+  "currency": "EUR",
+  "due_date": "2026-11-04",
+  "reference": "PO-28824"
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 3032,
+  "cache_read_input_tokens": 1066,
+  "output_tokens": 391,
+  "thinking_tokens": 161
+ },
+ "cost_usd_list_price": 0.0161486,
+ "duration_ms": 2725,
+ "track": "photo",
+ "input": "image",
+ "input_sha256": "0c09abc2690568aad0f355742f9b374796fdc8966b9a46fd58dd5378c1ed37b1"
+}

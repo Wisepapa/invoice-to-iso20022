@@ -1,0 +1,91 @@
+{
+ "id": "inv-002",
+ "backend": "claude-cli-2reads",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "prompt_version": "v1",
+ "ok": true,
+ "stop_reason": "tool_use",
+ "fields": {
+  "creditor_name": "Τεχνική Μεσογείου Α.Ε.",
+  "iban": "GR2067066805211246108996523",
+  "bic": "FKWBGRE8XXX",
+  "amount": "43115.69",
+  "currency": "EUR",
+  "due_date": "2026-09-02",
+  "reference": "RF97571014194747"
+ },
+ "disagreed": [],
+ "merge": {
+  "creditor_name": "agree",
+  "iban": "agree",
+  "bic": "agree",
+  "amount": "agree",
+  "currency": "agree",
+  "due_date": "agree",
+  "reference": "agree"
+ },
+ "reads": [
+  {
+   "ok": true,
+   "stop_reason": "tool_use",
+   "fields": {
+    "creditor_name": "Τεχνική Μεσογείου Α.Ε.",
+    "iban": "GR2067066805211246108996523",
+    "bic": "FKWBGRE8XXX",
+    "amount": "43115.69",
+    "currency": "EUR",
+    "due_date": "2026-09-02",
+    "reference": "RF97571014194747"
+   },
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2823,
+    "cache_read_input_tokens": 1066,
+    "output_tokens": 599,
+    "thinking_tokens": 347
+   },
+   "cost_usd_list_price": 0.0010036600000000002,
+   "duration_ms": 3987
+  },
+  {
+   "ok": true,
+   "stop_reason": "tool_use",
+   "fields": {
+    "creditor_name": "Τεχνική Μεσογείου Α.Ε.",
+    "iban": "GR2067066805211246108996523",
+    "bic": "FKWBGRE8XXX",
+    "amount": "43115.69",
+    "currency": "EUR",
+    "due_date": "2026-09-02",
+    "reference": "RF97571014194747"
+   },
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 5804,
+    "cache_read_input_tokens": 1066,
+    "output_tokens": 783,
+    "thinking_tokens": 539
+   },
+   "cost_usd_list_price": 0.00183986,
+   "duration_ms": 4799
+  }
+ ],
+ "strips": {
+  "count": 4,
+  "overlap": 0.15,
+  "scale": 1.5
+ },
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 8627,
+  "cache_read_input_tokens": 2132,
+  "output_tokens": 1382,
+  "thinking_tokens": 886
+ },
+ "cost_usd_list_price": 0.0028435200000000004,
+ "duration_ms": 8786,
+ "track": "photo",
+ "input": "image+strips",
+ "input_sha256": "3b14268d257e5014527be38751ce474254b07c1057514285aaaaad6b3f672751"
+}

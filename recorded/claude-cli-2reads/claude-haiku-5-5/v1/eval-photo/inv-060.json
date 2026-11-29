@@ -1,0 +1,91 @@
+{
+ "id": "inv-060",
+ "backend": "claude-cli-2reads",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "prompt_version": "v1",
+ "ok": true,
+ "stop_reason": "tool_use",
+ "fields": {
+  "creditor_name": "Tilent Translations N.V.",
+  "iban": "NL75YEPH0064733368",
+  "bic": "YEPHNLSKXXX",
+  "amount": "32.04",
+  "currency": "EUR",
+  "due_date": "2026-04-27",
+  "reference": "2026/4596-SK"
+ },
+ "disagreed": [],
+ "merge": {
+  "creditor_name": "agree",
+  "iban": "agree",
+  "bic": "agree",
+  "amount": "agree",
+  "currency": "agree",
+  "due_date": "agree",
+  "reference": "agree"
+ },
+ "reads": [
+  {
+   "ok": true,
+   "stop_reason": "tool_use",
+   "fields": {
+    "creditor_name": "Tilent Translations N.V.",
+    "iban": "NL75YEPH0064733368",
+    "bic": "YEPHNLSKXXX",
+    "amount": "32.04",
+    "currency": "EUR",
+    "due_date": "2026-04-27",
+    "reference": "2026/4596-SK"
+   },
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3053,
+    "cache_read_input_tokens": 1066,
+    "output_tokens": 640,
+    "thinking_tokens": 405
+   },
+   "cost_usd_list_price": 0.0010701600000000001,
+   "duration_ms": 3613
+  },
+  {
+   "ok": true,
+   "stop_reason": "tool_use",
+   "fields": {
+    "creditor_name": "Tilent Translations N.V.",
+    "iban": "NL75YEPH0064733368",
+    "bic": "YEPHNLSKXXX",
+    "amount": "32.04",
+    "currency": "EUR",
+    "due_date": "2026-04-27",
+    "reference": "2026/4596-SK"
+   },
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 6385,
+    "cache_read_input_tokens": 1066,
+    "output_tokens": 649,
+    "thinking_tokens": 414
+   },
+   "cost_usd_list_price": 0.0018350600000000001,
+   "duration_ms": 4030
+  }
+ ],
+ "strips": {
+  "count": 4,
+  "overlap": 0.15,
+  "scale": 1.5
+ },
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 9438,
+  "cache_read_input_tokens": 2132,
+  "output_tokens": 1289,
+  "thinking_tokens": 819
+ },
+ "cost_usd_list_price": 0.00290522,
+ "duration_ms": 7643,
+ "track": "photo",
+ "input": "image+strips",
+ "input_sha256": "0982c2893468ef960ef7fe40c3a8eb7638f4813f78440e940a0137bf14112819"
+}

@@ -1,0 +1,91 @@
+{
+ "id": "inv-048",
+ "backend": "claude-cli-2reads",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "prompt_version": "v1",
+ "ok": true,
+ "stop_reason": "tool_use",
+ "fields": {
+  "creditor_name": "Studio Ostion",
+  "iban": "AT139608004868724138",
+  "bic": "LOMAATVWXXX",
+  "amount": "59650.12",
+  "currency": "EUR",
+  "due_date": "2026-10-19",
+  "reference": "R009227"
+ },
+ "disagreed": [],
+ "merge": {
+  "creditor_name": "agree",
+  "iban": "agree",
+  "bic": "agree",
+  "amount": "agree",
+  "currency": "agree",
+  "due_date": "agree",
+  "reference": "agree"
+ },
+ "reads": [
+  {
+   "ok": true,
+   "stop_reason": "tool_use",
+   "fields": {
+    "creditor_name": "Studio Ostion",
+    "iban": "AT139608004868724138",
+    "bic": "LOMAATVWXXX",
+    "amount": "59650.12",
+    "currency": "EUR",
+    "due_date": "2026-10-19",
+    "reference": "R009227"
+   },
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2822,
+    "cache_read_input_tokens": 1066,
+    "output_tokens": 613,
+    "thinking_tokens": 390
+   },
+   "cost_usd_list_price": 0.00101046,
+   "duration_ms": 3873
+  },
+  {
+   "ok": true,
+   "stop_reason": "tool_use",
+   "fields": {
+    "creditor_name": "Studio Ostion",
+    "iban": "AT139608004868724138",
+    "bic": "LOMAATVWXXX",
+    "amount": "59650.12",
+    "currency": "EUR",
+    "due_date": "2026-10-19",
+    "reference": "R009227"
+   },
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 5798,
+    "cache_read_input_tokens": 1066,
+    "output_tokens": 547,
+    "thinking_tokens": 324
+   },
+   "cost_usd_list_price": 0.00166266,
+   "duration_ms": 3849
+  }
+ ],
+ "strips": {
+  "count": 4,
+  "overlap": 0.15,
+  "scale": 1.5
+ },
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 8620,
+  "cache_read_input_tokens": 2132,
+  "output_tokens": 1160,
+  "thinking_tokens": 714
+ },
+ "cost_usd_list_price": 0.00267312,
+ "duration_ms": 7722,
+ "track": "photo",
+ "input": "image+strips",
+ "input_sha256": "582ebc5666e330682d3dbe759c5375cbb773199bbba1d70d76b77de215c33c1e"
+}

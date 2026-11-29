@@ -1,0 +1,91 @@
+{
+ "id": "inv-057",
+ "backend": "claude-cli-2reads",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "prompt_version": "v1",
+ "ok": true,
+ "stop_reason": "tool_use",
+ "fields": {
+  "creditor_name": "Fenion Software N.V.",
+  "iban": "NL87EPCX7155107270",
+  "bic": "EPCXNLDQ",
+  "amount": "45410.43",
+  "currency": "EUR",
+  "due_date": "2026-07-07",
+  "reference": "PO-96480"
+ },
+ "disagreed": [],
+ "merge": {
+  "creditor_name": "agree",
+  "iban": "agree",
+  "bic": "agree",
+  "amount": "agree",
+  "currency": "agree",
+  "due_date": "agree",
+  "reference": "agree"
+ },
+ "reads": [
+  {
+   "ok": true,
+   "stop_reason": "tool_use",
+   "fields": {
+    "creditor_name": "Fenion Software N.V.",
+    "iban": "NL87EPCX7155107270",
+    "bic": "EPCXNLDQ",
+    "amount": "45410.43",
+    "currency": "EUR",
+    "due_date": "2026-07-07",
+    "reference": "PO-96480"
+   },
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3057,
+    "cache_read_input_tokens": 1066,
+    "output_tokens": 605,
+    "thinking_tokens": 375
+   },
+   "cost_usd_list_price": 0.00105346,
+   "duration_ms": 3410
+  },
+  {
+   "ok": true,
+   "stop_reason": "tool_use",
+   "fields": {
+    "creditor_name": "Fenion Software N.V.",
+    "iban": "NL87EPCX7155107270",
+    "bic": "EPCXNLDQ",
+    "amount": "45410.43",
+    "currency": "EUR",
+    "due_date": "2026-07-07",
+    "reference": "PO-96480"
+   },
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 6381,
+    "cache_read_input_tokens": 1066,
+    "output_tokens": 649,
+    "thinking_tokens": 419
+   },
+   "cost_usd_list_price": 0.00186826,
+   "duration_ms": 4346
+  }
+ ],
+ "strips": {
+  "count": 4,
+  "overlap": 0.15,
+  "scale": 1.5
+ },
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 9438,
+  "cache_read_input_tokens": 2132,
+  "output_tokens": 1254,
+  "thinking_tokens": 794
+ },
+ "cost_usd_list_price": 0.00292172,
+ "duration_ms": 7756,
+ "track": "photo",
+ "input": "image+strips",
+ "input_sha256": "55390d99518015ebb9c7a28118c78962856593b6c9834349dcf03a9c6b076f74"
+}

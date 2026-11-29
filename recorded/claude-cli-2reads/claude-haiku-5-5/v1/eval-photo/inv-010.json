@@ -1,0 +1,91 @@
+{
+ "id": "inv-010",
+ "backend": "claude-cli-2reads",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "prompt_version": "v1",
+ "ok": true,
+ "stop_reason": "tool_use",
+ "fields": {
+  "creditor_name": "Brückora Engineering AG",
+  "iban": "AT930808179013070250",
+  "bic": "UFTKATGOB12",
+  "amount": "42802.70",
+  "currency": "EUR",
+  "due_date": "2026-08-23",
+  "reference": "PO-76172"
+ },
+ "disagreed": [],
+ "merge": {
+  "creditor_name": "agree",
+  "iban": "agree",
+  "bic": "agree",
+  "amount": "agree",
+  "currency": "agree",
+  "due_date": "agree",
+  "reference": "agree"
+ },
+ "reads": [
+  {
+   "ok": true,
+   "stop_reason": "tool_use",
+   "fields": {
+    "creditor_name": "Brückora Engineering AG",
+    "iban": "AT930808179013070250",
+    "bic": "UFTKATGOB12",
+    "amount": "42802.70",
+    "currency": "EUR",
+    "due_date": "2026-08-23",
+    "reference": "PO-76172"
+   },
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2874,
+    "cache_read_input_tokens": 1066,
+    "output_tokens": 647,
+    "thinking_tokens": 420
+   },
+   "cost_usd_list_price": 0.00103786,
+   "duration_ms": 3717
+  },
+  {
+   "ok": true,
+   "stop_reason": "tool_use",
+   "fields": {
+    "creditor_name": "Brückora Engineering AG",
+    "iban": "AT930808179013070250",
+    "bic": "UFTKATGOB12",
+    "amount": "42802.70",
+    "currency": "EUR",
+    "due_date": "2026-08-23",
+    "reference": "PO-76172"
+   },
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 5889,
+    "cache_read_input_tokens": 1066,
+    "output_tokens": 512,
+    "thinking_tokens": 285
+   },
+   "cost_usd_list_price": 0.0016393600000000003,
+   "duration_ms": 3933
+  }
+ ],
+ "strips": {
+  "count": 4,
+  "overlap": 0.15,
+  "scale": 1.5
+ },
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 8763,
+  "cache_read_input_tokens": 2132,
+  "output_tokens": 1159,
+  "thinking_tokens": 705
+ },
+ "cost_usd_list_price": 0.00267722,
+ "duration_ms": 7650,
+ "track": "photo",
+ "input": "image+strips",
+ "input_sha256": "162a63b5aa126aa1cbc9c430c77de65e80e26e1f6dcba895355c3c327210af0b"
+}

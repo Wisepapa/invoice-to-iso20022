@@ -1,0 +1,30 @@
+{
+ "id": "inv-007",
+ "backend": "claude-cli",
+ "model": "claude-sonnet-5-5",
+ "effort": "medium",
+ "prompt_version": "v1",
+ "ok": true,
+ "stop_reason": "tool_use",
+ "fields": {
+  "creditor_name": "Brückwick Facility Services Ltd",
+  "iban": "IE62HXEH88376804420162",
+  "bic": "HXEHIEZWXXX",
+  "amount": "1032.72",
+  "currency": "EUR",
+  "due_date": "2026-10-11",
+  "reference": "PO-76537"
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 2884,
+  "cache_read_input_tokens": 1066,
+  "output_tokens": 342,
+  "thinking_tokens": 105
+ },
+ "cost_usd_list_price": 0.0151953,
+ "duration_ms": 2635,
+ "track": "photo",
+ "input": "image",
+ "input_sha256": "6bc1b726cc36e55cf743be679749b2d391886ad93e91896b2c4e585d52344081"
+}

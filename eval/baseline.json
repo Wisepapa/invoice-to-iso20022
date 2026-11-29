@@ -59,6 +59,64 @@
    "currency": 60,
    "due_date": 60,
    "reference": 58
+  },
+  "claude-cli-2reads": {
+   "creditor_name": 59,
+   "iban": 60,
+   "bic": 58,
+   "amount": 59,
+   "currency": 60,
+   "due_date": 60,
+   "reference": 55
+  },
+  "claude-cli:claude-sonnet-5-5": {
+   "creditor_name": 60,
+   "iban": 57,
+   "bic": 59,
+   "amount": 60,
+   "currency": 60,
+   "due_date": 60,
+   "reference": 57
+  }
+ },
+ "holdout-photo": {
+  "claude-cli": {
+   "creditor_name": 59,
+   "iban": 59,
+   "bic": 59,
+   "amount": 60,
+   "currency": 60,
+   "due_date": 60,
+   "reference": 58
+  },
+  "claude-cli-2reads": {
+   "creditor_name": 56,
+   "iban": 60,
+   "bic": 58,
+   "amount": 60,
+   "currency": 60,
+   "due_date": 60,
+   "reference": 58
+  },
+  "claude-cli:claude-sonnet-5-5": {
+   "creditor_name": 60,
+   "iban": 55,
+   "bic": 58,
+   "amount": 60,
+   "currency": 60,
+   "due_date": 60,
+   "reference": 56
+  }
+ },
+ "dev-photo": {
+  "claude-cli": {
+   "creditor_name": 30,
+   "iban": 29,
+   "bic": 30,
+   "amount": 30,
+   "currency": 30,
+   "due_date": 30,
+   "reference": 30
   }
  }
 }

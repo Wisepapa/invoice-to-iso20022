@@ -1,0 +1,30 @@
+{
+ "id": "inv-056",
+ "backend": "claude-cli",
+ "model": "claude-sonnet-5-5",
+ "effort": "medium",
+ "prompt_version": "v1",
+ "ok": true,
+ "stop_reason": "tool_use",
+ "fields": {
+  "creditor_name": "Ravora Office Supplies Single Member P.C.",
+  "iban": "GR9310792094982193182151721",
+  "bic": "FWSTGRIQXXX",
+  "amount": "20716.63",
+  "currency": "EUR",
+  "due_date": "2026-02-03",
+  "reference": "INV-2026-6952-FO"
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 2854,
+  "cache_read_input_tokens": 1066,
+  "output_tokens": 418,
+  "thinking_tokens": 172
+ },
+ "cost_usd_list_price": 0.0158353,
+ "duration_ms": 3086,
+ "track": "photo",
+ "input": "image",
+ "input_sha256": "424cf9b53ac06806096905972ff9b44de27daf46a892ac7a1cecb109ddd91f44"
+}

@@ -1,0 +1,91 @@
+{
+ "id": "inv-015",
+ "backend": "claude-cli-2reads",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "prompt_version": "v1",
+ "ok": true,
+ "stop_reason": "tool_use",
+ "fields": {
+  "creditor_name": "Ardstad Office Supplies GmbH",
+  "iban": "AT881905649827552451",
+  "bic": null,
+  "amount": "160.96",
+  "currency": "EUR",
+  "due_date": "2026-07-06",
+  "reference": "RF063656623902"
+ },
+ "disagreed": [],
+ "merge": {
+  "creditor_name": "agree",
+  "iban": "agree",
+  "bic": "agree",
+  "amount": "agree",
+  "currency": "agree",
+  "due_date": "agree",
+  "reference": "agree"
+ },
+ "reads": [
+  {
+   "ok": true,
+   "stop_reason": "tool_use",
+   "fields": {
+    "creditor_name": "Ardstad Office Supplies GmbH",
+    "iban": "AT881905649827552451",
+    "bic": null,
+    "amount": "160.96",
+    "currency": "EUR",
+    "due_date": "2026-07-06",
+    "reference": "RF063656623902"
+   },
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2876,
+    "cache_read_input_tokens": 1066,
+    "output_tokens": 547,
+    "thinking_tokens": 324
+   },
+   "cost_usd_list_price": 0.00098826,
+   "duration_ms": 3146
+  },
+  {
+   "ok": true,
+   "stop_reason": "tool_use",
+   "fields": {
+    "creditor_name": "Ardstad Office Supplies GmbH",
+    "iban": "AT881905649827552451",
+    "bic": null,
+    "amount": "160.96",
+    "currency": "EUR",
+    "due_date": "2026-07-06",
+    "reference": "RF063656623902"
+   },
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 5891,
+    "cache_read_input_tokens": 1066,
+    "output_tokens": 554,
+    "thinking_tokens": 330
+   },
+   "cost_usd_list_price": 0.0017352600000000002,
+   "duration_ms": 3775
+  }
+ ],
+ "strips": {
+  "count": 4,
+  "overlap": 0.15,
+  "scale": 1.5
+ },
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 8767,
+  "cache_read_input_tokens": 2132,
+  "output_tokens": 1101,
+  "thinking_tokens": 654
+ },
+ "cost_usd_list_price": 0.00272352,
+ "duration_ms": 6921,
+ "track": "photo",
+ "input": "image+strips",
+ "input_sha256": "adde6928ad8799c7dfbbb029b4dc322f5ca7d3fc41569567751e662a32ed9a0a"
+}

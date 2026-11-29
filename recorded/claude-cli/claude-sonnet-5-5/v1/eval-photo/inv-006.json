@@ -1,0 +1,30 @@
+{
+ "id": "inv-006",
+ "backend": "claude-cli",
+ "model": "claude-sonnet-5-5",
+ "effort": "medium",
+ "prompt_version": "v1",
+ "ok": true,
+ "stop_reason": "tool_use",
+ "fields": {
+  "creditor_name": "Sorex Engineering SRL",
+  "iban": "BE40506908746463",
+  "bic": "LDJRBERCB12",
+  "amount": "13381.58",
+  "currency": "EUR",
+  "due_date": "2026-06-24",
+  "reference": "PO-01688"
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 2889,
+  "cache_read_input_tokens": 1066,
+  "output_tokens": 226,
+  "thinking_tokens": 0
+ },
+ "cost_usd_list_price": 0.014055300000000001,
+ "duration_ms": 1898,
+ "track": "photo",
+ "input": "image",
+ "input_sha256": "7919344b41b356154face658b946fd06ef8781578328338e4d805aead0ea7446"
+}

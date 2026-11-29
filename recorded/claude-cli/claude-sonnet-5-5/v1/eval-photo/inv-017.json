@@ -1,0 +1,30 @@
+{
+ "id": "inv-017",
+ "backend": "claude-cli",
+ "model": "claude-sonnet-5-5",
+ "effort": "medium",
+ "prompt_version": "v1",
+ "ok": true,
+ "stop_reason": "tool_use",
+ "fields": {
+  "creditor_name": "Velveld Catering AG",
+  "iban": "AT024461679019456016",
+  "bic": "OQQWATSZB12",
+  "amount": "70727.39",
+  "currency": "EUR",
+  "due_date": "2026-06-19",
+  "reference": "CUST5421/INV-2026-7489"
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 2888,
+  "cache_read_input_tokens": 1066,
+  "output_tokens": 586,
+  "thinking_tokens": 351
+ },
+ "cost_usd_list_price": 0.017651299999999998,
+ "duration_ms": 4357,
+ "track": "photo",
+ "input": "image",
+ "input_sha256": "304d87a3e575b56305b46eaeb933db2cc4be11cc56a71c7b2470123ed8a7d5bb"
+}

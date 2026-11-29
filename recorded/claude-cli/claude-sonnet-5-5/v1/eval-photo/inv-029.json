@@ -1,0 +1,30 @@
+{
+ "id": "inv-029",
+ "backend": "claude-cli",
+ "model": "claude-sonnet-5-5",
+ "effort": "medium",
+ "prompt_version": "v1",
+ "ok": true,
+ "stop_reason": "tool_use",
+ "fields": {
+  "creditor_name": "Brückent Logistics S.A.",
+  "iban": "LU105088427473678665",
+  "bic": "NSTRLUT9",
+  "amount": "18126.39",
+  "currency": "EUR",
+  "due_date": "2026-10-13",
+  "reference": "CUST6381/R006137"
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 2803,
+  "cache_read_input_tokens": 1066,
+  "output_tokens": 534,
+  "thinking_tokens": 302
+ },
+ "cost_usd_list_price": 0.0167913,
+ "duration_ms": 3880,
+ "track": "photo",
+ "input": "image",
+ "input_sha256": "f68ba9ae6de733e0c55b430930f0300b2b5e55e79a37dcb1c0806535c6ec825f"
+}

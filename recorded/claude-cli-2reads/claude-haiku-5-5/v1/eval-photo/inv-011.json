@@ -1,0 +1,91 @@
+{
+ "id": "inv-011",
+ "backend": "claude-cli-2reads",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "prompt_version": "v1",
+ "ok": true,
+ "stop_reason": "tool_use",
+ "fields": {
+  "creditor_name": "Oststad Packaging GmbH",
+  "iban": "AT267985976093854623",
+  "bic": "NULUATLIXXX",
+  "amount": "647.03",
+  "currency": "EUR",
+  "due_date": "2026-03-25",
+  "reference": "INV-2026-2065-UQ"
+ },
+ "disagreed": [],
+ "merge": {
+  "creditor_name": "agree",
+  "iban": "agree",
+  "bic": "agree",
+  "amount": "agree",
+  "currency": "agree",
+  "due_date": "agree",
+  "reference": "agree"
+ },
+ "reads": [
+  {
+   "ok": true,
+   "stop_reason": "tool_use",
+   "fields": {
+    "creditor_name": "Oststad Packaging GmbH",
+    "iban": "AT267985976093854623",
+    "bic": "NULUATLIXXX",
+    "amount": "647.03",
+    "currency": "EUR",
+    "due_date": "2026-03-25",
+    "reference": "INV-2026-2065-UQ"
+   },
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2959,
+    "cache_read_input_tokens": 1066,
+    "output_tokens": 517,
+    "thinking_tokens": 282
+   },
+   "cost_usd_list_price": 0.00098986,
+   "duration_ms": 2877
+  },
+  {
+   "ok": true,
+   "stop_reason": "tool_use",
+   "fields": {
+    "creditor_name": "Oststad Packaging GmbH",
+    "iban": "AT267985976093854623",
+    "bic": "NULUATLIXXX",
+    "amount": "647.03",
+    "currency": "EUR",
+    "due_date": "2026-03-25",
+    "reference": "INV-2026-2065-UQ"
+   },
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 6069,
+    "cache_read_input_tokens": 1066,
+    "output_tokens": 719,
+    "thinking_tokens": 484
+   },
+   "cost_usd_list_price": 0.0017183600000000004,
+   "duration_ms": 4196
+  }
+ ],
+ "strips": {
+  "count": 4,
+  "overlap": 0.15,
+  "scale": 1.5
+ },
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 9028,
+  "cache_read_input_tokens": 2132,
+  "output_tokens": 1236,
+  "thinking_tokens": 766
+ },
+ "cost_usd_list_price": 0.0027082200000000003,
+ "duration_ms": 7073,
+ "track": "photo",
+ "input": "image+strips",
+ "input_sha256": "2b75ee19845acf53e7ef40ec76784230f6293f497bedeee9e203dd479d19b227"
+}

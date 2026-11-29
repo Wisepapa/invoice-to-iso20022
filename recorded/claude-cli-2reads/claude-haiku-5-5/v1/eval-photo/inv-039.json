@@ -1,0 +1,91 @@
+{
+ "id": "inv-039",
+ "backend": "claude-cli-2reads",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "prompt_version": "v1",
+ "ok": true,
+ "stop_reason": "tool_use",
+ "fields": {
+  "creditor_name": "Mirex Logistics NV",
+  "iban": "BE24193627009738",
+  "bic": "AKEEBEH3XXX",
+  "amount": "655.77",
+  "currency": "EUR",
+  "due_date": "2026-12-24",
+  "reference": "INV-2026-9779"
+ },
+ "disagreed": [],
+ "merge": {
+  "creditor_name": "agree",
+  "iban": "agree",
+  "bic": "agree",
+  "amount": "agree",
+  "currency": "agree",
+  "due_date": "agree",
+  "reference": "agree"
+ },
+ "reads": [
+  {
+   "ok": true,
+   "stop_reason": "tool_use",
+   "fields": {
+    "creditor_name": "Mirex Logistics NV",
+    "iban": "BE24193627009738",
+    "bic": "AKEEBEH3XXX",
+    "amount": "655.77",
+    "currency": "EUR",
+    "due_date": "2026-12-24",
+    "reference": "INV-2026-9779"
+   },
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2965,
+    "cache_read_input_tokens": 1066,
+    "output_tokens": 472,
+    "thinking_tokens": 242
+   },
+   "cost_usd_list_price": 0.0009685600000000001,
+   "duration_ms": 2587
+  },
+  {
+   "ok": true,
+   "stop_reason": "tool_use",
+   "fields": {
+    "creditor_name": "Mirex Logistics NV",
+    "iban": "BE24193627009738",
+    "bic": "AKEEBEH3XXX",
+    "amount": "655.77",
+    "currency": "EUR",
+    "due_date": "2026-12-24",
+    "reference": "INV-2026-9779"
+   },
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 6065,
+    "cache_read_input_tokens": 1066,
+    "output_tokens": 616,
+    "thinking_tokens": 386
+   },
+   "cost_usd_list_price": 0.0017490600000000002,
+   "duration_ms": 4402
+  }
+ ],
+ "strips": {
+  "count": 4,
+  "overlap": 0.15,
+  "scale": 1.5
+ },
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 9030,
+  "cache_read_input_tokens": 2132,
+  "output_tokens": 1088,
+  "thinking_tokens": 628
+ },
+ "cost_usd_list_price": 0.0027176200000000005,
+ "duration_ms": 6989,
+ "track": "photo",
+ "input": "image+strips",
+ "input_sha256": "b408fad6083f176e1e8beb03e52f99fba014d6d0041a64a7c4b450360d1d9cc1"
+}

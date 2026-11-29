@@ -1,0 +1,91 @@
+{
+ "id": "inv-014",
+ "backend": "claude-cli-2reads",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "prompt_version": "v1",
+ "ok": true,
+ "stop_reason": "tool_use",
+ "fields": {
+  "creditor_name": "Korvia Print SRL",
+  "iban": "BE84346111021559",
+  "bic": "QWTFBEWVB12",
+  "amount": "331.27",
+  "currency": "EUR",
+  "due_date": "2027-01-01",
+  "reference": "R004879-YB"
+ },
+ "disagreed": [],
+ "merge": {
+  "creditor_name": "agree",
+  "iban": "agree",
+  "bic": "agree",
+  "amount": "agree",
+  "currency": "agree",
+  "due_date": "agree",
+  "reference": "agree"
+ },
+ "reads": [
+  {
+   "ok": true,
+   "stop_reason": "tool_use",
+   "fields": {
+    "creditor_name": "Korvia Print SRL",
+    "iban": "BE84346111021559",
+    "bic": "QWTFBEWVB12",
+    "amount": "331.27",
+    "currency": "EUR",
+    "due_date": "2027-01-01",
+    "reference": "R004879-YB"
+   },
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2965,
+    "cache_read_input_tokens": 1066,
+    "output_tokens": 555,
+    "thinking_tokens": 329
+   },
+   "cost_usd_list_price": 0.0010100600000000001,
+   "duration_ms": 3790
+  },
+  {
+   "ok": true,
+   "stop_reason": "tool_use",
+   "fields": {
+    "creditor_name": "Korvia Print SRL",
+    "iban": "BE84346111021559",
+    "bic": "QWTFBEWVB12",
+    "amount": "331.27",
+    "currency": "EUR",
+    "due_date": "2027-01-01",
+    "reference": "R004879-YB"
+   },
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 5977,
+    "cache_read_input_tokens": 1066,
+    "output_tokens": 833,
+    "thinking_tokens": 607
+   },
+   "cost_usd_list_price": 0.00188846,
+   "duration_ms": 5682
+  }
+ ],
+ "strips": {
+  "count": 4,
+  "overlap": 0.15,
+  "scale": 1.5
+ },
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 8942,
+  "cache_read_input_tokens": 2132,
+  "output_tokens": 1388,
+  "thinking_tokens": 936
+ },
+ "cost_usd_list_price": 0.00289852,
+ "duration_ms": 9472,
+ "track": "photo",
+ "input": "image+strips",
+ "input_sha256": "84bfaca9f3361d743ecb3f346c44f321c2c9e4fb37eeb39b678eb54862be53bd"
+}
