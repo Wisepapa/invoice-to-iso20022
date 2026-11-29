@@ -570,6 +570,7 @@ def run_eval(
     (out_dir / "results.md").write_text(
         f"# Extraction eval: {len(labels)} synthetic invoices ({corpus.name} set)\n\n{body}\n",
         encoding="utf-8",
+        newline="\n",  # LF on every OS, as committed: a Windows rerun leaves the tree clean
     )
     (out_dir / "results.json").write_text(
         json.dumps(
@@ -586,6 +587,7 @@ def run_eval(
             indent=1,
         ),
         encoding="utf-8",
+        newline="\n",
     )
     # one set of floors per input: data/eval for the text, data/eval-scan and data/eval-photo for the images
     current_by_set = {corpus.name: {s.backend: s.correct for s in scores}}
@@ -603,7 +605,7 @@ def run_eval(
             if not found:
                 baseline[set_name] = {**baseline.get(set_name, {}), **current}
         if not failures:
-            baseline_path.write_text(json.dumps(baseline, indent=1) + "\n", encoding="utf-8")
+            baseline_path.write_text(json.dumps(baseline, indent=1) + "\n", encoding="utf-8", newline="\n")
             print(f"baseline written: {baseline_path} ({', '.join(current_by_set)})")
     else:
         for set_name, current in current_by_set.items():
