@@ -136,7 +136,9 @@ def record_from_envelope(
     return {
         "id": doc_id,
         "backend": "claude-cli",
-        "model": next(iter(per_model), model),
+        "model": model
+        if model in per_model
+        else next(iter(per_model), model),  # a helper model may list first
         "effort": effort,
         "prompt_version": PROMPT_VERSION,
         "ok": not envelope.get("is_error") and isinstance(envelope.get("structured_output"), dict),

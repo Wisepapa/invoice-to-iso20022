@@ -206,3 +206,12 @@ def test_record_refuses_to_start_while_another_run_holds_the_lock(tmp_path, monk
     argv = ["record", "--corpus", str(corpus), "--track", "photo", "--reads", "2"]
     assert cli.main(argv) == 3
     assert "holds the lock" in capsys.readouterr().out
+
+
+def test_the_recorded_model_is_the_one_asked_for_even_when_a_helper_model_is_listed_first():
+    from invoice2iso.extract.claude_cli import record_from_envelope
+
+    env = envelope(GOOD)
+    env["modelUsage"] = {"claude-haiku-5-5": {}, "claude-sonnet-5-5": {}}
+    assert record_from_envelope(env, "a", "claude-sonnet-5-5", "medium")["model"] == "claude-sonnet-5-5"
+    assert record_from_envelope(env, "a", "claude-haiku-5-5", "medium")["model"] == "claude-haiku-5-5"
