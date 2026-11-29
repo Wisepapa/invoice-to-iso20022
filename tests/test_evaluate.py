@@ -2,7 +2,17 @@ import json
 
 import pytest
 
-from invoice2iso.evaluate import gate_check, gate_failures, outcomes, render_split, same, score
+from invoice2iso.evaluate import (
+    TrackRun,
+    gate_check,
+    gate_failures,
+    outcomes,
+    render_headline,
+    render_split,
+    same,
+    score,
+    wilson,
+)
 from invoice2iso.fields import Extraction
 
 
@@ -165,3 +175,26 @@ def test_a_gate_with_nothing_to_compare_fails():
     assert gate_check({"dev": {"rules": {"iban": 30}}}, "eval", {"rules": {"iban": 60}}) == [
         "no baseline for the eval set: run with --update-baseline first"
     ]
+
+
+def test_wilson_range_matches_the_published_formula():
+    low, high = wilson(57, 60)
+    assert (round(100 * low), round(100 * high)) == (86, 98)
+    assert wilson(60, 60)[1] == pytest.approx(1.0) and round(100 * wilson(60, 60)[0]) == 94
+    assert wilson(0, 60)[0] == 0.0 and round(100 * wilson(0, 60)[1]) == 6
+    assert wilson(0, 0) == (0.0, 1.0)
+
+
+def test_headline_cells_carry_ranges_and_rules_is_na_on_images():
+    labels = [LABELS[0]] * 3
+    ok = Extraction.from_dict(LABELS[0]["fields"])
+    runs = [
+        TrackRun("rules", "text", "rules", score("rules", labels, dict.fromkeys("abc", ok)), {}),
+        TrackRun("claude-cli", "text", "claude-cli (m)", score("claude-cli", labels, {}), {}),
+        TrackRun("claude-cli", "scan", "claude-cli (m)", score("claude-cli", labels, {}), {}),
+    ]
+    table = render_headline(runs[:2], runs[2:], ["rules", "claude-cli"], {"rules": "rules"})
+    rows = {line.split("|")[1].strip(): line for line in table.splitlines()}
+    assert "n/a" in rows["Scan (150 dpi grey, JPEG)"]
+    assert "**0/3 (0-56%)**" in rows["Scan (150 dpi grey, JPEG)"]
+    assert "| - |" in rows["Photo (120 dpi colour, skewed)"] + "|"

@@ -7,6 +7,7 @@ forgives printing differences (spaces in an IBAN, an 8-character BIC, case), nev
 from __future__ import annotations
 
 import json
+import math
 import re
 import unicodedata
 from collections.abc import Callable
@@ -129,24 +130,42 @@ def gate_check(baseline: dict, corpus: str, current: dict) -> list[str]:
     return gate_failures(baseline[corpus], current)
 
 
+def wilson(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
+    """The 95% Wilson score interval for k right out of n, as fractions."""
+    if n == 0:
+        return 0.0, 1.0
+    p = k / n
+    centre = (p + z * z / (2 * n)) / (1 + z * z / n)
+    half = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / (1 + z * z / n)
+    return max(0.0, centre - half), min(1.0, centre + half)
+
+
 def _cell(ok: int, n: int) -> str:
     return f"{ok}/{n} ({100 * ok / n:.0f}%)" if n else "-"
 
 
-def render_table(scores: list[Score], titles: dict[str, str]) -> str:
-    heads = [titles.get(s.backend, s.backend) for s in scores]
-    lines = ["| Field | " + " | ".join(heads) + " |", "|---|" + "---|" * len(scores)]
+def _range_cell(ok: int, n: int) -> str:
+    """k/n with its 95% Wilson range in place of the point percentage: 57/60 (86-98%)."""
+    if not n:
+        return "-"
+    low, high = wilson(ok, n)
+    return f"{ok}/{n} ({100 * low:.0f}-{100 * high:.0f}%)"
+
+
+def _field_table(columns: list[tuple[str, Score]]) -> str:
+    lines = ["| Field | " + " | ".join(head for head, _ in columns) + " |", "|---|" + "---|" * len(columns)]
     for name in FIELDS:
-        lines.append(
-            f"| {FIELD_NAMES[name]} | " + " | ".join(_cell(s.correct[name], s.n) for s in scores) + " |"
-        )
-    lines.append(
-        "| **All 7 fields right** | " + " | ".join(f"**{_cell(s.all_fields, s.n)}**" for s in scores) + " |"
-    )
-    lines.append(
-        "| Pay or refuse (euro only) | " + " | ".join(_cell(s.decisions, s.n) for s in scores) + " |"
-    )
+        cells = " | ".join(_range_cell(s.correct[name], s.n) for _, s in columns)
+        lines.append(f"| {FIELD_NAMES[name]} | {cells} |")
+    cells = " | ".join(f"**{_range_cell(s.all_fields, s.n)}**" for _, s in columns)
+    lines.append(f"| **All 7 fields right** | {cells} |")
+    cells = " | ".join(_range_cell(s.decisions, s.n) for _, s in columns)
+    lines.append(f"| Pay or refuse (euro only) | {cells} |")
     return "\n".join(lines)
+
+
+def render_table(scores: list[Score], titles: dict[str, str]) -> str:
+    return _field_table([(titles.get(s.backend, s.backend), s) for s in scores])
 
 
 UNSEEN = "unseen_layout"
@@ -285,11 +304,121 @@ def predictions_for(backend_name: str, corpus: Path, labels: list[dict]) -> tupl
     return replay(backend_name, corpus, labels)
 
 
+IMAGE_TRACKS = ("scan", "photo")
+
+
+def image_corpus(corpus: Path, track: str) -> Path:
+    """data/eval -> data/eval-scan: the folder the images were made in, and the name their recordings use."""
+    return corpus.parent / f"{corpus.name}-{track}"
+
+
+@dataclass
+class TrackRun:
+    """One backend read the corpus in one track (text, scan or photo)."""
+
+    backend: str
+    track: str
+    title: str
+    score: Score
+    predictions: dict[str, Extraction]
+
+
+def image_runs(corpus: Path, labels: list[dict], backends: list[str]) -> list[TrackRun]:
+    """What was recorded on the image tracks. The rules backend has no OCR, so it never appears here."""
+    from invoice2iso.extract.recorded import replay
+
+    runs = []
+    for track in IMAGE_TRACKS:
+        for name in backends:
+            if name == "rules":
+                continue
+            predictions, title = replay(name, image_corpus(corpus, track), labels)
+            if predictions:
+                runs.append(TrackRun(name, track, title, score(name, labels, predictions), predictions))
+    return runs
+
+
+def render_headline(
+    text_runs: list[TrackRun], runs: list[TrackRun], backends: list[str], titles: dict[str, str]
+) -> str:
+    """All 7 fields right: one row per input, one column per backend."""
+    found = {(r.backend, r.track): r for r in [*text_runs, *runs]}
+    heads = [
+        titles.get(name) or next((r.title for r in found.values() if r.backend == name), name)
+        for name in backends
+    ]
+    lines = ["| Input | " + " | ".join(heads) + " |", "|---|" + "---|" * len(backends)]
+    for track, label in (
+        ("text", "Text PDF (clean, text layer)"),
+        ("scan", "Scan (150 dpi grey, JPEG)"),
+        ("photo", "Photo (120 dpi colour, skewed)"),
+    ):
+        cells = []
+        for name in backends:
+            run = found.get((name, track))
+            if run:
+                cells.append(f"**{_range_cell(run.score.all_fields, run.score.n)}**")
+            else:
+                cells.append("n/a" if name == "rules" and track != "text" else "-")
+        lines.append(f"| {label} | " + " | ".join(cells) + " |")
+    return "\n".join(lines)
+
+
+def _run_head(run: TrackRun) -> str:
+    return f"{run.title}: {run.track}"
+
+
+def render_track_fields(runs: list[TrackRun]) -> str:
+    return _field_table([(_run_head(r), r.score) for r in runs])
+
+
+def render_track_outcomes(runs: list[TrackRun], labels: list[dict]) -> str:
+    results = {_run_head(r): outcomes(labels, r.predictions) for r in runs}
+    return render_outcomes(results, {}, len(labels))
+
+
+def render_track_misses(runs: list[TrackRun]) -> str:
+    lines = ["| Input | Invoice | Field | Wanted | Got |", "|---|---|---|---|---|"]
+    for run in runs:
+        for doc_id, name, wanted, got in run.score.misses:
+            lines.append(f"| {_run_head(run)} | {doc_id} | {FIELD_NAMES[name]} | `{wanted}` | `{got}` |")
+    return "\n".join(lines) if len(lines) > 2 else "No misses."
+
+
 def _cost_lines(backends: list[str], corpus: Path) -> str:
     from invoice2iso.extract.recorded import cost_line, load
 
     lines = [cost_line(load(name, corpus)) for name in backends]
     return "\n".join(f"- {line}" for line in lines if line)
+
+
+def _image_section(
+    corpus: Path, labels: list[dict], backends: list[str], titles: dict[str, str], text_runs: list[TrackRun]
+) -> tuple[str | None, list[TrackRun]]:
+    from invoice2iso.extract.recorded import cost_line, load
+
+    runs = image_runs(corpus, labels, backends)
+    if not runs:
+        return None, []
+    llm = [r for r in [*text_runs, *runs] if r.backend != "rules"]
+    order = {"text": 0, "scan": 1, "photo": 2}
+    llm.sort(key=lambda r: (backends.index(r.backend), order[r.track]))
+    costs = []
+    for run in runs:
+        line = cost_line(load(run.backend, image_corpus(corpus, run.track)))
+        costs.append(f"- {run.track}: {line}")
+    parts = [
+        f"## The same {len(labels)} invoices as degraded images",
+        "The model reads the image itself (no text layer, no OCR). Same labels, same prompt. "
+        "Ranges are 95% Wilson intervals.",
+        render_headline(text_runs, runs, backends, titles),
+        render_track_outcomes(llm, labels),
+        render_track_fields(llm),
+        "Every miss on the image tracks:",
+        render_track_misses(runs),
+        "\n".join(costs),
+    ]
+    return "\n\n".join(parts), runs
 
 
 def run_eval(
@@ -311,12 +440,17 @@ def run_eval(
     split = render_split(all_predictions, labels, titles)
     paid = {name: outcomes(labels, predicted) for name, predicted in all_predictions.items()}
     costs = _cost_lines([name for name in all_predictions if name != "rules"], corpus)
+    text_runs = [
+        TrackRun(s.backend, "text", titles[s.backend], s, all_predictions[s.backend]) for s in scores
+    ]
+    images, image_track_runs = _image_section(corpus, labels, backends, titles, text_runs)
     parts = (
         render_table(scores, titles),
         render_outcomes(paid, titles, len(labels)),
         split,
         render_tags(scores, titles),
         costs,
+        images,
     )
     body = "\n\n".join(part for part in parts if part)
     print(body)
@@ -332,22 +466,33 @@ def run_eval(
                 "titles": titles,
                 "scores": [s.as_dict() for s in scores],
                 "outcomes": {name: o.as_dict() for name, o in paid.items()},
+                "image_tracks": [
+                    {"track": r.track, "title": r.title, **r.score.as_dict()} for r in image_track_runs
+                ],
             },
             ensure_ascii=False,
             indent=1,
         ),
         encoding="utf-8",
     )
-    current = {s.backend: s.correct for s in scores}
+    # one set of floors per input: data/eval for the text, data/eval-scan and data/eval-photo for the images
+    current_by_set = {corpus.name: {s.backend: s.correct for s in scores}}
+    for run in image_track_runs:
+        current_by_set.setdefault(image_corpus(corpus, run.track).name, {})[run.backend] = run.score.correct
     baseline = json.loads(baseline_path.read_text(encoding="utf-8")) if baseline_path.exists() else {}
+    failures = []
     if update_baseline:
-        failures = gate_failures(baseline.get(corpus.name, {}), current)
+        for set_name, current in current_by_set.items():
+            found = gate_failures(baseline.get(set_name, {}), current)
+            failures += found
+            if not found:
+                baseline[set_name] = {**baseline.get(set_name, {}), **current}
         if not failures:
-            baseline[corpus.name] = {**baseline.get(corpus.name, {}), **current}
             baseline_path.write_text(json.dumps(baseline, indent=1) + "\n", encoding="utf-8")
-            print(f"baseline written: {baseline_path} ({corpus.name} set)")
+            print(f"baseline written: {baseline_path} ({', '.join(current_by_set)})")
     else:
-        failures = gate_check(baseline, corpus.name, current)
+        for set_name, current in current_by_set.items():
+            failures += gate_check(baseline, set_name, current)
     for failure in failures:
         print(f"GATE FAIL {failure}")
     if gate:
