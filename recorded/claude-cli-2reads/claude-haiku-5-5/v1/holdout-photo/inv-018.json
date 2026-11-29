@@ -1,0 +1,91 @@
+{
+ "id": "inv-018",
+ "backend": "claude-cli-2reads",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "prompt_version": "v1",
+ "ok": true,
+ "stop_reason": "tool_use",
+ "fields": {
+  "creditor_name": "Dralent Logistics SRL",
+  "iban": "BE51559053424362",
+  "bic": "FKIPBEKUXXX",
+  "amount": "50952.97",
+  "currency": "EUR",
+  "due_date": "2026-02-23",
+  "reference": "2026/6067-VZ"
+ },
+ "disagreed": [],
+ "merge": {
+  "creditor_name": "agree",
+  "iban": "agree",
+  "bic": "agree",
+  "amount": "agree",
+  "currency": "agree",
+  "due_date": "agree",
+  "reference": "agree"
+ },
+ "reads": [
+  {
+   "ok": true,
+   "stop_reason": "tool_use",
+   "fields": {
+    "creditor_name": "Dralent Logistics SRL",
+    "iban": "BE51559053424362",
+    "bic": "FKIPBEKUXXX",
+    "amount": "50952.97",
+    "currency": "EUR",
+    "due_date": "2026-02-23",
+    "reference": "2026/6067-VZ"
+   },
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3055,
+    "cache_read_input_tokens": 1066,
+    "output_tokens": 718,
+    "thinking_tokens": 485
+   },
+   "cost_usd_list_price": 0.00110956,
+   "duration_ms": 3721
+  },
+  {
+   "ok": true,
+   "stop_reason": "tool_use",
+   "fields": {
+    "creditor_name": "Dralent Logistics SRL",
+    "iban": "BE51559053424362",
+    "bic": "FKIPBEKUXXX",
+    "amount": "50952.97",
+    "currency": "EUR",
+    "due_date": "2026-02-23",
+    "reference": "2026/6067-VZ"
+   },
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 6381,
+    "cache_read_input_tokens": 1066,
+    "output_tokens": 806,
+    "thinking_tokens": 573
+   },
+   "cost_usd_list_price": 0.0019787600000000004,
+   "duration_ms": 4612
+  }
+ ],
+ "strips": {
+  "count": 4,
+  "overlap": 0.15,
+  "scale": 1.5
+ },
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 9436,
+  "cache_read_input_tokens": 2132,
+  "output_tokens": 1524,
+  "thinking_tokens": 1058
+ },
+ "cost_usd_list_price": 0.0030883200000000003,
+ "duration_ms": 8333,
+ "track": "photo",
+ "input": "image+strips",
+ "input_sha256": "d75432f7e1bd9ac7f60b33f16be176ee7cafe585ea82dd822d736ce719908085"
+}

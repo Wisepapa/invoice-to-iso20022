@@ -1,0 +1,91 @@
+{
+ "id": "inv-010",
+ "backend": "claude-cli-2reads",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "prompt_version": "v1",
+ "ok": true,
+ "stop_reason": "tool_use",
+ "fields": {
+  "creditor_name": "Lunmark Software Ltd",
+  "iban": "IE17TIFW61541948814976",
+  "bic": "TIFWIEEWXXX",
+  "amount": "27421.60",
+  "currency": "EUR",
+  "due_date": "2027-01-14",
+  "reference": "PO-16524"
+ },
+ "disagreed": [],
+ "merge": {
+  "creditor_name": "agree",
+  "iban": "agree",
+  "bic": "agree",
+  "amount": "agree",
+  "currency": "agree",
+  "due_date": "agree",
+  "reference": "agree"
+ },
+ "reads": [
+  {
+   "ok": true,
+   "stop_reason": "tool_use",
+   "fields": {
+    "creditor_name": "Lunmark Software Ltd",
+    "iban": "IE17TIFW61541948814976",
+    "bic": "TIFWIEEWXXX",
+    "amount": "27421.60",
+    "currency": "EUR",
+    "due_date": "2027-01-14",
+    "reference": "PO-16524"
+   },
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2873,
+    "cache_read_input_tokens": 1066,
+    "output_tokens": 514,
+    "thinking_tokens": 280
+   },
+   "cost_usd_list_price": 0.0009711600000000002,
+   "duration_ms": 2833
+  },
+  {
+   "ok": true,
+   "stop_reason": "tool_use",
+   "fields": {
+    "creditor_name": "Lunmark Software Ltd",
+    "iban": "IE17TIFW61541948814976",
+    "bic": "TIFWIEEWXXX",
+    "amount": "27421.60",
+    "currency": "EUR",
+    "due_date": "2027-01-14",
+    "reference": "PO-16524"
+   },
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 5894,
+    "cache_read_input_tokens": 1066,
+    "output_tokens": 800,
+    "thinking_tokens": 566
+   },
+   "cost_usd_list_price": 0.0017238600000000002,
+   "duration_ms": 4948
+  }
+ ],
+ "strips": {
+  "count": 4,
+  "overlap": 0.15,
+  "scale": 1.5
+ },
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 8767,
+  "cache_read_input_tokens": 2132,
+  "output_tokens": 1314,
+  "thinking_tokens": 846
+ },
+ "cost_usd_list_price": 0.0026950200000000002,
+ "duration_ms": 7781,
+ "track": "photo",
+ "input": "image+strips",
+ "input_sha256": "a955de02b94507c9367e3f40282536706c6e2582062a59b7e8643e3f68f0a5f0"
+}

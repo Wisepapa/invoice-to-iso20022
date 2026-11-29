@@ -1,0 +1,91 @@
+{
+ "id": "inv-004",
+ "backend": "claude-cli-2reads",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "prompt_version": "v1",
+ "ok": true,
+ "stop_reason": "tool_use",
+ "fields": {
+  "creditor_name": "Wenora Facility Services GmbH",
+  "iban": "AT120486155839831846",
+  "bic": "LECLATXBB12",
+  "amount": "979.56",
+  "currency": "EUR",
+  "due_date": "2026-05-30",
+  "reference": "R002828-XH"
+ },
+ "disagreed": [],
+ "merge": {
+  "creditor_name": "agree",
+  "iban": "agree",
+  "bic": "agree",
+  "amount": "agree",
+  "currency": "agree",
+  "due_date": "agree",
+  "reference": "agree"
+ },
+ "reads": [
+  {
+   "ok": true,
+   "stop_reason": "tool_use",
+   "fields": {
+    "creditor_name": "Wenora Facility Services GmbH",
+    "iban": "AT120486155839831846",
+    "bic": "LECLATXBB12",
+    "amount": "979.56",
+    "currency": "EUR",
+    "due_date": "2026-05-30",
+    "reference": "R002828-XH"
+   },
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2873,
+    "cache_read_input_tokens": 1066,
+    "output_tokens": 594,
+    "thinking_tokens": 365
+   },
+   "cost_usd_list_price": 0.00101116,
+   "duration_ms": 3412
+  },
+  {
+   "ok": true,
+   "stop_reason": "tool_use",
+   "fields": {
+    "creditor_name": "Wenora Facility Services GmbH",
+    "iban": "AT120486155839831846",
+    "bic": "LECLATXBB12",
+    "amount": "979.56",
+    "currency": "EUR",
+    "due_date": "2026-05-30",
+    "reference": "R002828-XH"
+   },
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 5889,
+    "cache_read_input_tokens": 1066,
+    "output_tokens": 607,
+    "thinking_tokens": 378
+   },
+   "cost_usd_list_price": 0.0017353600000000002,
+   "duration_ms": 4789
+  }
+ ],
+ "strips": {
+  "count": 4,
+  "overlap": 0.15,
+  "scale": 1.5
+ },
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 8762,
+  "cache_read_input_tokens": 2132,
+  "output_tokens": 1201,
+  "thinking_tokens": 743
+ },
+ "cost_usd_list_price": 0.0027465200000000006,
+ "duration_ms": 8201,
+ "track": "photo",
+ "input": "image+strips",
+ "input_sha256": "5905e0db473f11dd28799746505b1653fa8a20f8721486c832704f85506e991f"
+}

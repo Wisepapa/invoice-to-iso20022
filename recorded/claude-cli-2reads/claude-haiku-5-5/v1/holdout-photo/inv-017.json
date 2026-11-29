@@ -1,0 +1,91 @@
+{
+ "id": "inv-017",
+ "backend": "claude-cli-2reads",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "prompt_version": "v1",
+ "ok": true,
+ "stop_reason": "tool_use",
+ "fields": {
+  "creditor_name": "Ravex Engineering S.A.",
+  "iban": "GR3596653254161990973011800",
+  "bic": "UYHGGRRJXXX",
+  "amount": "21605.83",
+  "currency": "EUR",
+  "due_date": "2026-07-15",
+  "reference": "R008652-GY"
+ },
+ "disagreed": [],
+ "merge": {
+  "creditor_name": "agree",
+  "iban": "agree",
+  "bic": "agree",
+  "amount": "agree",
+  "currency": "agree",
+  "due_date": "agree",
+  "reference": "agree"
+ },
+ "reads": [
+  {
+   "ok": true,
+   "stop_reason": "tool_use",
+   "fields": {
+    "creditor_name": "Ravex Engineering S.A.",
+    "iban": "GR3596653254161990973011800",
+    "bic": "UYHGGRRJXXX",
+    "amount": "21605.83",
+    "currency": "EUR",
+    "due_date": "2026-07-15",
+    "reference": "R008652-GY"
+   },
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2914,
+    "cache_read_input_tokens": 1066,
+    "output_tokens": 577,
+    "thinking_tokens": 342
+   },
+   "cost_usd_list_price": 0.00101086,
+   "duration_ms": 3508
+  },
+  {
+   "ok": true,
+   "stop_reason": "tool_use",
+   "fields": {
+    "creditor_name": "Ravex Engineering S.A.",
+    "iban": "GR3596653254161990973011800",
+    "bic": "UYHGGRRJXXX",
+    "amount": "21605.83",
+    "currency": "EUR",
+    "due_date": "2026-07-15",
+    "reference": "R008652-GY"
+   },
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 5985,
+    "cache_read_input_tokens": 1066,
+    "output_tokens": 1018,
+    "thinking_tokens": 783
+   },
+   "cost_usd_list_price": 0.0019205600000000002,
+   "duration_ms": 5323
+  }
+ ],
+ "strips": {
+  "count": 4,
+  "overlap": 0.15,
+  "scale": 1.5
+ },
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 8899,
+  "cache_read_input_tokens": 2132,
+  "output_tokens": 1595,
+  "thinking_tokens": 1125
+ },
+ "cost_usd_list_price": 0.00293142,
+ "duration_ms": 8831,
+ "track": "photo",
+ "input": "image+strips",
+ "input_sha256": "5e2c586ec9abe2c72f2c014965d9c3cd15e054199ab34140da280e529219b93c"
+}

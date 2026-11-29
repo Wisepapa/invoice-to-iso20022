@@ -1,0 +1,91 @@
+{
+ "id": "inv-056",
+ "backend": "claude-cli-2reads",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "prompt_version": "v1",
+ "ok": true,
+ "stop_reason": "tool_use",
+ "fields": {
+  "creditor_name": "Tilmark Logistics GmbH",
+  "iban": "DE64373227425566931029",
+  "bic": "IPFGDEXTXXX",
+  "amount": "30515.22",
+  "currency": "EUR",
+  "due_date": "2026-09-11",
+  "reference": "PO-28488"
+ },
+ "disagreed": [],
+ "merge": {
+  "creditor_name": "agree",
+  "iban": "agree",
+  "bic": "agree",
+  "amount": "agree",
+  "currency": "agree",
+  "due_date": "agree",
+  "reference": "agree"
+ },
+ "reads": [
+  {
+   "ok": true,
+   "stop_reason": "tool_use",
+   "fields": {
+    "creditor_name": "Tilmark Logistics GmbH",
+    "iban": "DE64373227425566931029",
+    "bic": "IPFGDEXTXXX",
+    "amount": "30515.22",
+    "currency": "EUR",
+    "due_date": "2026-09-11",
+    "reference": "PO-28488"
+   },
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2872,
+    "cache_read_input_tokens": 1066,
+    "output_tokens": 676,
+    "thinking_tokens": 443
+   },
+   "cost_usd_list_price": 0.00105196,
+   "duration_ms": 3962
+  },
+  {
+   "ok": true,
+   "stop_reason": "tool_use",
+   "fields": {
+    "creditor_name": "Tilmark Logistics GmbH",
+    "iban": "DE64373227425566931029",
+    "bic": "IPFGDEXTXXX",
+    "amount": "30515.22",
+    "currency": "EUR",
+    "due_date": "2026-09-11",
+    "reference": "PO-28488"
+   },
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 5891,
+    "cache_read_input_tokens": 1066,
+    "output_tokens": 614,
+    "thinking_tokens": 381
+   },
+   "cost_usd_list_price": 0.0017917599999999999,
+   "duration_ms": 3695
+  }
+ ],
+ "strips": {
+  "count": 4,
+  "overlap": 0.15,
+  "scale": 1.5
+ },
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 8763,
+  "cache_read_input_tokens": 2132,
+  "output_tokens": 1290,
+  "thinking_tokens": 824
+ },
+ "cost_usd_list_price": 0.00284372,
+ "duration_ms": 7657,
+ "track": "photo",
+ "input": "image+strips",
+ "input_sha256": "fb621ce0057a12a9c171e52dcd8c6004f59f0761539b32067504c88351768151"
+}

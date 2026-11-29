@@ -1,0 +1,91 @@
+{
+ "id": "inv-057",
+ "backend": "claude-cli-2reads",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "prompt_version": "v1",
+ "ok": true,
+ "stop_reason": "tool_use",
+ "fields": {
+  "creditor_name": "Eldmark Print AG",
+  "iban": "AT805414377418147467",
+  "bic": "JRKMATTV",
+  "amount": "8487.11",
+  "currency": "EUR",
+  "due_date": "2026-06-25",
+  "reference": "CUST9396/R001713"
+ },
+ "disagreed": [],
+ "merge": {
+  "creditor_name": "agree",
+  "iban": "agree",
+  "bic": "agree",
+  "amount": "agree",
+  "currency": "agree",
+  "due_date": "agree",
+  "reference": "agree"
+ },
+ "reads": [
+  {
+   "ok": true,
+   "stop_reason": "tool_use",
+   "fields": {
+    "creditor_name": "Eldmark Print AG",
+    "iban": "AT805414377418147467",
+    "bic": "JRKMATTV",
+    "amount": "8487.11",
+    "currency": "EUR",
+    "due_date": "2026-06-25",
+    "reference": "CUST9396/R001713"
+   },
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3055,
+    "cache_read_input_tokens": 1066,
+    "output_tokens": 837,
+    "thinking_tokens": 609
+   },
+   "cost_usd_list_price": 0.00116906,
+   "duration_ms": 4628
+  },
+  {
+   "ok": true,
+   "stop_reason": "tool_use",
+   "fields": {
+    "creditor_name": "Eldmark Print AG",
+    "iban": "AT805414377418147467",
+    "bic": "JRKMATTV",
+    "amount": "8487.11",
+    "currency": "EUR",
+    "due_date": "2026-06-25",
+    "reference": "CUST9396/R001713"
+   },
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 6387,
+    "cache_read_input_tokens": 1066,
+    "output_tokens": 757,
+    "thinking_tokens": 529
+   },
+   "cost_usd_list_price": 0.0019394600000000003,
+   "duration_ms": 4081
+  }
+ ],
+ "strips": {
+  "count": 4,
+  "overlap": 0.15,
+  "scale": 1.5
+ },
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 9442,
+  "cache_read_input_tokens": 2132,
+  "output_tokens": 1594,
+  "thinking_tokens": 1138
+ },
+ "cost_usd_list_price": 0.00310852,
+ "duration_ms": 8709,
+ "track": "photo",
+ "input": "image+strips",
+ "input_sha256": "33ca4261a5fc387e5f9403271d85c8d48cf6b585daa143d8b76ab76d21be145c"
+}

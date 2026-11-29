@@ -1,0 +1,30 @@
+{
+ "id": "inv-059",
+ "backend": "claude-cli",
+ "model": "claude-sonnet-5-5",
+ "effort": "medium",
+ "prompt_version": "v1",
+ "ok": true,
+ "stop_reason": "tool_use",
+ "fields": {
+  "creditor_name": "Wenava Engineering SRL",
+  "iban": "BE61979598345717",
+  "bic": "ICKWBEDNXXX",
+  "amount": "19368.00",
+  "currency": "EUR",
+  "due_date": "2026-07-11",
+  "reference": "PO-75027"
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 2851,
+  "cache_read_input_tokens": 1066,
+  "output_tokens": 228,
+  "thinking_tokens": 0
+ },
+ "cost_usd_list_price": 0.0139233,
+ "duration_ms": 2194,
+ "track": "photo",
+ "input": "image",
+ "input_sha256": "1030860909ec480a274f0ef36495c5d26e249ccc40e8cf04fdd292df28d1ede2"
+}

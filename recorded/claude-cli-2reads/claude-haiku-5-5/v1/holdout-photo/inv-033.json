@@ -1,0 +1,91 @@
+{
+ "id": "inv-033",
+ "backend": "claude-cli-2reads",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "prompt_version": "v1",
+ "ok": true,
+ "stop_reason": "tool_use",
+ "fields": {
+  "creditor_name": "Mirholt Office Supplies AG",
+  "iban": "AT178865530377147138",
+  "bic": "ZGJJATJYXXX",
+  "amount": "8861.08",
+  "currency": "EUR",
+  "due_date": "2026-11-22",
+  "reference": "CUST5226/2026/7961"
+ },
+ "disagreed": [],
+ "merge": {
+  "creditor_name": "agree",
+  "iban": "agree",
+  "bic": "agree",
+  "amount": "agree",
+  "currency": "agree",
+  "due_date": "agree",
+  "reference": "agree"
+ },
+ "reads": [
+  {
+   "ok": true,
+   "stop_reason": "tool_use",
+   "fields": {
+    "creditor_name": "Mirholt Office Supplies AG",
+    "iban": "AT178865530377147138",
+    "bic": "ZGJJATJYXXX",
+    "amount": "8861.08",
+    "currency": "EUR",
+    "due_date": "2026-11-22",
+    "reference": "CUST5226/2026/7961"
+   },
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2824,
+    "cache_read_input_tokens": 1066,
+    "output_tokens": 693,
+    "thinking_tokens": 455
+   },
+   "cost_usd_list_price": 0.00105086,
+   "duration_ms": 3822
+  },
+  {
+   "ok": true,
+   "stop_reason": "tool_use",
+   "fields": {
+    "creditor_name": "Mirholt Office Supplies AG",
+    "iban": "AT178865530377147138",
+    "bic": "ZGJJATJYXXX",
+    "amount": "8861.08",
+    "currency": "EUR",
+    "due_date": "2026-11-22",
+    "reference": "CUST5226/2026/7961"
+   },
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 5803,
+    "cache_read_input_tokens": 1066,
+    "output_tokens": 1004,
+    "thinking_tokens": 766
+   },
+   "cost_usd_list_price": 0.00180766,
+   "duration_ms": 5334
+  }
+ ],
+ "strips": {
+  "count": 4,
+  "overlap": 0.15,
+  "scale": 1.5
+ },
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 8627,
+  "cache_read_input_tokens": 2132,
+  "output_tokens": 1697,
+  "thinking_tokens": 1221
+ },
+ "cost_usd_list_price": 0.00285852,
+ "duration_ms": 9156,
+ "track": "photo",
+ "input": "image+strips",
+ "input_sha256": "3ba7555a6de742810d1f5d3aa36c6d6c3ddcde6767efead22eaba9680596cd40"
+}

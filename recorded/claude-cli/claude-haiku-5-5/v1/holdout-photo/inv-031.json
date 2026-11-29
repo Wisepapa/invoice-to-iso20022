@@ -1,0 +1,30 @@
+{
+ "id": "inv-031",
+ "backend": "claude-cli",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "prompt_version": "v1",
+ "ok": true,
+ "stop_reason": "tool_use",
+ "fields": {
+  "creditor_name": "Ardvia Facility Services S.A.",
+  "iban": "GR5501873467448422483977931",
+  "bic": "GJINGRCZB12",
+  "amount": "30845.38",
+  "currency": "EUR",
+  "due_date": "2026-03-19",
+  "reference": "R004522"
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 2875,
+  "cache_read_input_tokens": 1066,
+  "output_tokens": 634,
+  "thinking_tokens": 402
+ },
+ "cost_usd_list_price": 0.00103156,
+ "duration_ms": 4729,
+ "track": "photo",
+ "input": "image",
+ "input_sha256": "35a866e816ead51398939ece734a9aed47fffcbf3871687b9d660cf1ef3ff6f1"
+}

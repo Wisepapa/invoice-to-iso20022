@@ -1,0 +1,30 @@
+{
+ "id": "inv-035",
+ "backend": "claude-cli",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "prompt_version": "v1",
+ "ok": true,
+ "stop_reason": "tool_use",
+ "fields": {
+  "creditor_name": "Ardava Engineering AG",
+  "iban": "AT279642149570967608",
+  "bic": "WEGQATX6XXX",
+  "amount": "13154.05",
+  "currency": "EUR",
+  "due_date": "2026-07-27",
+  "reference": "INV-2026-2625"
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 2913,
+  "cache_read_input_tokens": 1066,
+  "output_tokens": 683,
+  "thinking_tokens": 452
+ },
+ "cost_usd_list_price": 0.00106366,
+ "duration_ms": 4431,
+ "track": "photo",
+ "input": "image",
+ "input_sha256": "c93836a1e4b12f896d3ff1eac088e1e454c08e22eb12400bf6b9300db9e0a6c7"
+}

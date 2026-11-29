@@ -1,0 +1,91 @@
+{
+ "id": "inv-047",
+ "backend": "claude-cli-2reads",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "prompt_version": "v1",
+ "ok": true,
+ "stop_reason": "tool_use",
+ "fields": {
+  "creditor_name": "Halion Office Supplies GmbH",
+  "iban": "AT393987546557724738",
+  "bic": null,
+  "amount": "24806.76",
+  "currency": "EUR",
+  "due_date": "2026-09-08",
+  "reference": "PO-05716"
+ },
+ "disagreed": [],
+ "merge": {
+  "creditor_name": "agree",
+  "iban": "agree",
+  "bic": "agree",
+  "amount": "agree",
+  "currency": "agree",
+  "due_date": "agree",
+  "reference": "agree"
+ },
+ "reads": [
+  {
+   "ok": true,
+   "stop_reason": "tool_use",
+   "fields": {
+    "creditor_name": "Halion Office Supplies GmbH",
+    "iban": "AT393987546557724738",
+    "bic": null,
+    "amount": "24806.76",
+    "currency": "EUR",
+    "due_date": "2026-09-08",
+    "reference": "PO-05716"
+   },
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2871,
+    "cache_read_input_tokens": 1066,
+    "output_tokens": 563,
+    "thinking_tokens": 341
+   },
+   "cost_usd_list_price": 0.00099526,
+   "duration_ms": 4706
+  },
+  {
+   "ok": true,
+   "stop_reason": "tool_use",
+   "fields": {
+    "creditor_name": "Halion Office Supplies GmbH",
+    "iban": "AT393987546557724738",
+    "bic": null,
+    "amount": "24806.76",
+    "currency": "EUR",
+    "due_date": "2026-09-08",
+    "reference": "PO-05716"
+   },
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 5893,
+    "cache_read_input_tokens": 1066,
+    "output_tokens": 728,
+    "thinking_tokens": 506
+   },
+   "cost_usd_list_price": 0.0017626600000000003,
+   "duration_ms": 4228
+  }
+ ],
+ "strips": {
+  "count": 4,
+  "overlap": 0.15,
+  "scale": 1.5
+ },
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 8764,
+  "cache_read_input_tokens": 2132,
+  "output_tokens": 1291,
+  "thinking_tokens": 847
+ },
+ "cost_usd_list_price": 0.0027579200000000005,
+ "duration_ms": 8934,
+ "track": "photo",
+ "input": "image+strips",
+ "input_sha256": "c576bc947a8d02c135a64fcf3d344c5eccf8abf376f89e19992488a4c46bd2c8"
+}

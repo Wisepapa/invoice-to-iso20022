@@ -1,0 +1,30 @@
+{
+ "id": "inv-016",
+ "backend": "claude-cli",
+ "model": "claude-sonnet-5-5",
+ "effort": "medium",
+ "prompt_version": "v1",
+ "ok": true,
+ "stop_reason": "tool_use",
+ "fields": {
+  "creditor_name": "Ardava Print AG",
+  "iban": "DE15343287022021485803",
+  "bic": "GLYBDEO6XXX",
+  "amount": "1230.06",
+  "currency": "EUR",
+  "due_date": "2026-03-09",
+  "reference": "RF81441750026922​05"
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 3030,
+  "cache_read_input_tokens": 1066,
+  "output_tokens": 231,
+  "thinking_tokens": 0
+ },
+ "cost_usd_list_price": 0.014669300000000001,
+ "duration_ms": 2083,
+ "track": "photo",
+ "input": "image",
+ "input_sha256": "1196b36d909c1557029a20910aa72f910ed41024b9809f32e71370045b991ef2"
+}

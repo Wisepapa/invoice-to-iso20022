@@ -1,0 +1,91 @@
+{
+ "id": "inv-029",
+ "backend": "claude-cli-2reads",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "prompt_version": "v1",
+ "ok": true,
+ "stop_reason": "tool_use",
+ "fields": {
+  "creditor_name": "Fenridge Catering B.V.",
+  "iban": "NL49ZUFE2829889875",
+  "bic": "ZUFENLT4",
+  "amount": "272.10",
+  "currency": "EUR",
+  "due_date": "2026-11-13",
+  "reference": "PO-98269"
+ },
+ "disagreed": [],
+ "merge": {
+  "creditor_name": "agree",
+  "iban": "agree",
+  "bic": "agree",
+  "amount": "agree",
+  "currency": "agree",
+  "due_date": "agree",
+  "reference": "agree"
+ },
+ "reads": [
+  {
+   "ok": true,
+   "stop_reason": "tool_use",
+   "fields": {
+    "creditor_name": "Fenridge Catering B.V.",
+    "iban": "NL49ZUFE2829889875",
+    "bic": "ZUFENLT4",
+    "amount": "272.10",
+    "currency": "EUR",
+    "due_date": "2026-11-13",
+    "reference": "PO-98269"
+   },
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2824,
+    "cache_read_input_tokens": 1066,
+    "output_tokens": 744,
+    "thinking_tokens": 513
+   },
+   "cost_usd_list_price": 0.0010763600000000002,
+   "duration_ms": 4338
+  },
+  {
+   "ok": true,
+   "stop_reason": "tool_use",
+   "fields": {
+    "creditor_name": "Fenridge Catering B.V.",
+    "iban": "NL49ZUFE2829889875",
+    "bic": "ZUFENLT4",
+    "amount": "272.10",
+    "currency": "EUR",
+    "due_date": "2026-11-13",
+    "reference": "PO-98269"
+   },
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 5799,
+    "cache_read_input_tokens": 1066,
+    "output_tokens": 724,
+    "thinking_tokens": 493
+   },
+   "cost_usd_list_price": 0.00166686,
+   "duration_ms": 4797
+  }
+ ],
+ "strips": {
+  "count": 4,
+  "overlap": 0.15,
+  "scale": 1.5
+ },
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 8623,
+  "cache_read_input_tokens": 2132,
+  "output_tokens": 1468,
+  "thinking_tokens": 1006
+ },
+ "cost_usd_list_price": 0.00274322,
+ "duration_ms": 9135,
+ "track": "photo",
+ "input": "image+strips",
+ "input_sha256": "cef168bab5b7c13afeb8e08877c9acc54e471bb3c5c95365f2e076d8924f478b"
+}

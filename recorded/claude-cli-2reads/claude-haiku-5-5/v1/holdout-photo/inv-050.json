@@ -1,0 +1,91 @@
+{
+ "id": "inv-050",
+ "backend": "claude-cli-2reads",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "prompt_version": "v1",
+ "ok": true,
+ "stop_reason": "tool_use",
+ "fields": {
+  "creditor_name": "Halstad Logistics S.à r.l.",
+  "iban": "LU589964245629723776",
+  "bic": "FPOSLUYAXXX",
+  "amount": "1879.85",
+  "currency": "EUR",
+  "due_date": "2026-08-04",
+  "reference": "2026/8341"
+ },
+ "disagreed": [],
+ "merge": {
+  "creditor_name": "agree",
+  "iban": "agree",
+  "bic": "agree",
+  "amount": "agree",
+  "currency": "agree",
+  "due_date": "agree",
+  "reference": "agree"
+ },
+ "reads": [
+  {
+   "ok": true,
+   "stop_reason": "tool_use",
+   "fields": {
+    "creditor_name": "Halstad Logistics S.à r.l.",
+    "iban": "LU589964245629723776",
+    "bic": "FPOSLUYAXXX",
+    "amount": "1879.85",
+    "currency": "EUR",
+    "due_date": "2026-08-04",
+    "reference": "2026/8341"
+   },
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2961,
+    "cache_read_input_tokens": 1066,
+    "output_tokens": 1166,
+    "thinking_tokens": 932
+   },
+   "cost_usd_list_price": 0.00131476,
+   "duration_ms": 6152
+  },
+  {
+   "ok": true,
+   "stop_reason": "tool_use",
+   "fields": {
+    "creditor_name": "Halstad Logistics S.à r.l.",
+    "iban": "LU589964245629723776",
+    "bic": "FPOSLUYAXXX",
+    "amount": "1879.85",
+    "currency": "EUR",
+    "due_date": "2026-08-04",
+    "reference": "2026/8341"
+   },
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 5977,
+    "cache_read_input_tokens": 1066,
+    "output_tokens": 1598,
+    "thinking_tokens": 1364
+   },
+   "cost_usd_list_price": 0.00223796,
+   "duration_ms": 7843
+  }
+ ],
+ "strips": {
+  "count": 4,
+  "overlap": 0.15,
+  "scale": 1.5
+ },
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 8938,
+  "cache_read_input_tokens": 2132,
+  "output_tokens": 2764,
+  "thinking_tokens": 2296
+ },
+ "cost_usd_list_price": 0.0035527200000000005,
+ "duration_ms": 13995,
+ "track": "photo",
+ "input": "image+strips",
+ "input_sha256": "727e80c726810f9ea92109cc7b17e7ec2522b75f151837cc4dd1569c7a8f03e1"
+}

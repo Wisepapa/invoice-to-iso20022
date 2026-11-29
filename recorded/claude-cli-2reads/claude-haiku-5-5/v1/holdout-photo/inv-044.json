@@ -1,0 +1,91 @@
+{
+ "id": "inv-044",
+ "backend": "claude-cli-2reads",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "prompt_version": "v1",
+ "ok": true,
+ "stop_reason": "tool_use",
+ "fields": {
+  "creditor_name": "Luneno Print B.V.",
+  "iban": "NL62QIOC1999768169",
+  "bic": "QIOCNLQDXXX",
+  "amount": "452.33",
+  "currency": "EUR",
+  "due_date": "2026-09-07",
+  "reference": "RF1104506720075"
+ },
+ "disagreed": [],
+ "merge": {
+  "creditor_name": "agree",
+  "iban": "agree",
+  "bic": "agree",
+  "amount": "agree",
+  "currency": "agree",
+  "due_date": "agree",
+  "reference": "read1"
+ },
+ "reads": [
+  {
+   "ok": true,
+   "stop_reason": "tool_use",
+   "fields": {
+    "creditor_name": "Luneno Print B.V.",
+    "iban": "NL62QIOC1999768169",
+    "bic": "QIOCNLQDXXX",
+    "amount": "452.33",
+    "currency": "EUR",
+    "due_date": "2026-09-07",
+    "reference": "RF1104506720075"
+   },
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2869,
+    "cache_read_input_tokens": 1066,
+    "output_tokens": 886,
+    "thinking_tokens": 653
+   },
+   "cost_usd_list_price": 0.0011563600000000002,
+   "duration_ms": 5474
+  },
+  {
+   "ok": true,
+   "stop_reason": "tool_use",
+   "fields": {
+    "creditor_name": "Luneno Print B.V.",
+    "iban": "NL62QIOC1999768169",
+    "bic": "QIOCNLQDXXX",
+    "amount": "452.33",
+    "currency": "EUR",
+    "due_date": "2026-09-07",
+    "reference": "RF110450672075"
+   },
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 5886,
+    "cache_read_input_tokens": 1066,
+    "output_tokens": 1618,
+    "thinking_tokens": 1386
+   },
+   "cost_usd_list_price": 0.0021312600000000003,
+   "duration_ms": 9531
+  }
+ ],
+ "strips": {
+  "count": 4,
+  "overlap": 0.15,
+  "scale": 1.5
+ },
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 8755,
+  "cache_read_input_tokens": 2132,
+  "output_tokens": 2504,
+  "thinking_tokens": 2039
+ },
+ "cost_usd_list_price": 0.0032876200000000006,
+ "duration_ms": 15005,
+ "track": "photo",
+ "input": "image+strips",
+ "input_sha256": "ecf8106db542eaf09526739536bafee7f8f80df1372b107093c7da015da67c5c"
+}

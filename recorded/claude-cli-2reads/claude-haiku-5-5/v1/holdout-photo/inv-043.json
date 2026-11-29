@@ -1,0 +1,91 @@
+{
+ "id": "inv-043",
+ "backend": "claude-cli-2reads",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "prompt_version": "v1",
+ "ok": true,
+ "stop_reason": "tool_use",
+ "fields": {
+  "creditor_name": "Quenholt Packaging SRL",
+  "iban": "BE41872898209210",
+  "bic": "JVXEBEM5XXX",
+  "amount": "17479.24",
+  "currency": "EUR",
+  "due_date": "2026-09-21",
+  "reference": "2026/4870-RL"
+ },
+ "disagreed": [],
+ "merge": {
+  "creditor_name": "agree",
+  "iban": "agree",
+  "bic": "agree",
+  "amount": "agree",
+  "currency": "agree",
+  "due_date": "agree",
+  "reference": "agree"
+ },
+ "reads": [
+  {
+   "ok": true,
+   "stop_reason": "tool_use",
+   "fields": {
+    "creditor_name": "Quenholt Packaging SRL",
+    "iban": "BE41872898209210",
+    "bic": "JVXEBEM5XXX",
+    "amount": "17479.24",
+    "currency": "EUR",
+    "due_date": "2026-09-21",
+    "reference": "2026/4870-RL"
+   },
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2823,
+    "cache_read_input_tokens": 1066,
+    "output_tokens": 762,
+    "thinking_tokens": 529
+   },
+   "cost_usd_list_price": 0.0010851600000000002,
+   "duration_ms": 4179
+  },
+  {
+   "ok": true,
+   "stop_reason": "tool_use",
+   "fields": {
+    "creditor_name": "Quenholt Packaging SRL",
+    "iban": "BE41872898209210",
+    "bic": "JVXEBEM5XXX",
+    "amount": "17479.24",
+    "currency": "EUR",
+    "due_date": "2026-09-21",
+    "reference": "2026/4870-RL"
+   },
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 5807,
+    "cache_read_input_tokens": 1066,
+    "output_tokens": 744,
+    "thinking_tokens": 511
+   },
+   "cost_usd_list_price": 0.00178546,
+   "duration_ms": 5773
+  }
+ ],
+ "strips": {
+  "count": 4,
+  "overlap": 0.15,
+  "scale": 1.5
+ },
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 8630,
+  "cache_read_input_tokens": 2132,
+  "output_tokens": 1506,
+  "thinking_tokens": 1040
+ },
+ "cost_usd_list_price": 0.00287062,
+ "duration_ms": 9952,
+ "track": "photo",
+ "input": "image+strips",
+ "input_sha256": "e7cc263e78d157d6492c11c8322c3a2c466d7917e0cf5c12f00f8ed094268fc7"
+}

@@ -1,0 +1,30 @@
+{
+ "id": "inv-052",
+ "backend": "claude-cli",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "prompt_version": "v1",
+ "ok": true,
+ "stop_reason": "tool_use",
+ "fields": {
+  "creditor_name": "Weneno Software LLP",
+  "iban": "GB43NZUE10117934844285",
+  "bic": "NZUEGBVVXXX",
+  "amount": "720.35",
+  "currency": "GBP",
+  "due_date": "2026-05-11",
+  "reference": "PO-25687"
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 2959,
+  "cache_read_input_tokens": 1066,
+  "output_tokens": 560,
+  "thinking_tokens": 329
+ },
+ "cost_usd_list_price": 0.00101136,
+ "duration_ms": 3332,
+ "track": "photo",
+ "input": "image",
+ "input_sha256": "4795f4b9d9b631b5f4797bbb79ca7587e68384a73879057eb23a3a273abf45bc"
+}

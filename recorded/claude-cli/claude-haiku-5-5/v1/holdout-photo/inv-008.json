@@ -1,0 +1,30 @@
+{
+ "id": "inv-008",
+ "backend": "claude-cli",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "prompt_version": "v1",
+ "ok": true,
+ "stop_reason": "tool_use",
+ "fields": {
+  "creditor_name": "Veleno Electrical AG",
+  "iban": "AT459867514610630301",
+  "bic": "RXSBATIW",
+  "amount": "838.22",
+  "currency": "EUR",
+  "due_date": "2026-08-06",
+  "reference": "INV-2026-9005-SX"
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 2964,
+  "cache_read_input_tokens": 1066,
+  "output_tokens": 545,
+  "thinking_tokens": 315
+ },
+ "cost_usd_list_price": 0.0010048600000000002,
+ "duration_ms": 3119,
+ "track": "photo",
+ "input": "image",
+ "input_sha256": "d5c999def979431fed72f91306e0d01c57d1a46a749fde35437ef104d8a23616"
+}

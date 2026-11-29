@@ -1,0 +1,93 @@
+{
+ "id": "inv-015",
+ "backend": "claude-cli-2reads",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "prompt_version": "v1",
+ "ok": true,
+ "stop_reason": "tool_use",
+ "fields": {
+  "creditor_name": null,
+  "iban": "GR1321882246158206713739284",
+  "bic": "WOPQGRCVB12",
+  "amount": "1634.94",
+  "currency": "EUR",
+  "due_date": "2026-03-15",
+  "reference": "RF8037979336761949"
+ },
+ "disagreed": [
+  "creditor_name"
+ ],
+ "merge": {
+  "creditor_name": "disagreed",
+  "iban": "agree",
+  "bic": "agree",
+  "amount": "agree",
+  "currency": "agree",
+  "due_date": "agree",
+  "reference": "agree"
+ },
+ "reads": [
+  {
+   "ok": true,
+   "stop_reason": "tool_use",
+   "fields": {
+    "creditor_name": "Τυπογραφεία Ιονίου Α.Ε.",
+    "iban": "GR1321882246158206713739284",
+    "bic": "WOPQGRCVB12",
+    "amount": "1634.94",
+    "currency": "EUR",
+    "due_date": "2026-03-15",
+    "reference": "RF8037979336761949"
+   },
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2874,
+    "cache_read_input_tokens": 1066,
+    "output_tokens": 754,
+    "thinking_tokens": 508
+   },
+   "cost_usd_list_price": 0.00109136,
+   "duration_ms": 4518
+  },
+  {
+   "ok": true,
+   "stop_reason": "tool_use",
+   "fields": {
+    "creditor_name": "Τυπογραφείο Ιονίου Α.Ε.",
+    "iban": "GR1321882246158206713739284",
+    "bic": "WOPQGRCVB12",
+    "amount": "1634.94",
+    "currency": "EUR",
+    "due_date": "2026-03-15",
+    "reference": "RF8037979336761949"
+   },
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 5892,
+    "cache_read_input_tokens": 1066,
+    "output_tokens": 833,
+    "thinking_tokens": 587
+   },
+   "cost_usd_list_price": 0.00185996,
+   "duration_ms": 5371
+  }
+ ],
+ "strips": {
+  "count": 4,
+  "overlap": 0.15,
+  "scale": 1.5
+ },
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 8766,
+  "cache_read_input_tokens": 2132,
+  "output_tokens": 1587,
+  "thinking_tokens": 1095
+ },
+ "cost_usd_list_price": 0.00295132,
+ "duration_ms": 9889,
+ "track": "photo",
+ "input": "image+strips",
+ "input_sha256": "69ad86287dc28af0512548f2aa68ee3b6ab4cbe92ed040b43c471c844aa23669"
+}

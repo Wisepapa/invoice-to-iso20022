@@ -1,0 +1,30 @@
+{
+ "id": "inv-024",
+ "backend": "claude-cli",
+ "model": "claude-sonnet-5-5",
+ "effort": "medium",
+ "prompt_version": "v1",
+ "ok": true,
+ "stop_reason": "tool_use",
+ "fields": {
+  "creditor_name": "Korion Catering GmbH",
+  "iban": "AT426288245573738261",
+  "bic": "BIZVATI8XXX",
+  "amount": "28612.31",
+  "currency": "EUR",
+  "due_date": "2026-09-04",
+  "reference": "2026/9728-VZ"
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 2884,
+  "cache_read_input_tokens": 1066,
+  "output_tokens": 231,
+  "thinking_tokens": 0
+ },
+ "cost_usd_list_price": 0.0140853,
+ "duration_ms": 1807,
+ "track": "photo",
+ "input": "image",
+ "input_sha256": "4cfcb29f4fab2528e25765947ee0fbc6c72e6a299e763de55bde20013c19689c"
+}

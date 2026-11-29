@@ -1,0 +1,30 @@
+{
+ "id": "inv-051",
+ "backend": "claude-cli",
+ "model": "claude-sonnet-5-5",
+ "effort": "medium",
+ "prompt_version": "v1",
+ "ok": true,
+ "stop_reason": "tool_use",
+ "fields": {
+  "creditor_name": "Wenholt Office Supplies N.V.",
+  "iban": "NL71LMQI1404244941",
+  "bic": "LMQINLNAXXX",
+  "amount": "48842.99",
+  "currency": "EUR",
+  "due_date": "2026-09-07",
+  "reference": "RF09482683880739​52"
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 2891,
+  "cache_read_input_tokens": 1066,
+  "output_tokens": 239,
+  "thinking_tokens": 0
+ },
+ "cost_usd_list_price": 0.0141933,
+ "duration_ms": 2283,
+ "track": "photo",
+ "input": "image",
+ "input_sha256": "fafc24e8eaf7818baf9aba9a8f6859745f498cd025f445b38316f5c22b0bf554"
+}

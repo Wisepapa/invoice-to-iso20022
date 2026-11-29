@@ -1,0 +1,30 @@
+{
+ "id": "inv-038",
+ "backend": "claude-cli",
+ "model": "claude-sonnet-5-5",
+ "effort": "medium",
+ "prompt_version": "v1",
+ "ok": true,
+ "stop_reason": "tool_use",
+ "fields": {
+  "creditor_name": "Wenion Office Supplies S.à r.l.",
+  "iban": "LU407613477804726605",
+  "bic": null,
+  "amount": "1046.68",
+  "currency": "EUR",
+  "due_date": "2026-02-28",
+  "reference": "R000551"
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 3030,
+  "cache_read_input_tokens": 1066,
+  "output_tokens": 223,
+  "thinking_tokens": 0
+ },
+ "cost_usd_list_price": 0.014589300000000001,
+ "duration_ms": 2328,
+ "track": "photo",
+ "input": "image",
+ "input_sha256": "b9cf761e40b986ef643b93341fae2c9c9cd3e1d45f168e381b9d3a42cea60843"
+}

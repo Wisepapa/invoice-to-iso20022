@@ -1,0 +1,91 @@
+{
+ "id": "inv-046",
+ "backend": "claude-cli-2reads",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "prompt_version": "v1",
+ "ok": true,
+ "stop_reason": "tool_use",
+ "fields": {
+  "creditor_name": "Quenika & Partners",
+  "iban": "LU411582191040807841",
+  "bic": "OKXKLURMXXX",
+  "amount": "3295.01",
+  "currency": "EUR",
+  "due_date": "2026-10-01",
+  "reference": "CUST2305/INV-2026-7080"
+ },
+ "disagreed": [],
+ "merge": {
+  "creditor_name": "agree",
+  "iban": "agree",
+  "bic": "agree",
+  "amount": "agree",
+  "currency": "agree",
+  "due_date": "agree",
+  "reference": "agree"
+ },
+ "reads": [
+  {
+   "ok": true,
+   "stop_reason": "tool_use",
+   "fields": {
+    "creditor_name": "Quenika & Partners",
+    "iban": "LU411582191040807841",
+    "bic": "OKXKLURMXXX",
+    "amount": "3295.01",
+    "currency": "EUR",
+    "due_date": "2026-10-01",
+    "reference": "CUST2305/INV-2026-7080"
+   },
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2959,
+    "cache_read_input_tokens": 1066,
+    "output_tokens": 1568,
+    "thinking_tokens": 1333
+   },
+   "cost_usd_list_price": 0.00151536,
+   "duration_ms": 7608
+  },
+  {
+   "ok": true,
+   "stop_reason": "tool_use",
+   "fields": {
+    "creditor_name": "Quenika & Partners",
+    "iban": "LU411582191040807841",
+    "bic": "OKXKLURMXXX",
+    "amount": "3295.01",
+    "currency": "EUR",
+    "due_date": "2026-10-01",
+    "reference": "CUST2305/INV-2026-7080"
+   },
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 6063,
+    "cache_read_input_tokens": 1066,
+    "output_tokens": 1048,
+    "thinking_tokens": 813
+   },
+   "cost_usd_list_price": 0.0020056600000000003,
+   "duration_ms": 5591
+  }
+ ],
+ "strips": {
+  "count": 4,
+  "overlap": 0.15,
+  "scale": 1.5
+ },
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 9022,
+  "cache_read_input_tokens": 2132,
+  "output_tokens": 2616,
+  "thinking_tokens": 2146
+ },
+ "cost_usd_list_price": 0.0035210200000000006,
+ "duration_ms": 13199,
+ "track": "photo",
+ "input": "image+strips",
+ "input_sha256": "87628ac54ed3848f9a6b02ee6c22e71fd70a1fef5fb2afc3e00e8a9bf881a4da"
+}

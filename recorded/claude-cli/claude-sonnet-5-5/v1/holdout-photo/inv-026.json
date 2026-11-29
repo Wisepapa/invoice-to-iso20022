@@ -1,0 +1,30 @@
+{
+ "id": "inv-026",
+ "backend": "claude-cli",
+ "model": "claude-sonnet-5-5",
+ "effort": "medium",
+ "prompt_version": "v1",
+ "ok": true,
+ "stop_reason": "tool_use",
+ "fields": {
+  "creditor_name": "Ostent Print SRL",
+  "iban": "BE06497280890922",
+  "bic": "NDIBEY2XXX",
+  "amount": "60798.80",
+  "currency": "EUR",
+  "due_date": "2026-06-15",
+  "reference": "RF50519397743446​02"
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 2895,
+  "cache_read_input_tokens": 1066,
+  "output_tokens": 229,
+  "thinking_tokens": 0
+ },
+ "cost_usd_list_price": 0.0139806,
+ "duration_ms": 2266,
+ "track": "photo",
+ "input": "image",
+ "input_sha256": "18c8ec3e9f785175cbf18ee5b48d71cc884312d8a93f44fcc0a131f272842d35"
+}

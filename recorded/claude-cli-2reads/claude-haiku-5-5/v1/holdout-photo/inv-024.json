@@ -1,0 +1,91 @@
+{
+ "id": "inv-024",
+ "backend": "claude-cli-2reads",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "prompt_version": "v1",
+ "ok": true,
+ "stop_reason": "tool_use",
+ "fields": {
+  "creditor_name": "Korion Catering GmbH",
+  "iban": "AT426288245573738261",
+  "bic": "BIZVATI8XXX",
+  "amount": "28612.31",
+  "currency": "EUR",
+  "due_date": "2026-09-04",
+  "reference": "2026/9728-VZ"
+ },
+ "disagreed": [],
+ "merge": {
+  "creditor_name": "agree",
+  "iban": "agree",
+  "bic": "agree",
+  "amount": "agree",
+  "currency": "agree",
+  "due_date": "agree",
+  "reference": "agree"
+ },
+ "reads": [
+  {
+   "ok": true,
+   "stop_reason": "tool_use",
+   "fields": {
+    "creditor_name": "Korion Catering GmbH",
+    "iban": "AT426288245573738261",
+    "bic": "BIZVATI8XXX",
+    "amount": "28612.31",
+    "currency": "EUR",
+    "due_date": "2026-09-04",
+    "reference": "2026/9728-VZ"
+   },
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2907,
+    "cache_read_input_tokens": 1066,
+    "output_tokens": 568,
+    "thinking_tokens": 336
+   },
+   "cost_usd_list_price": 0.00100496,
+   "duration_ms": 3477
+  },
+  {
+   "ok": true,
+   "stop_reason": "tool_use",
+   "fields": {
+    "creditor_name": "Korion Catering GmbH",
+    "iban": "AT426288245573738261",
+    "bic": "BIZVATI8XXX",
+    "amount": "28612.31",
+    "currency": "EUR",
+    "due_date": "2026-09-04",
+    "reference": "2026/9728-VZ"
+   },
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 5980,
+    "cache_read_input_tokens": 1066,
+    "output_tokens": 803,
+    "thinking_tokens": 571
+   },
+   "cost_usd_list_price": 0.00187556,
+   "duration_ms": 4320
+  }
+ ],
+ "strips": {
+  "count": 4,
+  "overlap": 0.15,
+  "scale": 1.5
+ },
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 8887,
+  "cache_read_input_tokens": 2132,
+  "output_tokens": 1371,
+  "thinking_tokens": 907
+ },
+ "cost_usd_list_price": 0.00288052,
+ "duration_ms": 7797,
+ "track": "photo",
+ "input": "image+strips",
+ "input_sha256": "4cfcb29f4fab2528e25765947ee0fbc6c72e6a299e763de55bde20013c19689c"
+}

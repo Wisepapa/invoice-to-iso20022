@@ -1,0 +1,93 @@
+{
+ "id": "inv-049",
+ "backend": "claude-cli-2reads",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "prompt_version": "v1",
+ "ok": true,
+ "stop_reason": "tool_use",
+ "fields": {
+  "creditor_name": null,
+  "iban": "GR4957306574587700977612597",
+  "bic": "ERPEGRR9B12",
+  "amount": "43306.58",
+  "currency": "EUR",
+  "due_date": "2026-09-01",
+  "reference": "RF03805970948953"
+ },
+ "disagreed": [
+  "creditor_name"
+ ],
+ "merge": {
+  "creditor_name": "disagreed",
+  "iban": "agree",
+  "bic": "agree",
+  "amount": "agree",
+  "currency": "agree",
+  "due_date": "agree",
+  "reference": "agree"
+ },
+ "reads": [
+  {
+   "ok": true,
+   "stop_reason": "tool_use",
+   "fields": {
+    "creditor_name": "Τεχνική Ολύμπου Ι.Κ.Ε.",
+    "iban": "GR4957306574587700977612597",
+    "bic": "ERPEGRR9B12",
+    "amount": "43306.58",
+    "currency": "EUR",
+    "due_date": "2026-09-01",
+    "reference": "RF03805970948953"
+   },
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3052,
+    "cache_read_input_tokens": 1066,
+    "output_tokens": 1062,
+    "thinking_tokens": 814
+   },
+   "cost_usd_list_price": 0.00128096,
+   "duration_ms": 6294
+  },
+  {
+   "ok": true,
+   "stop_reason": "tool_use",
+   "fields": {
+    "creditor_name": "Τεχνική Ολύμπου I.K.E.",
+    "iban": "GR4957306574587700977612597",
+    "bic": "ERPEGRR9B12",
+    "amount": "43306.58",
+    "currency": "EUR",
+    "due_date": "2026-09-01",
+    "reference": "RF03805970948953"
+   },
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 6155,
+    "cache_read_input_tokens": 1066,
+    "output_tokens": 1083,
+    "thinking_tokens": 841
+   },
+   "cost_usd_list_price": 0.00201156,
+   "duration_ms": 5645
+  }
+ ],
+ "strips": {
+  "count": 4,
+  "overlap": 0.15,
+  "scale": 1.5
+ },
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 9207,
+  "cache_read_input_tokens": 2132,
+  "output_tokens": 2145,
+  "thinking_tokens": 1655
+ },
+ "cost_usd_list_price": 0.00329252,
+ "duration_ms": 11939,
+ "track": "photo",
+ "input": "image+strips",
+ "input_sha256": "5877c9bd6016dc92c4f94b55a46e3f7bac0813e0ebd677a7c717d4abbe29353e"
+}

@@ -1,0 +1,30 @@
+{
+ "id": "inv-030",
+ "backend": "claude-cli",
+ "model": "claude-sonnet-5-5",
+ "effort": "medium",
+ "prompt_version": "v1",
+ "ok": true,
+ "stop_reason": "tool_use",
+ "fields": {
+  "creditor_name": "Tilion Catering GmbH & Co. KG",
+  "iban": "DE18661148775895199396",
+  "bic": "ETJRDEJDB12",
+  "amount": "24472.68",
+  "currency": "EUR",
+  "due_date": "2026-10-12",
+  "reference": "R004765-FD"
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 2942,
+  "cache_read_input_tokens": 1066,
+  "output_tokens": 429,
+  "thinking_tokens": 192
+ },
+ "cost_usd_list_price": 0.0162973,
+ "duration_ms": 3054,
+ "track": "photo",
+ "input": "image",
+ "input_sha256": "0c7621223d018e294d8b8d7a2b938359a3a9732f886dfc2d33bf4d31aa5d35b8"
+}

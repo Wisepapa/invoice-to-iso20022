@@ -1,0 +1,30 @@
+{
+ "id": "inv-019",
+ "backend": "claude-cli",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "prompt_version": "v1",
+ "ok": true,
+ "stop_reason": "tool_use",
+ "fields": {
+  "creditor_name": "Ostvia & Partners",
+  "iban": "LU724520244000419004",
+  "bic": "LVKVLUISB12",
+  "amount": "45385.98",
+  "currency": "EUR",
+  "due_date": "2026-04-27",
+  "reference": "INV-2026-0469"
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 3020,
+  "cache_read_input_tokens": 1066,
+  "output_tokens": 468,
+  "thinking_tokens": 237
+ },
+ "cost_usd_list_price": 0.0009775600000000001,
+ "duration_ms": 2798,
+ "track": "photo",
+ "input": "image",
+ "input_sha256": "9e408f15dc7fcc041541d1fb787cd21d425557094a90feff983a4dec7a98a05f"
+}

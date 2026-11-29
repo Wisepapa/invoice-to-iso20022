@@ -1,0 +1,30 @@
+{
+ "id": "inv-015",
+ "backend": "claude-cli",
+ "model": "claude-sonnet-5-5",
+ "effort": "medium",
+ "prompt_version": "v1",
+ "ok": true,
+ "stop_reason": "tool_use",
+ "fields": {
+  "creditor_name": "Τυπογραφεία Ιονίου Α.Ε.",
+  "iban": "GR1321882246158206713739284",
+  "bic": "WOPQGRCVB12",
+  "amount": "1634.94",
+  "currency": "EUR",
+  "due_date": "2026-03-15",
+  "reference": "RF8037979336761949"
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 2852,
+  "cache_read_input_tokens": 1066,
+  "output_tokens": 245,
+  "thinking_tokens": 0
+ },
+ "cost_usd_list_price": 0.0140973,
+ "duration_ms": 2190,
+ "track": "photo",
+ "input": "image",
+ "input_sha256": "69ad86287dc28af0512548f2aa68ee3b6ab4cbe92ed040b43c471c844aa23669"
+}

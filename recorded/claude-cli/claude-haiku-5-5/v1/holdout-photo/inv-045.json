@@ -1,0 +1,30 @@
+{
+ "id": "inv-045",
+ "backend": "claude-cli",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "prompt_version": "v1",
+ "ok": true,
+ "stop_reason": "tool_use",
+ "fields": {
+  "creditor_name": "Mirstad Facility Services GmbH",
+  "iban": "AT075866933430176793",
+  "bic": "CFERATGAXXX",
+  "amount": "1189.08",
+  "currency": "EUR",
+  "due_date": "2026-09-13",
+  "reference": "PO-70785"
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 2959,
+  "cache_read_input_tokens": 1066,
+  "output_tokens": 484,
+  "thinking_tokens": 253
+ },
+ "cost_usd_list_price": 0.0009733599999999999,
+ "duration_ms": 3349,
+ "track": "photo",
+ "input": "image",
+ "input_sha256": "d5d2468f870c11082b208640c82b2a8006418fdfc208628cc268bbd5cf83954b"
+}

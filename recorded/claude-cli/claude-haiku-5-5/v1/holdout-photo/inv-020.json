@@ -1,0 +1,30 @@
+{
+ "id": "inv-020",
+ "backend": "claude-cli",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "prompt_version": "v1",
+ "ok": true,
+ "stop_reason": "tool_use",
+ "fields": {
+  "creditor_name": "Wenwick Print",
+  "iban": "DE94104613483840492362",
+  "bic": "VDOVDEF2XXX",
+  "amount": "17964.61",
+  "currency": "EUR",
+  "due_date": "2026-11-06",
+  "reference": "2026/1219"
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 2964,
+  "cache_read_input_tokens": 1066,
+  "output_tokens": 693,
+  "thinking_tokens": 466
+ },
+ "cost_usd_list_price": 0.00107886,
+ "duration_ms": 4270,
+ "track": "photo",
+ "input": "image",
+ "input_sha256": "74bfae575cc722603dd0bc311d43048d2ce1e35f923521258b311a66afdec46f"
+}

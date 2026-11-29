@@ -1,0 +1,91 @@
+{
+ "id": "inv-013",
+ "backend": "claude-cli-2reads",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "prompt_version": "v1",
+ "ok": true,
+ "stop_reason": "tool_use",
+ "fields": {
+  "creditor_name": "Ostmark Packaging GmbH & Co. KG",
+  "iban": "DE68035624188456895247",
+  "bic": "KTDBDEYFXXX",
+  "amount": "662.12",
+  "currency": "EUR",
+  "due_date": "2026-04-09",
+  "reference": "2026/1907-RD"
+ },
+ "disagreed": [],
+ "merge": {
+  "creditor_name": "agree",
+  "iban": "agree",
+  "bic": "agree",
+  "amount": "agree",
+  "currency": "agree",
+  "due_date": "agree",
+  "reference": "agree"
+ },
+ "reads": [
+  {
+   "ok": true,
+   "stop_reason": "tool_use",
+   "fields": {
+    "creditor_name": "Ostmark Packaging GmbH & Co. KG",
+    "iban": "DE68035624188456895247",
+    "bic": "KTDBDEYFXXX",
+    "amount": "662.12",
+    "currency": "EUR",
+    "due_date": "2026-04-09",
+    "reference": "2026/1907-RD"
+   },
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3051,
+    "cache_read_input_tokens": 1066,
+    "output_tokens": 602,
+    "thinking_tokens": 361
+   },
+   "cost_usd_list_price": 0.0009220599999999999,
+   "duration_ms": 3384
+  },
+  {
+   "ok": true,
+   "stop_reason": "tool_use",
+   "fields": {
+    "creditor_name": "Ostmark Packaging GmbH & Co. KG",
+    "iban": "DE68035624188456895247",
+    "bic": "KTDBDEYFXXX",
+    "amount": "662.12",
+    "currency": "EUR",
+    "due_date": "2026-04-09",
+    "reference": "2026/1907-RD"
+   },
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 6479,
+    "cache_read_input_tokens": 1066,
+    "output_tokens": 558,
+    "thinking_tokens": 317
+   },
+   "cost_usd_list_price": 0.0018598600000000003,
+   "duration_ms": 3897
+  }
+ ],
+ "strips": {
+  "count": 4,
+  "overlap": 0.15,
+  "scale": 1.5
+ },
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 9530,
+  "cache_read_input_tokens": 2132,
+  "output_tokens": 1160,
+  "thinking_tokens": 678
+ },
+ "cost_usd_list_price": 0.0027819200000000002,
+ "duration_ms": 7281,
+ "track": "photo",
+ "input": "image+strips",
+ "input_sha256": "b66f24873c44bcce344e8116b2a3e722bf6fa9b05137a2589be8dd46edcd26cd"
+}

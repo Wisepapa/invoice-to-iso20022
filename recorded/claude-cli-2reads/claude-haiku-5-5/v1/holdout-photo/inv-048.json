@@ -1,0 +1,91 @@
+{
+ "id": "inv-048",
+ "backend": "claude-cli-2reads",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "prompt_version": "v1",
+ "ok": true,
+ "stop_reason": "tool_use",
+ "fields": {
+  "creditor_name": "Dralava Translations AG",
+  "iban": "AT635648073485902849",
+  "bic": "WOTKATLCB12",
+  "amount": "1028.16",
+  "currency": "EUR",
+  "due_date": "2026-08-09",
+  "reference": "2026/6204"
+ },
+ "disagreed": [],
+ "merge": {
+  "creditor_name": "agree",
+  "iban": "agree",
+  "bic": "agree",
+  "amount": "agree",
+  "currency": "agree",
+  "due_date": "agree",
+  "reference": "agree"
+ },
+ "reads": [
+  {
+   "ok": true,
+   "stop_reason": "tool_use",
+   "fields": {
+    "creditor_name": "Dralava Translations AG",
+    "iban": "AT635648073485902849",
+    "bic": "WOTKATLCB12",
+    "amount": "1028.16",
+    "currency": "EUR",
+    "due_date": "2026-08-09",
+    "reference": "2026/6204"
+   },
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2829,
+    "cache_read_input_tokens": 1066,
+    "output_tokens": 467,
+    "thinking_tokens": 241
+   },
+   "cost_usd_list_price": 0.00093886,
+   "duration_ms": 2823
+  },
+  {
+   "ok": true,
+   "stop_reason": "tool_use",
+   "fields": {
+    "creditor_name": "Dralava Translations AG",
+    "iban": "AT635648073485902849",
+    "bic": "WOTKATLCB12",
+    "amount": "1028.16",
+    "currency": "EUR",
+    "due_date": "2026-08-09",
+    "reference": "2026/6204"
+   },
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 5809,
+    "cache_read_input_tokens": 1066,
+    "output_tokens": 509,
+    "thinking_tokens": 283
+   },
+   "cost_usd_list_price": 0.00156136,
+   "duration_ms": 3309
+  }
+ ],
+ "strips": {
+  "count": 4,
+  "overlap": 0.15,
+  "scale": 1.5
+ },
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 8638,
+  "cache_read_input_tokens": 2132,
+  "output_tokens": 976,
+  "thinking_tokens": 524
+ },
+ "cost_usd_list_price": 0.00250022,
+ "duration_ms": 6132,
+ "track": "photo",
+ "input": "image+strips",
+ "input_sha256": "c64de9eafdb8d35d5888e42c7ed5a67396d0f344ff2169a96e8fa7f3d4aa1fe5"
+}

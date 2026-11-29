@@ -1,0 +1,91 @@
+{
+ "id": "inv-030",
+ "backend": "claude-cli-2reads",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "prompt_version": "v1",
+ "ok": true,
+ "stop_reason": "tool_use",
+ "fields": {
+  "creditor_name": "Tilion Catering GmbH & Co. KG",
+  "iban": "DE18661148775895199396",
+  "bic": "ETJRDEJDB12",
+  "amount": "24472.68",
+  "currency": "EUR",
+  "due_date": "2026-10-12",
+  "reference": "R004765-FD"
+ },
+ "disagreed": [],
+ "merge": {
+  "creditor_name": "agree",
+  "iban": "agree",
+  "bic": "agree",
+  "amount": "agree",
+  "currency": "agree",
+  "due_date": "agree",
+  "reference": "agree"
+ },
+ "reads": [
+  {
+   "ok": true,
+   "stop_reason": "tool_use",
+   "fields": {
+    "creditor_name": "Tilion Catering GmbH & Co. KG",
+    "iban": "DE18661148775895199396",
+    "bic": "ETJRDEJDB12",
+    "amount": "24472.68",
+    "currency": "EUR",
+    "due_date": "2026-10-12",
+    "reference": "R004765-FD"
+   },
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2958,
+    "cache_read_input_tokens": 1066,
+    "output_tokens": 771,
+    "thinking_tokens": 534
+   },
+   "cost_usd_list_price": 0.00111666,
+   "duration_ms": 4090
+  },
+  {
+   "ok": true,
+   "stop_reason": "tool_use",
+   "fields": {
+    "creditor_name": "Tilion Catering GmbH & Co. KG",
+    "iban": "DE18661148775895199396",
+    "bic": "ETJRDEJDB12",
+    "amount": "24472.68",
+    "currency": "EUR",
+    "due_date": "2026-10-12",
+    "reference": "R004765-FD"
+   },
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 6068,
+    "cache_read_input_tokens": 1066,
+    "output_tokens": 887,
+    "thinking_tokens": 650
+   },
+   "cost_usd_list_price": 0.0018021600000000001,
+   "duration_ms": 5334
+  }
+ ],
+ "strips": {
+  "count": 4,
+  "overlap": 0.15,
+  "scale": 1.5
+ },
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 9026,
+  "cache_read_input_tokens": 2132,
+  "output_tokens": 1658,
+  "thinking_tokens": 1184
+ },
+ "cost_usd_list_price": 0.00291882,
+ "duration_ms": 9424,
+ "track": "photo",
+ "input": "image+strips",
+ "input_sha256": "0c7621223d018e294d8b8d7a2b938359a3a9732f886dfc2d33bf4d31aa5d35b8"
+}

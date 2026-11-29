@@ -1,0 +1,91 @@
+{
+ "id": "inv-028",
+ "backend": "claude-cli-2reads",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "prompt_version": "v1",
+ "ok": true,
+ "stop_reason": "tool_use",
+ "fields": {
+  "creditor_name": "Eldstad Facility Services AG",
+  "iban": "DE65539914160260949628",
+  "bic": "HNDIDEZZXXX",
+  "amount": "41965.87",
+  "currency": "EUR",
+  "due_date": "2026-04-14",
+  "reference": "PO-32812"
+ },
+ "disagreed": [],
+ "merge": {
+  "creditor_name": "agree",
+  "iban": "agree",
+  "bic": "agree",
+  "amount": "agree",
+  "currency": "agree",
+  "due_date": "agree",
+  "reference": "agree"
+ },
+ "reads": [
+  {
+   "ok": true,
+   "stop_reason": "tool_use",
+   "fields": {
+    "creditor_name": "Eldstad Facility Services AG",
+    "iban": "DE65539914160260949628",
+    "bic": "HNDIDEZZXXX",
+    "amount": "41965.87",
+    "currency": "EUR",
+    "due_date": "2026-04-14",
+    "reference": "PO-32812"
+   },
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3055,
+    "cache_read_input_tokens": 1066,
+    "output_tokens": 870,
+    "thinking_tokens": 638
+   },
+   "cost_usd_list_price": 0.00118556,
+   "duration_ms": 4953
+  },
+  {
+   "ok": true,
+   "stop_reason": "tool_use",
+   "fields": {
+    "creditor_name": "Eldstad Facility Services AG",
+    "iban": "DE65539914160260949628",
+    "bic": "HNDIDEZZXXX",
+    "amount": "41965.87",
+    "currency": "EUR",
+    "due_date": "2026-04-14",
+    "reference": "PO-32812"
+   },
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 6162,
+    "cache_read_input_tokens": 1066,
+    "output_tokens": 918,
+    "thinking_tokens": 686
+   },
+   "cost_usd_list_price": 0.0019194600000000002,
+   "duration_ms": 4997
+  }
+ ],
+ "strips": {
+  "count": 4,
+  "overlap": 0.15,
+  "scale": 1.5
+ },
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 9217,
+  "cache_read_input_tokens": 2132,
+  "output_tokens": 1788,
+  "thinking_tokens": 1324
+ },
+ "cost_usd_list_price": 0.00310502,
+ "duration_ms": 9950,
+ "track": "photo",
+ "input": "image+strips",
+ "input_sha256": "d734d6d18b58c2f84d352bafd3230d6b0de18ba7073ce693553d0b049fbb6162"
+}

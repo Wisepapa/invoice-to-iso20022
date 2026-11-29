@@ -1,0 +1,30 @@
+{
+ "id": "inv-028",
+ "backend": "claude-cli",
+ "model": "claude-sonnet-5-5",
+ "effort": "medium",
+ "prompt_version": "v1",
+ "ok": true,
+ "stop_reason": "tool_use",
+ "fields": {
+  "creditor_name": "Eldstad Facility Services AG",
+  "iban": "DE65539914160260949628",
+  "bic": "HNDIDEZZXXX",
+  "amount": "41965.87",
+  "currency": "EUR",
+  "due_date": "2026-04-14",
+  "reference": "PO-32812"
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 3036,
+  "cache_read_input_tokens": 1066,
+  "output_tokens": 231,
+  "thinking_tokens": 0
+ },
+ "cost_usd_list_price": 0.014693300000000001,
+ "duration_ms": 1955,
+ "track": "photo",
+ "input": "image",
+ "input_sha256": "d734d6d18b58c2f84d352bafd3230d6b0de18ba7073ce693553d0b049fbb6162"
+}
